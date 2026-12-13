@@ -1,0 +1,21 @@
+project_id = "radar-precios"
+
+# User endpoints validate bearer tokens via auth.getUser inside the handler.
+[functions.mercadolibre-oauth]
+verify_jwt = false
+
+[functions.add-mercadolibre-product]
+verify_jwt = false
+
+[functions.mercadolibre-status]
+verify_jwt = false
+
+[functions.refresh-price]
+verify_jwt = false
+
+[functions.refresh-prices]
+verify_jwt = false
+
+[auth]
+site_url = "https://magicjg.github.io/radar.html"
+additional_redirect_urls = ["https://magicjg.github.io/radar.html", "http://localhost:3000/radar.html"]

@@ -1,0 +1,631 @@
+(() => {
+	"use strict";
+
+	const STORAGE_KEY = "magicjg.priceRadar.v1";
+	const currencyFormatters = new Map();
+	function formatCurrency(value, currencyCode = "MXN") {
+		const code = /^[A-Z]{3}$/.test(currencyCode) ? currencyCode : "MXN";
+		if (!currencyFormatters.has(code)) {
+			currencyFormatters.set(code, new Intl.NumberFormat("es-MX", {
+				style: "currency",
+				currency: code,
+				maximumFractionDigits: 2,
+			}));
+		}
+		return currencyFormatters.get(code).format(value);
+	}
+	const dateFormatter = new Intl.DateTimeFormat("es-MX", {
+		day: "numeric",
+		month: "short",
+		year: "numeric",
+		hour: "2-digit", minute: "2-digit",
+	});
+
+	const form = document.querySelector("#productForm");
+	if (!form) return;
+	const cloudConfig = window.RADAR_SUPABASE_CONFIG || {};
+	const cloudMode = Boolean(cloudConfig.url && cloudConfig.anonKey && window.supabase?.createClient);
+	const supabaseClient = cloudMode
+		? window.supabase.createClient(cloudConfig.url, cloudConfig.anonKey)
+		: null;
+	const cloudAuth = document.querySelector("#cloudAuth");
+	const trackerApp = document.querySelector("#trackerApp");
+	const authForm = document.querySelector("#authForm");
+	const accountControls = document.querySelector("#accountControls");
+	const authMessage = document.querySelector("#authMessage");
+
+	const productsGrid = document.querySelector("#productsGrid");
+	const emptyState = document.querySelector("#emptyState");
+	const formMessage = document.querySelector("#formMessage");
+	const searchInput = document.querySelector("#productSearch");
+	const priceDialog = document.querySelector("#priceDialog");
+	const updateForm = document.querySelector("#priceUpdateForm");
+	const updatedPriceInput = document.querySelector("#updatedPrice");
+	let editingProductId = null;
+	let products = cloudMode ? [] : loadProducts();
+
+	if (cloudMode) {
+		cloudAuth.hidden = false;
+		trackerApp.hidden = true;
+		document.querySelector("#manualNameField").hidden = true;
+		document.querySelector("#manualPriceField").hidden = true;
+		document.querySelector("#productName").required = false;
+		document.querySelector("#productPrice").required = false;
+		document.querySelector(".tracker-form-row").classList.add("is-cloud");
+		document.querySelector("#productUrl").placeholder = "https://articulo.mercadolibre.com.mx/MLM...";
+		document.querySelector(".tracker-notice p").textContent = "Modo conectado: Mercado Libre proporciona el precio actual y el historial inicia con tu primera consulta. La revisión automática se activa al configurar el Cron de Supabase.";
+		document.querySelector(".tracker-form .panel-heading h2").textContent = "Seguir en Mercado Libre";
+		document.querySelector(".tracker-form .panel-heading p").textContent = "Pega el enlace de una publicación activa de México.";
+		document.querySelector("#productForm button[type=submit]").innerHTML = 'Consultar y agregar <span aria-hidden="true">→</span>';
+		document.querySelector(".tracker-app-footer span:last-child").textContent = "Historial guardado en tu cuenta de Supabase";
+	}
+
+	function isValidPrice(value) {
+		return Number.isFinite(value) && value > 0;
+	}
+
+	function safeProductUrl(value) {
+		try {
+			const parsed = new URL(value);
+			return ["http:", "https:"].includes(parsed.protocol) ? parsed.href : null;
+		} catch {
+			return null;
+		}
+	}
+
+	function cleanProduct(product) {
+		if (!product || typeof product !== "object") return null;
+		const url = safeProductUrl(product.url);
+		const currencyCode = typeof product.currencyCode === "string" ? product.currencyCode : "MXN";
+		const history = Array.isArray(product.history)
+			? product.history
+					.filter((entry) => entry && isValidPrice(Number(entry.price)) && !Number.isNaN(Date.parse(entry.date)))
+					.map((entry) => ({
+						price: Number(entry.price),
+						date: new Date(entry.date).toISOString(),
+						currencyCode: typeof entry.currencyCode === "string" ? entry.currencyCode : currencyCode,
+					}))
+			: [];
+		const target = product.targetPrice == null ? null : Number(product.targetPrice);
+
+		if (!url || !String(product.name || "").trim() || history.length === 0) return null;
+
+		return {
+			id: String(product.id || makeId()),
+			name: String(product.name).trim().slice(0, 100),
+			url,
+			targetPrice: isValidPrice(target) ? target : null,
+			currencyCode,
+			targetCurrencyCode: product.targetCurrencyCode || currencyCode,
+			createdAt: product.createdAt && !Number.isNaN(Date.parse(product.createdAt))
+				? new Date(product.createdAt).toISOString()
+				: history[0].date,
+			history,
+		};
+	}
+
+	function loadProducts() {
+		try {
+			const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+			return Array.isArray(saved) ? saved.map(cleanProduct).filter(Boolean) : [];
+		} catch {
+			return [];
+		}
+	}
+
+	function saveProducts() {
+		try {
+			localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+			return true;
+		} catch {
+			formMessage.textContent = "No se pudo guardar. Revisa el espacio disponible del navegador.";
+			return false;
+		}
+	}
+
+	function makeId() {
+		return window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+	}
+
+	function makeElement(tag, className, text) {
+		const element = document.createElement(tag);
+		if (className) element.className = className;
+		if (text !== undefined) element.textContent = text;
+		return element;
+	}
+
+	function latestPrice(product) {
+		return product.history[product.history.length - 1].price;
+	}
+
+	function historyInProductCurrency(product) {
+		const currentCurrency = product.currencyCode || "MXN";
+		return product.history.filter((entry) => (entry.currencyCode || currentCurrency) === currentCurrency);
+	}
+
+	function drawChart(product, entries) {
+		const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+		svg.setAttribute("class", "product-chart");
+		svg.setAttribute("viewBox", "0 0 320 100");
+		svg.setAttribute("preserveAspectRatio", "none");
+		svg.setAttribute("role", "img");
+		svg.setAttribute("aria-label", `Historial de ${product.name}, ${entries.length} registros`);
+
+		[18, 50, 82].forEach((y) => {
+			const line = document.createElementNS(svg.namespaceURI, "line");
+			line.setAttribute("x1", "0");
+			line.setAttribute("x2", "320");
+			line.setAttribute("y1", String(y));
+			line.setAttribute("y2", String(y));
+			svg.append(line);
+		});
+
+		const values = entries.map((entry) => entry.price);
+		const start = Date.parse(entries[0].date);
+		const end = Date.parse(entries.at(-1).date);
+		const min = Math.min(...values);
+		const max = Math.max(...values);
+		const range = max - min || Math.max(max * 0.04, 1);
+		const points = values.map((value, index) => {
+			const x = end === start ? 160 : 5 + ((Date.parse(entries[index].date) - start) / (end - start)) * 310;
+			const y = min === max ? 50 : 84 - ((value - min) / range) * 66;
+			return `${x.toFixed(1)},${y.toFixed(1)}`;
+		});
+
+		const polyline = document.createElementNS(svg.namespaceURI, "polyline");
+		polyline.setAttribute("points", points.join(" "));
+		svg.append(polyline);
+
+		const [lastX, lastY] = points[points.length - 1].split(",");
+		const circle = document.createElementNS(svg.namespaceURI, "circle");
+		circle.setAttribute("cx", lastX);
+		circle.setAttribute("cy", lastY);
+		circle.setAttribute("r", "4");
+		svg.append(circle);
+		return svg;
+	}
+
+	function createStat(label, value, date) {
+		const stat = makeElement("div", "product-stat");
+		stat.append(makeElement("span", "", label), makeElement("strong", "", value));
+		if (date) stat.append(makeElement("span", "", dateFormatter.format(new Date(date))));
+		return stat;
+	}
+
+	function mapCloudProduct(row) {
+		const history = (row.price_snapshots || [])
+			.map((entry) => ({
+				price: Number(entry.price),
+				date: entry.observed_at,
+				currencyCode: entry.currency_code || row.currency_code || "MXN",
+			}))
+			.filter((entry) => isValidPrice(entry.price) && !Number.isNaN(Date.parse(entry.date)))
+			.sort((left, right) => Date.parse(left.date) - Date.parse(right.date));
+		if (history.length === 0) return null;
+		return {
+			id: row.id,
+			name: row.title,
+			url: row.product_url,
+			targetPrice: row.target_price == null ? null : Number(row.target_price),
+			currencyCode: history.at(-1).currencyCode,
+			targetCurrencyCode: row.target_currency_code || row.currency_code || "MXN",
+			history,
+			lastError: row.last_error,
+			lastChecked: row.last_checked_at,
+		};
+	}
+
+	async function cloudRequest(functionPath, method = "GET", body = undefined) {
+		const { data: { session } } = await supabaseClient.auth.getSession();
+		if (!session) throw new Error("Inicia sesión para continuar.");
+		const response = await fetch(`${cloudConfig.url.replace(/\/$/, "")}/functions/v1/${functionPath}`, {
+			method,
+			headers: {
+				apikey: cloudConfig.anonKey,
+				Authorization: `Bearer ${session.access_token}`,
+				...(body === undefined ? {} : { "Content-Type": "application/json" }),
+			},
+			...(body === undefined ? {} : { body: JSON.stringify(body) }),
+		});
+		const result = await response.json().catch(() => ({}));
+		if (!response.ok) throw new Error(result.error || `El servidor respondió ${response.status}.`);
+		return result;
+	}
+
+	async function loadCloudProducts() {
+		const { data, error } = await supabaseClient
+			.from("products")
+			.select("id, title, product_url, currency_code, target_price, target_currency_code, active, last_error, last_checked_at, created_at")
+			.eq("active", true)
+			.order("created_at", { ascending: false });
+		if (error) throw new Error("No pude cargar los productos guardados en Supabase.");
+		const productRows = data || [];
+		const productIds = productRows.map((product) => product.id);
+		const snapshotsByProduct = new Map();
+		for (let start = 0; start < productIds.length; start += 50) {
+			const idBatch = productIds.slice(start, start + 50);
+			for (let offset = 0; ; offset += 500) {
+				const { data: snapshots, error: snapshotError } = await supabaseClient
+					.from("price_snapshots")
+					.select("id, product_id, price, currency_code, observed_at")
+					.in("product_id", idBatch)
+					.order("id", { ascending: true })
+					.range(offset, offset + 499);
+				if (snapshotError) throw new Error("No pude cargar el historial de precios.");
+				for (const snapshot of snapshots || []) {
+					if (!snapshotsByProduct.has(snapshot.product_id)) snapshotsByProduct.set(snapshot.product_id, []);
+					snapshotsByProduct.get(snapshot.product_id).push(snapshot);
+				}
+				if (!snapshots || snapshots.length < 500) break;
+			}
+		}
+		products = productRows
+			.map((product) => mapCloudProduct({
+				...product,
+				price_snapshots: snapshotsByProduct.get(product.id) || [],
+			}))
+			.filter(Boolean);
+		render();
+	}
+
+	function renderProduct(product) {
+		const price = latestPrice(product);
+		const format = (value) => formatCurrency(value, product.currencyCode);
+		const entries = historyInProductCurrency(product);
+		const low = entries.reduce((a, b) => b.price < a.price ? b : a);
+		const peak = entries.reduce((a, b) => b.price > a.price ? b : a);
+		const high = peak.price;
+		const dropFromHigh = high > 0 ? ((high - price) / high) * 100 : 0;
+		const targetMatchesCurrency = product.targetPrice !== null && product.targetCurrencyCode === product.currencyCode;
+		const reachedTarget = targetMatchesCurrency && price <= product.targetPrice;
+		const card = makeElement("article", "product-card");
+		card.dataset.productId = product.id;
+
+		const heading = makeElement("div", "product-card-top");
+		const productHeading = makeElement("div", "product-card-heading");
+		const nameGroup = makeElement("div");
+		nameGroup.append(makeElement("h4", "product-name", product.name));
+		const host = new URL(product.url).hostname.replace(/^www\./, "");
+		nameGroup.append(makeElement("span", "product-store", host));
+
+		const status = makeElement("span", `product-status${reachedTarget ? " is-target" : ""}`,
+			reachedTarget ? "Objetivo alcanzado" : product.targetPrice && !targetMatchesCurrency ? "Revisa moneda del objetivo" : product.targetPrice ? "Siguiendo objetivo" : "En seguimiento");
+		productHeading.append(nameGroup, status);
+
+		const link = makeElement("a", "product-link", "Ver tienda ↗");
+		link.href = product.url;
+		link.target = "_blank";
+		link.rel = "noopener noreferrer";
+		heading.append(productHeading, link);
+		card.append(heading);
+
+		const priceRow = makeElement("div", "product-price-row");
+		priceRow.append(makeElement("strong", "product-current-price", format(price)));
+		const changeLabel = entries.length === 1 ? "Primer registro"
+			: low.price === high ? "Sin cambios"
+			: price === low.price ? "En su mínimo registrado"
+			: dropFromHigh > 0
+			? `▼ ${dropFromHigh.toFixed(1)}% debajo del máximo`
+			: "En su máximo registrado";
+		priceRow.append(makeElement("span", "product-change", changeLabel));
+		card.append(priceRow, drawChart(product, entries));
+
+		const stats = makeElement("div", "product-stats");
+		stats.append(
+			createStat("Mínimo", format(low.price), low.date),
+			createStat("Máximo", format(high), peak.date),
+			createStat("Objetivo", targetMatchesCurrency ? format(product.targetPrice) : product.targetPrice ? "Moneda distinta" : "Sin definir"),
+		);
+		card.append(stats);
+
+		const checked = product.lastChecked || entries.at(-1).date;
+		const details = makeElement("details", "price-history");
+		details.append(makeElement("summary", "", "Historial · " + entries.length + " " + product.currencyCode));
+		const list = makeElement("ol", "");
+		for (const entry of entries.slice().reverse()) {
+			const row = makeElement("li", "");
+			row.append(makeElement("time", "", dateFormatter.format(new Date(entry.date))),
+				makeElement("strong", "", format(entry.price)));
+			list.append(row);
+		}
+		details.append(list);
+		card.append(details, makeElement("p", "product-footnote",
+			(cloudMode ? "Última consulta" : "Último registro") + ": " + dateFormatter.format(new Date(checked))));
+		if (product.lastError) card.append(makeElement("p", "product-error", product.lastError));
+
+		const actions = makeElement("div", "product-actions");
+		const updateButton = makeElement("button", "", cloudMode ? "↻ Consultar precio" : "＋ Registrar precio");
+		updateButton.type = "button";
+		updateButton.dataset.action = "update";
+		const deleteButton = makeElement("button", "delete-product", "Eliminar");
+		deleteButton.type = "button";
+		deleteButton.dataset.action = "delete";
+		actions.append(updateButton, deleteButton);
+		card.append(actions);
+		return card;
+	}
+
+	function render() {
+		const query = searchInput.value.trim().toLocaleLowerCase("es-MX");
+		const visibleProducts = products.filter((product) =>
+			`${product.name} ${new URL(product.url).hostname}`.toLocaleLowerCase("es-MX").includes(query));
+
+		productsGrid.replaceChildren(...visibleProducts.map(renderProduct));
+		emptyState.hidden = visibleProducts.length > 0;
+		if (products.length === 0) {
+			emptyState.querySelector("h2, h3").textContent = "Tu radar está listo";
+			emptyState.querySelector("p").textContent = "Agrega un producto para empezar a registrar su precio y ver su evolución aquí.";
+		} else if (visibleProducts.length === 0) {
+			emptyState.querySelector("h2, h3").textContent = "No encontramos productos";
+			emptyState.querySelector("p").textContent = "Prueba con otro nombre o tienda en el campo de búsqueda.";
+		}
+
+		const targetCount = products.filter((product) => product.targetPrice
+			&& product.targetCurrencyCode === product.currencyCode
+			&& latestPrice(product) <= product.targetPrice).length;
+		const currencyCodes = new Set(products.map((product) => product.currencyCode || "MXN"));
+		const lowest = products.length && currencyCodes.size === 1 ? Math.min(...products.map(latestPrice)) : null;
+		document.querySelector("#metricCount").textContent = String(products.length);
+		document.querySelector("#metricTargets").textContent = String(targetCount);
+		document.querySelector("#metricLowest").textContent = lowest === null
+			? (products.length ? "Varias monedas" : "—")
+			: formatCurrency(lowest, products[0].currencyCode);
+		document.querySelector("#productCountLabel").textContent = products.length
+			? `${products.length} ${products.length === 1 ? "producto guardado" : "productos guardados"}`
+			: "Todavía no hay productos guardados.";
+	}
+
+	form.addEventListener("submit", async (event) => {
+		event.preventDefault();
+		formMessage.textContent = "";
+		if (cloudMode) {
+			try {
+				const targetText = form.elements.target.value.trim();
+				await cloudRequest("add-mercadolibre-product", "POST", {
+					url: form.elements.url.value.trim(),
+					targetPrice: targetText ? Number(targetText) : null,
+				});
+				form.reset();
+				searchInput.value = "";
+				await loadCloudProducts();
+				formMessage.textContent = "Precio consultado y producto guardado.";
+			} catch (error) {
+				formMessage.textContent = error instanceof Error ? error.message : "No se pudo agregar el producto.";
+			}
+			return;
+		}
+
+		const name = form.elements.name.value.trim();
+		const url = safeProductUrl(form.elements.url.value.trim());
+		const price = Number(form.elements.price.value);
+		const targetText = form.elements.target.value.trim();
+		const targetPrice = targetText ? Number(targetText) : null;
+
+		if (!url) {
+			formMessage.textContent = "Escribe un enlace válido que comience con http:// o https://.";
+			return;
+		}
+		if (!isValidPrice(price) || (targetPrice !== null && !isValidPrice(targetPrice))) {
+			formMessage.textContent = "El precio debe ser un número mayor que cero.";
+			return;
+		}
+
+		products.unshift({
+			id: makeId(),
+			name,
+			url,
+			targetPrice,
+			currencyCode: "MXN",
+			targetCurrencyCode: "MXN",
+			createdAt: new Date().toISOString(),
+			history: [{ price, date: new Date().toISOString(), currencyCode: "MXN" }],
+		});
+		saveProducts();
+		form.reset();
+		searchInput.value = "";
+		render();
+	});
+
+	productsGrid.addEventListener("click", async (event) => {
+		const button = event.target.closest("button[data-action]");
+		if (!button) return;
+		const card = button.closest("[data-product-id]");
+		const product = products.find((item) => item.id === card?.dataset.productId);
+		if (!product) return;
+
+		if (button.dataset.action === "update") {
+			if (cloudMode) {
+				button.disabled = true;
+				formMessage.textContent = "Consultando Mercado Libre…";
+				try {
+					await cloudRequest("refresh-price", "POST", { productId: product.id });
+					await loadCloudProducts();
+					formMessage.textContent = "Precio actualizado desde Mercado Libre.";
+				} catch (error) {
+					formMessage.textContent = error instanceof Error ? error.message : "No se pudo consultar el precio.";
+					button.disabled = false;
+				}
+				return;
+			}
+			editingProductId = product.id;
+			document.querySelector("#priceDialogProduct").textContent = product.name;
+			updatedPriceInput.value = String(latestPrice(product));
+			priceDialog.showModal();
+			updatedPriceInput.focus();
+		} else if (button.dataset.action === "delete" && window.confirm(`¿Eliminar “${product.name}” y su historial?`)) {
+			if (cloudMode) {
+				const { error } = await supabaseClient.from("products").delete().eq("id", product.id);
+				if (error) {
+					formMessage.textContent = "No pude eliminar el producto. Revisa tu sesión.";
+					return;
+				}
+				await loadCloudProducts();
+				return;
+			}
+			products = products.filter((item) => item.id !== product.id);
+			saveProducts();
+			render();
+		}
+	});
+
+	updateForm.addEventListener("submit", (event) => {
+		event.preventDefault();
+		const price = Number(updatedPriceInput.value);
+		const product = products.find((item) => item.id === editingProductId);
+		if (!product || !isValidPrice(price)) return;
+
+		product.history.push({ price, date: new Date().toISOString() });
+		saveProducts();
+		priceDialog.close();
+		editingProductId = null;
+		render();
+	});
+
+	function closeDialog() {
+		priceDialog.close();
+		editingProductId = null;
+	}
+
+	document.querySelector("#closePriceDialog").addEventListener("click", closeDialog);
+	document.querySelector("#cancelPriceUpdate").addEventListener("click", closeDialog);
+	priceDialog.addEventListener("click", (event) => {
+		if (event.target === priceDialog) closeDialog();
+	});
+	searchInput.addEventListener("input", render);
+
+	document.querySelector("#exportProducts").addEventListener("click", () => {
+		const file = new Blob([JSON.stringify(products, null, 2)], { type: "application/json" });
+		const downloadUrl = URL.createObjectURL(file);
+		const link = document.createElement("a");
+		link.href = downloadUrl;
+		link.download = `radar-precios-${new Date().toISOString().slice(0, 10)}.json`;
+		link.click();
+		URL.revokeObjectURL(downloadUrl);
+	});
+
+	async function refreshMercadoLibreStatus() {
+		try {
+			const status = await cloudRequest("mercadolibre-status");
+			const statusLabel = document.querySelector("#connectionStatus");
+			statusLabel.textContent = status.connected
+				? "Mercado Libre conectado ✓"
+				: "Mercado Libre no conectado";
+			statusLabel.classList.toggle("is-connected", status.connected);
+			document.querySelector("#connectMercadoLibre").textContent = status.connected
+				? "Volver a conectar Mercado Libre"
+				: "Conectar Mercado Libre";
+		} catch (error) {
+			authMessage.textContent = error instanceof Error ? error.message : "No pude revisar la conexión.";
+		}
+	}
+
+	const demo = document.querySelector("#radarDemo");
+	const demoDay = document.querySelector("#demoDay");
+	const sample = [1999, 1849, 1899, 2050, 1799, 1699, 1799, 1549, 1650, 1499]
+		.map((price, i) => ({ price, date: new Date(2026, 10, i + 1, 12).toISOString() }));
+	function showDemo() {
+		const history = sample.slice(0, Number(demoDay.value));
+		const card = renderProduct({
+			id: "demo", name: "Mouse inalámbrico", url: "https://www.mercadolibre.com.mx/",
+			currencyCode: "MXN", targetCurrencyCode: "MXN", targetPrice: 1500, history,
+		});
+		card.querySelectorAll(".product-actions, .product-link, .product-footnote").forEach(el => el.remove());
+		card.querySelector(".product-store").textContent = "Ejemplo de seguimiento";
+		card.querySelector(".price-history").open = Boolean(demo.querySelector("details[open]"));
+		document.querySelector("#demoCard").replaceChildren(card);
+		const date = new Date(history.at(-1).date).toLocaleDateString("es-MX", {day:"numeric", month:"short", year:"numeric"});
+		document.querySelector("#demoDate").value = date;
+		demoDay.setAttribute("aria-valuetext", date);
+	}
+	if (demo && demoDay) {
+		demo.hidden = false;
+		showDemo();
+		demoDay.addEventListener("input", showDemo);
+	}
+
+	async function setCloudSession(session) {
+		if (demo) demo.hidden = Boolean(session);
+		authForm.hidden = Boolean(session);
+		accountControls.hidden = !session;
+		trackerApp.hidden = !session;
+		if (!session) {
+			products = [];
+			render();
+			return;
+		}
+
+		document.querySelector("#accountEmail").textContent = session.user.email || "Sesión iniciada";
+		await refreshMercadoLibreStatus();
+		try {
+			await loadCloudProducts();
+		} catch (error) {
+			formMessage.textContent = error instanceof Error ? error.message : "No pude cargar tus productos.";
+		}
+	}
+
+	async function signUp() {
+		authMessage.textContent = "";
+		const { data, error } = await supabaseClient.auth.signUp({
+			email: document.querySelector("#authEmail").value.trim(),
+			password: document.querySelector("#authPassword").value,
+			options: { emailRedirectTo: window.location.origin + "/radar.html" },
+		});
+		if (error) throw error;
+		if (data.session) await setCloudSession(data.session);
+		else authMessage.textContent = "Cuenta creada. Revisa tu correo para confirmar el registro y luego inicia sesión.";
+	}
+
+	authForm.addEventListener("submit", async (event) => {
+		event.preventDefault();
+		authMessage.textContent = "";
+		try {
+			const { error } = await supabaseClient.auth.signInWithPassword({
+				email: document.querySelector("#authEmail").value.trim(),
+				password: document.querySelector("#authPassword").value,
+			});
+			if (error) authMessage.textContent = error.message;
+		} catch (error) {
+			authMessage.textContent = error instanceof Error ? error.message : "No pude iniciar sesión.";
+		}
+	});
+
+	document.querySelector("#signUpButton").addEventListener("click", async () => {
+		try {
+			await signUp();
+		} catch (error) {
+			authMessage.textContent = error instanceof Error ? error.message : "No pude crear la cuenta.";
+		}
+	});
+
+	document.querySelector("#signOutButton").addEventListener("click", async () => {
+		const { error } = await supabaseClient.auth.signOut();
+		if (error) authMessage.textContent = error.message;
+	});
+
+	document.querySelector("#connectMercadoLibre").addEventListener("click", async () => {
+		authMessage.textContent = "Abriendo autorización de Mercado Libre…";
+		try {
+			const response = await cloudRequest("mercadolibre-oauth?action=start", "POST", {});
+			window.location.assign(response.authorizationUrl);
+		} catch (error) {
+			authMessage.textContent = error instanceof Error ? error.message : "No pude iniciar la conexión.";
+		}
+	});
+
+	async function initializeCloud() {
+		const callbackResult = new URLSearchParams(window.location.search).get("meli");
+		if (callbackResult === "connected") authMessage.textContent = "Mercado Libre conectado correctamente.";
+		if (callbackResult === "error") authMessage.textContent = "No se pudo conectar Mercado Libre. Revisa la configuración OAuth e inténtalo de nuevo.";
+		if (callbackResult) window.history.replaceState({}, "", `${window.location.pathname}${window.location.hash}`);
+
+		supabaseClient.auth.onAuthStateChange((_event, session) => {
+			window.setTimeout(() => void setCloudSession(session), 0);
+		});
+		const { data, error } = await supabaseClient.auth.getSession();
+		if (error) authMessage.textContent = error.message;
+		await setCloudSession(data.session);
+	}
+
+	if (cloudMode) void initializeCloud();
+	else render();
+})();
