@@ -27,7 +27,7 @@
 	const cloudMode = Boolean(cloudConfig.url && cloudConfig.anonKey && window.supabase?.createClient);
 	const supabaseClient = cloudMode
 		? window.supabase.createClient(cloudConfig.url, cloudConfig.anonKey, {
-			auth: { storage: window.sessionStorage, storageKey: "radar.auth.v1" },
+			auth: { storage: window.sessionStorage, storageKey: "radar.auth.v1", flowType: "pkce" },
 		})
 		: null;
 	const cloudAuth = document.querySelector("#cloudAuth");
@@ -656,8 +656,11 @@
 			options: { emailRedirectTo: window.location.origin + "/radar.html" },
 		});
 		if (error) {
-			if (error.code === "email_address_not_authorized" || error.code === "over_email_send_rate_limit") {
-				throw new Error("No se pudo enviar el correo de confirmación. El servicio de correo tiene restricciones de envío.");
+			if (["email_address_not_authorized", "over_email_send_rate_limit"].includes(error.code)) {
+				const reason = error.code === "over_email_send_rate_limit"
+					? "Se alcanzó el límite de correos de confirmación. Intenta más tarde."
+					: "El servicio de correo aún no admite esta dirección.";
+				throw new Error(reason + (googleAccess?.hidden !== false ? "" : " También puedes continuar con Google."));
 			}
 			throw error;
 		}
@@ -708,13 +711,65 @@
 		}
 	});
 
+	const googleAccess = document.querySelector("#googleAccess");
+	const googleSignIn = document.querySelector("#googleSignIn");
+
+	async function checkGoogleProvider() {
+		try {
+			const response = await fetch(new URL("/auth/v1/settings", cloudConfig.url), {
+				headers: { apikey: cloudConfig.anonKey },
+				cache: "no-store",
+				signal: AbortSignal.timeout(8000),
+			});
+			if (response.ok) googleAccess.hidden = (await response.json()).external?.google !== true;
+		} catch {
+			// Keep email login available if the provider settings cannot be read.
+			googleAccess.hidden = true;
+		}
+	}
+
+	googleSignIn?.addEventListener("click", async () => {
+		if (googleAccess.hidden || googleSignIn.disabled) return;
+		googleSignIn.disabled = true;
+		authMessage.textContent = "Abriendo Google…";
+		try {
+			const { error } = await supabaseClient.auth.signInWithOAuth({
+				provider: "google",
+				options: { redirectTo: new URL("radar.html", location.href).href },
+			});
+			if (error) throw error;
+		} catch {
+			googleSignIn.disabled = false;
+			authMessage.textContent = "No se pudo abrir Google. Intenta de nuevo o usa tu correo.";
+		}
+	});
+	window.addEventListener("pageshow", (event) => {
+		if (event.persisted && googleSignIn?.disabled) {
+			googleSignIn.disabled = false;
+			authMessage.textContent = "";
+		}
+	});
+
 	async function initializeCloud() {
+		if (googleAccess) void checkGoogleProvider();
+		const query = new URLSearchParams(location.search);
+		const hash = new URLSearchParams(location.hash.slice(1));
+		const authFailed = query.has("error") || hash.has("error");
+		const hasCode = query.has("code");
+		if (authFailed) {
+			authMessage.textContent = "El inicio de sesión se canceló o expiró. Puedes volver a intentarlo.";
+			window.history.replaceState({}, "", location.pathname);
+		}
 		const callbackResult = new URLSearchParams(window.location.search).get("meli");
 		if (callbackResult === "connected") authMessage.textContent = "Mercado Libre conectado correctamente.";
 		if (callbackResult === "error") authMessage.textContent = "No se pudo conectar Mercado Libre. Revisa la configuración OAuth e inténtalo de nuevo.";
 		if (callbackResult) window.history.replaceState({}, "", `${window.location.pathname}${window.location.hash}`);
 
-		supabaseClient.auth.onAuthStateChange((_event, session) => {
+		supabaseClient.auth.onAuthStateChange((event, session) => {
+			if (event === "INITIAL_SESSION" && hasCode) {
+				window.history.replaceState({}, "", location.pathname);
+				if (!session && !authFailed) authMessage.textContent = "Si confirmaste tu correo en otra pestaña, inicia sesión con tu contraseña. Si usaste Google, vuelve a intentarlo en esta pestaña.";
+			}
 			window.setTimeout(() => void setCloudSession(session), 0);
 		});
 	}

@@ -997,3 +997,31 @@ body.tracker-page {
 .member-row div { flex: 1 1 215px; min-width: 0; overflow-wrap: anywhere; }
 .member-row small { display: block; color: var(--tracker-muted); }
 .member-row button { font-size: .8rem; }
+
+#googleSignIn {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid #747775;
+  border-radius: 22px;
+  background: #fff;
+  color: #1f1f1f;
+  font: 500 14px/20px Arial, sans-serif;
+}
+#googleSignIn:hover { background: #eef3fd; }
+#googleSignIn:focus-visible { outline: 3px solid #c29bff; outline-offset: 3px; }
+#googleSignIn:disabled { opacity: .65; cursor: wait; }
+#googleAccess span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: .75rem;
+  color: #c8c5d7;
+}
+#googleAccess span::before, #googleAccess span::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--tracker-border);
+}

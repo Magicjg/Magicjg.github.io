@@ -64,3 +64,11 @@ La demo es pública. El correo confirmado habilita una solicitud pendiente. Solo
 El propietario se reserva en radar_private.owner con la huella SHA-256 del correo en minúsculas, fuera del código. La primera confirmación coincidente vincula el UUID. No se usa el orden de registro para asignar privilegios. No incluyas datos del propietario en migraciones. Para una instalación nueva configura la reserva antes de registrar al propietario.
 
 El sitio de producción acepta el retorno de autenticación en radar.html por HTTPS. Las sesiones se guardan en la pestaña. Usa un proyecto separado para pruebas locales. Si cambias de proyecto, actualiza también connect-src en radar.html. Prueba los permisos en una base efímera con Node 24 y @electric-sql/pglite mediante `node --test supabase/approval.test.cjs supabase/radar.test.mjs`.
+
+## Acceso con Google
+
+En Google Auth Platform crea un cliente OAuth de aplicación web para público externo. Usa como origen JavaScript `https://magicjg.github.io` y como URI de redireccionamiento `https://TU_PROJECT_REF.supabase.co/auth/v1/callback`. Para una prueba, agrega las cuentas de prueba desde la sección Público si Google lo requiere. Usa únicamente los permisos de identidad básicos (openid, email y perfil).
+
+En Supabase, Authentication → Sign In / Providers → Google, habilita el proveedor y guarda el ID y el secreto del cliente web. Conserva la validación de nonce. Las credenciales no se guardan en este repositorio. El retorno de Supabase está en radar.html. La URI de Mercado Libre es independiente.
+
+El botón se muestra al cargar la página solo cuando Supabase indica que Google está activo. PKCE usa almacenamiento de sesión de la pestaña. Una cuenta nueva verificada queda pendiente de aprobación. Comprueba con una cuenta de prueba que solo vea la demo hasta su aprobación y que el administrador conserve el acceso con contraseña.
