@@ -4,6 +4,9 @@ export function corsHeaders(origin: string | null): Record<string, string> {
     "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Vary": "Origin",
+    "Cache-Control": "no-store",
+    "Referrer-Policy": "no-referrer",
+    "X-Content-Type-Options": "nosniff",
   };
 
   if (configuredOrigin && origin === configuredOrigin) headers["Access-Control-Allow-Origin"] = configuredOrigin;

@@ -11,7 +11,7 @@ Este backend conecta la página estática de GitHub Pages con Mercado Libre. Sup
 ## Preparación
 
 1. Instala/usa Supabase CLI y ejecuta `supabase link --project-ref TU_PROJECT_REF` desde la carpeta `Magicjg.github.io`.
-2. Aplica la migración con `supabase db push`.
+2. Aplica la migración con `supabase db push --remote`.
 3. En Mercado Libre Developers, crea una aplicación con redirect URI exactamente igual a:
    `https://TU_PROJECT_REF.supabase.co/functions/v1/mercadolibre-oauth`
 4. Configura los secretos de las Edge Functions (no los agregues a Git):
@@ -32,7 +32,7 @@ Este backend conecta la página estática de GitHub Pages con Mercado Libre. Sup
    `supabase functions deploy mercadolibre-status`
    `supabase functions deploy refresh-price`
    `supabase functions deploy refresh-prices --no-verify-jwt`
-6. En Supabase Auth, agrega `https://magicjg.github.io/radar.html` a los redirect URLs y activa el método de acceso por email/contraseña. Si el radar será solo personal, crea tu cuenta y desactiva después el registro público.
+6. En Supabase Auth, agrega `https://magicjg.github.io/radar.html` a los redirect URLs y activa el método de acceso por email/contraseña. Mantén la confirmación de correo y configura SMTP para permitir registros externos.
 7. Copia la URL del proyecto y la anon/publishable key a `supabase-config.js`. Esa clave pública está protegida por RLS; nunca copies aquí la service-role key ni el secreto de Mercado Libre.
 8. Para consultar cada 12 horas crea dos entradas en Supabase Vault. Guarda la URL del proyecto en `radar_url` y el mismo valor de `CRON_SECRET` en `radar_cron_secret`. Ejecuta [schedule.sql](./schedule.sql) en SQL Editor. Comprueba el trabajo en Cron y la respuesta HTTP en `net._http_response`. Revisa también el campo `failed` del JSON aunque el estado sea 200.
 
@@ -56,3 +56,11 @@ Este backend conecta la página estática de GitHub Pages con Mercado Libre. Sup
 La integración parte con artículos de Mercado Libre México (ID `MLM`). Los enlaces cortos y los artículos de otros países quedan fuera de esta primera versión.
 
 El Cron pagina los registros y el servicio inicial está orientado a una lista personal de hasta 100 productos por cuenta. El OAuth solicita `offline_access` y solo lectura (`read`) para renovar tokens sin habilitar operaciones de escritura; el flujo usa `state` y PKCE S256.
+
+## Control de acceso
+
+La demo es pública. El correo confirmado habilita una solicitud pendiente. Solo el superadministrador puede aprobar, rechazar, suspender o reactivar cuentas. Cada usuario ve únicamente sus propios productos. La suspensión conserva el historial y excluye al usuario de las próximas consultas programadas.
+
+El propietario se reserva en radar_private.owner con la huella SHA-256 del correo en minúsculas, fuera del código. La primera confirmación coincidente vincula el UUID. No se usa el orden de registro para asignar privilegios. No incluyas datos del propietario en migraciones. Para una instalación nueva configura la reserva antes de registrar al propietario.
+
+El sitio de producción acepta el retorno de autenticación en radar.html por HTTPS. Las sesiones se guardan en la pestaña. Usa un proyecto separado para pruebas locales. Si cambias de proyecto, actualiza también connect-src en radar.html. Prueba los permisos en una base efímera con Node 24 y @electric-sql/pglite mediante `node --test supabase/approval.test.cjs supabase/radar.test.mjs`.

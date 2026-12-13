@@ -3,6 +3,8 @@
 
 <head>
   <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0; connect-src https://uxvcyraebkyjwybpckcq.supabase.co; style-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#11121a">
   <meta name="description" content="Registra y consulta el historial de precios de tus productos favoritos.">
@@ -15,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0" integrity="sha384-WNkkpSDVun++lc5olg6hk3UJoG6WIndnfdfLtjOTYBJYWqroRMUETn46wGgXAmM5" crossorigin="anonymous"></script>
   <script src="./supabase-config.js"></script>
   <script src="./script.js" defer></script>
 </head>
@@ -53,14 +55,14 @@
             <span class="panel-icon" aria-hidden="true">⇄</span>
             <div>
               <h2>Conecta tu radar</h2>
-              <p>Inicia sesión para guardar tus productos. La conexión con Mercado Libre está pendiente de autorización.</p>
+              <p>Confirma tu correo y espera la aprobación del administrador. La conexión con Mercado Libre sigue en revisión.</p>
             </div>
           </div>
           <form id="authForm" class="tracker-auth-form">
             <label for="authEmail">Correo</label>
             <input id="authEmail" type="email" autocomplete="email" placeholder="tu@correo.com" required>
             <label for="authPassword">Contraseña</label>
-            <input id="authPassword" type="password" autocomplete="current-password" minlength="8" placeholder="Mínimo 8 caracteres" required>
+            <input id="authPassword" type="password" autocomplete="current-password" minlength="12" placeholder="Mínimo 12 caracteres" required>
             <div class="tracker-auth-actions">
               <button id="signInButton" class="tracker-primary" type="submit">Iniciar sesión</button>
               <button id="signUpButton" class="tracker-secondary" type="button">Crear cuenta</button>
@@ -68,16 +70,27 @@
           </form>
           <div id="accountControls" class="tracker-account-controls" hidden>
             <span id="accountEmail" class="account-email"></span>
-            <span id="connectionStatus" class="connection-status">Mercado Libre no conectado</span>
+            <strong id="accessStatus" aria-live="polite"></strong>
+            <button id="checkAccess" type="button" class="tracker-secondary">Revisar acceso</button>
+            <span id="connectionStatus" hidden class="connection-status">Mercado Libre no conectado</span>
             <div class="tracker-auth-actions">
-              <button id="connectMercadoLibre" class="tracker-primary" type="button">Conectar Mercado Libre</button>
+              <button id="connectMercadoLibre" hidden class="tracker-primary" type="button">Conectar Mercado Libre</button>
               <button id="signOutButton" class="tracker-secondary" type="button">Cerrar sesión</button>
             </div>
           </div>
           <p id="authMessage" class="tracker-auth-message" aria-live="polite"></p>
         </section>
 
-        <div id="trackerApp">
+        <section id="adminPanel" class="tracker-panel" hidden aria-labelledby="adminTitle">
+          <div class="demo-heading">
+            <h2 id="adminTitle">Administrar cuentas</h2>
+            <button class="tracker-secondary" id="reloadMembers" type="button">Actualizar</button>
+          </div>
+          <p id="memberMessage" role="status"></p>
+          <div id="memberList"></div>
+        </section>
+
+        <div id="trackerApp" hidden>
         <div class="tracker-notice" role="note">
           <span aria-hidden="true">ⓘ</span>
           <p><strong>Seguimiento manual en esta versión.</strong> Agrega el precio actual y actualízalo cuando quieras. Tu historial se guarda en este navegador. La consulta automática de tiendas requiere conectar una API y un servicio externo.</p>

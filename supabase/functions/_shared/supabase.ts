@@ -22,5 +22,11 @@ export async function authenticatedUserId(request: Request): Promise<string> {
   });
   const { data, error } = await client.auth.getUser(token);
   if (error || !data.user) throw new Error("La sesión no es válida o expiró.");
+  await requireApproved(data.user.id);
   return data.user.id;
+}
+
+export async function requireApproved(userId: string): Promise<void> {
+  const { data, error } = await adminClient().rpc("radar_enabled", { member_id: userId });
+  if (error || data !== true) throw new Error("Tu cuenta no tiene acceso autorizado a Radar.");
 }

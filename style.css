@@ -990,3 +990,10 @@ body.tracker-page {
 #demoDay { width: 100%; accent-color: #a484ff; cursor: pointer; margin-top: 8px; }
 #demoDate { color: #83efbd; }
 #radarDemo[hidden], .tracker-page [hidden] { display: none !important; }
+
+#adminPanel { max-width: 760px; margin: 24px auto; padding: 22px; }
+#memberMessage, #accessStatus { font-size: .85rem; color: #d6c6ff; }
+.member-row { display: flex; align-items: center; flex-wrap: wrap; padding: 14px 0; gap: 10px; border-top: 1px solid var(--tracker-border); }
+.member-row div { flex: 1 1 215px; min-width: 0; overflow-wrap: anywhere; }
+.member-row small { display: block; color: var(--tracker-muted); }
+.member-row button { font-size: .8rem; }

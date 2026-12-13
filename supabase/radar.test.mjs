@@ -10,6 +10,9 @@ test("La oferta del vendedor se distingue del catálogo", () => {
     catalog + "?pdp_filters=item_id%3A" + id,
     "https://articulo.mercadolibre.com.mx/MLM-4384391126-mouse-_JM",
   ]) assert.equal(parseMercadoLibreUrl(link).itemId, id);
+  for (const host of ["user@mercadolibre.com.mx", "mercadolibre.com.mx:8080", "mercadolibre.com.mx.example.org"]) {
+    assert.throws(() => parseMercadoLibreUrl("https://" + host + "/MLM4384391126"));
+  }
   assert.throws(() => parseMercadoLibreUrl(catalog), /catálogo/);
   assert.throws(() => parseMercadoLibreUrl("https://example.org/MLM4384391126"));
 });

@@ -18,4 +18,5 @@ verify_jwt = false
 
 [auth]
 site_url = "https://magicjg.github.io/radar.html"
-additional_redirect_urls = ["https://magicjg.github.io/radar.html", "http://localhost:3000/radar.html"]
+additional_redirect_urls = ["https://magicjg.github.io/radar.html"]
+minimum_password_length = 12

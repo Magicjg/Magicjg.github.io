@@ -14,9 +14,8 @@ Deno.serve(async (request) => {
   const pageSize = 100;
   for (let offset = 0; ; offset += pageSize) {
     const { data: page, error } = await admin
-      .from("products")
+      .from("radar_scheduled_products")
       .select("id, user_id, external_id")
-      .eq("active", true)
       .order("id", { ascending: true })
       .range(offset, offset + pageSize - 1);
     if (error) return Response.json({ error: "No pude cargar productos para actualizar." }, { status: 500 });

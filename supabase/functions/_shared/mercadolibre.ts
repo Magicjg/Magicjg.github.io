@@ -22,7 +22,7 @@ export function parseMercadoLibreUrl(value: unknown): { itemId: string; siteId: 
   }
 
   const hostname = url.hostname.toLowerCase();
-  if (url.protocol !== "https:" || !(hostname === "mercadolibre.com.mx" || hostname.endsWith(".mercadolibre.com.mx"))) {
+  if (url.username || url.password || url.port || url.protocol !== "https:" || !(hostname === "mercadolibre.com.mx" || hostname.endsWith(".mercadolibre.com.mx"))) {
     throw new Error("Por ahora solo se aceptan enlaces de Mercado Libre México.");
   }
 

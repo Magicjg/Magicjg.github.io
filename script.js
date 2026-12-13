@@ -26,7 +26,9 @@
 	const cloudConfig = window.RADAR_SUPABASE_CONFIG || {};
 	const cloudMode = Boolean(cloudConfig.url && cloudConfig.anonKey && window.supabase?.createClient);
 	const supabaseClient = cloudMode
-		? window.supabase.createClient(cloudConfig.url, cloudConfig.anonKey)
+		? window.supabase.createClient(cloudConfig.url, cloudConfig.anonKey, {
+			auth: { storage: window.sessionStorage, storageKey: "radar.auth.v1" },
+		})
 		: null;
 	const cloudAuth = document.querySelector("#cloudAuth");
 	const trackerApp = document.querySelector("#trackerApp");
@@ -42,6 +44,7 @@
 	const updateForm = document.querySelector("#priceUpdateForm");
 	const updatedPriceInput = document.querySelector("#updatedPrice");
 	let editingProductId = null;
+	let sessionVersion = 0;
 	let products = cloudMode ? [] : loadProducts();
 
 	if (cloudMode) {
@@ -201,11 +204,12 @@
 			}))
 			.filter((entry) => isValidPrice(entry.price) && !Number.isNaN(Date.parse(entry.date)))
 			.sort((left, right) => Date.parse(left.date) - Date.parse(right.date));
-		if (history.length === 0) return null;
+		const url = safeProductUrl(row.product_url);
+		if (!history.length || !url || !/^https:\/\/([a-z0-9-]+\.)*mercadolibre\.com\.mx\//i.test(url)) return null;
 		return {
 			id: row.id,
 			name: row.title,
-			url: row.product_url,
+			url,
 			targetPrice: row.target_price == null ? null : Number(row.target_price),
 			currencyCode: history.at(-1).currencyCode,
 			targetCurrencyCode: row.target_currency_code || row.currency_code || "MXN",
@@ -233,6 +237,7 @@
 	}
 
 	async function loadCloudProducts() {
+		const version = sessionVersion;
 		const { data, error } = await supabaseClient
 			.from("products")
 			.select("id, title, product_url, currency_code, target_price, target_currency_code, active, last_error, last_checked_at, created_at")
@@ -259,6 +264,7 @@
 				if (!snapshots || snapshots.length < 500) break;
 			}
 		}
+		if (version !== sessionVersion) return;
 		products = productRows
 			.map((product) => mapCloudProduct({
 				...product,
@@ -543,19 +549,97 @@
 		demoDay.addEventListener("input", showDemo);
 	}
 
-	async function setCloudSession(session) {
-		if (demo) demo.hidden = Boolean(session);
-		authForm.hidden = Boolean(session);
-		accountControls.hidden = !session;
-		trackerApp.hidden = !session;
-		if (!session) {
-			products = [];
-			render();
+	const adminPanel = document.querySelector("#adminPanel");
+	const accessStatus = document.querySelector("#accessStatus");
+	const checkAccess = document.querySelector("#checkAccess");
+	const connectButton = document.querySelector("#connectMercadoLibre");
+	const memberList = document.querySelector("#memberList");
+	const memberMessage = document.querySelector("#memberMessage");
+	const labels = {
+		admin: "Superadministrador", approved: "Acceso aprobado", pending: "Pendiente de aprobación",
+		denied: "Solicitud rechazada", suspended: "Acceso suspendido",
+	};
+
+	async function loadMembers() {
+		const version = sessionVersion;
+		memberMessage.textContent = "Cargando cuentas…";
+		const {data, error} = await supabaseClient.rpc("radar_accounts");
+		if (version !== sessionVersion) return;
+		memberList.replaceChildren();
+		if (error) {
+			memberMessage.textContent = "No se pudo consultar la lista de cuentas.";
 			return;
 		}
+		memberMessage.textContent = data.length
+			? "Pendientes de aprobación · " + data.filter(m => m.status === "pending").length
+			: "Aún no hay otras cuentas con correo confirmado.";
+		for (const member of data) {
+			const row = makeElement("div", "member-row");
+			const info = makeElement("div", "", member.email);
+			info.append(makeElement("small", "", labels[member.status] + " · " + dateFormatter.format(new Date(member.registered))));
+			row.append(info);
+			function addDecision(label, decision) {
+				const button = makeElement("button", decision === "approved" ? "tracker-primary" : "tracker-secondary", label);
+				button.type = "button";
+				button.addEventListener("click", async () => {
+					if (!confirm("¿" + label + " el acceso de " + member.email + "?")) return;
+					row.querySelectorAll("button").forEach(el => { el.disabled = true; });
+					const result = await supabaseClient.rpc("radar_decide", {member_id: member.id, decision});
+					if (version !== sessionVersion) return;
+					await loadMembers();
+					if (result.error && version === sessionVersion) memberMessage.textContent = "No se pudo cambiar el acceso. Revisa el estado actual.";
+				});
+				row.append(button);
+			}
+			if (member.status === "approved") addDecision("Suspender", "suspended");
+			else addDecision(member.status === "suspended" ? "Reactivar" : "Aprobar", "approved");
+			if (member.status === "pending") addDecision("Rechazar", "denied");
+			memberList.append(row);
+		}
+	}
+	document.querySelector("#reloadMembers").addEventListener("click", loadMembers);
+	checkAccess.addEventListener("click", async () => {
+		const {data} = await supabaseClient.auth.getSession();
+		await setCloudSession(data.session);
+	});
 
-		document.querySelector("#accountEmail").textContent = session.user.email || "Sesión iniciada";
+	async function setCloudSession(session) {
+		const version = ++sessionVersion;
+		trackerApp.hidden = true;
+		adminPanel.hidden = true;
+		memberList.replaceChildren();
+		memberMessage.textContent = "";
+		accessStatus.textContent = "";
+		connectButton.hidden = true;
+		document.querySelector("#connectionStatus").hidden = true;
+		checkAccess.hidden = true;
+		authForm.hidden = Boolean(session);
+		accountControls.hidden = !session;
+		if (demo) demo.hidden = false;
+		document.querySelector("#accountEmail").textContent = session?.user.email || "";
+		form.reset();
+		searchInput.value = "";
+		formMessage.textContent = "";
+		products = [];
+		render();
+		if (!session) return;
+		authForm.reset();
+		const { data: role, error } = await supabaseClient.rpc("radar_access");
+		if (version !== sessionVersion) return;
+		checkAccess.hidden = false;
+		accessStatus.textContent = error ? "No se pudo verificar tu acceso." : labels[role] || labels.pending;
+		if (error || !["admin","approved"].includes(role)) return;
+		if (demo) demo.hidden = true;
+		if (role === "admin") {
+			adminPanel.hidden = false;
+			void loadMembers();
+		}
+		checkAccess.hidden = true;
+		trackerApp.hidden = false;
+		connectButton.hidden = false;
+		document.querySelector("#connectionStatus").hidden = false;
 		await refreshMercadoLibreStatus();
+		if (version !== sessionVersion) return;
 		try {
 			await loadCloudProducts();
 		} catch (error) {
@@ -564,15 +648,23 @@
 	}
 
 	async function signUp() {
+		if (!authForm.reportValidity()) return;
 		authMessage.textContent = "";
 		const { data, error } = await supabaseClient.auth.signUp({
 			email: document.querySelector("#authEmail").value.trim(),
 			password: document.querySelector("#authPassword").value,
 			options: { emailRedirectTo: window.location.origin + "/radar.html" },
 		});
-		if (error) throw error;
-		if (data.session) await setCloudSession(data.session);
-		else authMessage.textContent = "Cuenta creada. Revisa tu correo para confirmar el registro y luego inicia sesión.";
+		if (error) {
+			if (error.code === "email_address_not_authorized" || error.code === "over_email_send_rate_limit") {
+				throw new Error("No se pudo enviar el correo de confirmación. El servicio de correo tiene restricciones de envío.");
+			}
+			throw error;
+		}
+		if (!data.session) {
+			authForm.reset();
+			authMessage.textContent = "Revisa tu correo para confirmar el registro. Después, inicia sesión para consultar tu acceso.";
+		}
 	}
 
 	authForm.addEventListener("submit", async (event) => {
@@ -606,7 +698,11 @@
 		authMessage.textContent = "Abriendo autorización de Mercado Libre…";
 		try {
 			const response = await cloudRequest("mercadolibre-oauth?action=start", "POST", {});
-			window.location.assign(response.authorizationUrl);
+			const destination = new URL(response.authorizationUrl);
+			if (destination.origin !== "https://auth.mercadolibre.com.mx" || destination.pathname !== "/authorization") {
+				throw new Error("La dirección de autorización no es válida.");
+			}
+			window.location.assign(destination.href);
 		} catch (error) {
 			authMessage.textContent = error instanceof Error ? error.message : "No pude iniciar la conexión.";
 		}
@@ -621,11 +717,15 @@
 		supabaseClient.auth.onAuthStateChange((_event, session) => {
 			window.setTimeout(() => void setCloudSession(session), 0);
 		});
-		const { data, error } = await supabaseClient.auth.getSession();
-		if (error) authMessage.textContent = error.message;
-		await setCloudSession(data.session);
 	}
 
 	if (cloudMode) void initializeCloud();
-	else render();
+	else if (cloudConfig.url || cloudConfig.anonKey) {
+		cloudAuth.hidden = false;
+		authForm.hidden = true;
+		authMessage.textContent = "No se pudo cargar la conexión segura. Recarga la página para iniciar sesión.";
+	} else {
+		trackerApp.hidden = false;
+		render();
+	}
 })();

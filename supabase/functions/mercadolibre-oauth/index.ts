@@ -1,5 +1,5 @@
 import { preflightResponse, redirectResponse, jsonResponse } from "../_shared/http.ts";
-import { authenticatedUserId, adminClient } from "../_shared/supabase.ts";
+import { authenticatedUserId, adminClient, requireApproved } from "../_shared/supabase.ts";
 
 const encoder = new TextEncoder();
 
@@ -44,16 +44,18 @@ Deno.serve(async (request) => {
     try {
       const userId = await authenticatedUserId(request);
       const clientId = Deno.env.get("MELI_CLIENT_ID");
-      if (!clientId) throw new Error("Falta configurar MELI_CLIENT_ID en Supabase.");
+      if (!clientId || !Deno.env.get("MELI_CLIENT_SECRET")) {
+        return jsonResponse(request, { error: "La conexión con Mercado Libre aún no está habilitada." }, 503);
+      }
 
       const state = crypto.randomUUID();
       const { verifier, challenge } = await createPkcePair();
-      const { error } = await admin.from("mercadolibre_oauth_states").insert({
+      const { error } = await admin.from("mercadolibre_oauth_states").upsert({
         state: await sha256(state),
         code_verifier: verifier,
         user_id: userId,
         expires_at: new Date(Date.now() + 10 * 60 * 1000).toISOString(),
-      });
+      }, { onConflict: "user_id" });
       if (error) throw new Error("No pude iniciar la conexión segura con Mercado Libre.");
 
       const authorizeUrl = new URL("https://auth.mercadolibre.com.mx/authorization");
@@ -74,7 +76,7 @@ Deno.serve(async (request) => {
     const code = url.searchParams.get("code");
     const state = url.searchParams.get("state");
     const oauthError = url.searchParams.get("error");
-    if (!state || !code || oauthError) return redirectResponse(request, returnToApp("error"));
+    if (!state || state.length !== 36 || !code || code.length > 2048 || oauthError) return redirectResponse(request, returnToApp("error"));
 
     try {
       const { data: stateRow, error: stateError } = await admin
@@ -87,6 +89,7 @@ Deno.serve(async (request) => {
         return redirectResponse(request, returnToApp("error"));
       }
 
+      await requireApproved(stateRow.user_id);
       const clientId = Deno.env.get("MELI_CLIENT_ID");
       const clientSecret = Deno.env.get("MELI_CLIENT_SECRET");
       if (!clientId || !clientSecret) throw new Error("Falta configurar la aplicación de Mercado Libre.");
@@ -106,7 +109,7 @@ Deno.serve(async (request) => {
         signal: AbortSignal.timeout(15_000),
       });
       const tokens = await tokenResponse.json();
-      if (!tokenResponse.ok || !tokens.access_token || !tokens.refresh_token) {
+      if (!tokenResponse.ok || !tokens.access_token || !tokens.refresh_token || !(Number(tokens.expires_in) > 0)) {
         throw new Error("Mercado Libre no autorizó la conexión. Verifica el redirect URI y las credenciales.");
       }
 
@@ -120,8 +123,7 @@ Deno.serve(async (request) => {
       });
       if (saveError) throw new Error("No pude guardar la conexión de forma segura.");
       return redirectResponse(request, returnToApp("connected"));
-    } catch (error) {
-      console.error("Mercado Libre OAuth callback failed:", error instanceof Error ? error.message : "unknown error");
+    } catch {
       return redirectResponse(request, returnToApp("error"));
     }
   }
