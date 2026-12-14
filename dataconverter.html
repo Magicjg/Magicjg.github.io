@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; worker-src 'self'; img-src 'self' data: blob:; font-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b11">
+  <meta name="description" content="Convierte XML, JSON, CSV y Excel en tu navegador con DataConverter de Alan Juarez.">
+  <title>DataConverter · Alan Juarez</title>
+  <link rel="icon" href="./imagenes/dataconverter.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="apple-touch-icon" sizes="180x180" href="./imagenes/dataconverter-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./imagenes/dataconverter-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./imagenes/dataconverter-512.png">
+  <link rel="icon" href="./imagenes/dataconverter.svg" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="./inicio.css?v=sheets">
+  <link rel="stylesheet" href="./merge/editor.css?v=printer">
+  <link rel="stylesheet" href="./converter/style.css">
+  <script defer src="./sheets/vendor/papaparse.min.js"></script>
+  <script type="module" src="./converter/app.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./" aria-label="Inicio de Alan Juarez"><span>&lt;</span>AJ<span>/&gt;</span></a>
+    <nav><a href="./">Inicio</a><a href="./mergemastersheets.html">Sheets ↗</a>
+      <button id="theme" aria-label="Cambiar tema" title="Cambiar tema">☀</button>
+    </nav>
+  </header>
+  <main id="workspace">
+    <div class="intro">
+      <div>
+        <p class="tag">Conversión de datos</p>
+        <h1>Data<span>Converter</span></h1>
+        <p>Convierte entre XML, JSON, CSV y Excel directamente en tu navegador.</p>
+      </div>
+      <img src="./imagenes/dataconverter.jpg" width="960" height="640" alt="">
+    </div>
+    <div class="row tools">
+      <button id="open">＋ Abrir archivo</button>
+      <input id="file" type="file" accept=".json,.xml,.csv,.xlsx" hidden>
+      <button id="clear">Limpiar</button>
+      <button class="link" id="demo">Probar ejemplo ↗</button>
+    </div>
+    <div class="panels">
+      <section id="input">
+        <div class="row"><label class="tag" for="from">Origen</label>
+          <select id="from"><option>JSON</option><option>XML</option><option>CSV</option><option>XLSX</option></select>
+        </div>
+        <label id="sheets" hidden>Hoja <select id="sheet"></select></label>
+        <textarea id="source" spellcheck="false" autocapitalize="off" aria-label="Datos de origen" placeholder="Pega tu JSON aquí o arrastra un archivo"></textarea>
+        <small id="filename">Se detecta el formato al abrir un archivo.</small>
+      </section>
+      <button id="swap" aria-label="Intercambiar formatos y usar el resultado" title="Intercambiar formatos y usar el resultado">⇄</button>
+      <section id="output">
+        <div class="row"><label class="tag" for="to">Destino</label>
+          <select id="to"><option>CSV</option><option>JSON</option><option>XML</option><option>XLSX</option></select>
+        </div>
+        <textarea id="result" readonly spellcheck="false" aria-label="Resultado" placeholder="Aquí verás la conversión"></textarea>
+        <div id="table" hidden tabindex="0"></div>
+        <small id="info"></small>
+      </section>
+    </div>
+    <div class="row settings">
+      <label id="separator">Separador CSV
+        <select id="delimiter"><option value="">Automático</option><option value=",">Coma</option><option value=";">Punto y coma</option><option value="tab">Tabulación</option><option value="|">Barra vertical</option></select>
+      </label>
+      <label id="records" hidden>Filas de <select id="path"></select></label>
+      <label id="rootField" hidden>Raíz XML <input id="root" value="datos"></label>
+    </div>
+    <div class="row actions">
+      <button class="primary" id="convert">Convertir →</button>
+      <button id="copy" disabled>Copiar</button>
+      <button id="download" disabled>Descargar CSV ↓</button>
+    </div>
+    <p id="status" role="status"></p>
+    <details>
+      <summary>¿Cómo se convierten los datos?</summary>
+      <p>En CSV y Excel la primera fila contiene los encabezados. Se procesa una hoja por vez y se usan los valores guardados, sin formatos ni fórmulas activas. Los campos CSV se leen como texto.</p>
+      <p>Al crear una tabla puedes elegir una lista como origen de las filas. Solo se exporta la rama elegida. Los objetos se expanden en columnas con puntos y las listas internas se guardan como texto JSON. Los valores nulos generan celdas vacías.</p>
+      <p>Los atributos XML usan @ y el texto usa #text. Las etiquetas repetidas forman listas. Esta herramienta está pensada para datos estructurados. No conserva comentarios ni el orden entre etiquetas de nombres diferentes.</p>
+      <p>La salida CSV usa coma en modo automático y protege con un apóstrofo los textos que parecen fórmulas.</p>
+    </details>
+    <p class="privacy"><span>●</span> Tus datos se procesan en este dispositivo. No se envían a un servidor.</p>
+    <noscript>Activa JavaScript para convertir tus archivos.</noscript>
+  </main>
+</body>
+</html>

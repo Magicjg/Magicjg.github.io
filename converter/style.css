@@ -1,0 +1,44 @@
+body { --blue:#85caff }
+body.light { --blue:#075da4 }
+.intro { display:flex; align-items:center; justify-content:space-between; margin:22px 0 }
+.intro img { width:30%; height:auto; mask-image:radial-gradient(ellipse closest-side,black 70%,transparent) }
+.intro h1 { font-size:clamp(2rem,7vw,4.6rem) }
+.intro p:last-child { max-width:48ch }
+h1 span,.intro .tag,#output .tag,.link,summary { color:var(--blue) }
+.primary { background:var(--blue) }
+.tools .link { margin-left:auto }
+.panels { display:grid; grid-template-columns:1fr 1fr; gap:26px; position:relative; margin:16px 0 }
+section { min-width:0; padding:22px 26px; border-radius:22px; border:1px solid var(--edge); background:linear-gradient(125deg,#8954ff16,transparent),var(--panel); display:flex; flex-direction:column; gap:14px }
+section .row { justify-content:space-between }
+#output { background:linear-gradient(135deg,#338aff20,transparent),var(--panel); border-color:#4078b980 }
+#swap { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); border-radius:50%; width:46px; height:46px; padding:0; font-size:1.4rem; color:var(--blue) }
+textarea,#table { flex:1 0 268px; height:268px; width:100%; min-width:0; resize:none; overflow:auto; background:#0002; font:15px/1.6 monospace; padding:14px; border:1px solid var(--edge); border-radius:12px; color:inherit }
+.light textarea,.light #table { background:#f5f7ff }
+small { min-height:1.5em }
+small,textarea::placeholder,details p { color:var(--muted); overflow-wrap:anywhere }
+#table { padding:0; max-height:310px }
+table { border-collapse:collapse; white-space:pre; font-size:.89rem; width:100% }
+th,td { border:1px solid var(--edge); padding:8px; text-align:left }
+th { position:sticky; top:0; background:var(--panel); color:var(--blue) }
+label { padding:0; cursor:default; font-size:.9rem; max-width:100% }
+select { min-width:0; max-width:100% }
+#root { width:150px }
+.settings { gap:14px 22px }
+.actions { margin:18px 0 }
+#download { margin-left:auto }
+details { margin:26px 0; padding:18px 0; border-block:1px solid var(--edge) }
+summary { cursor:pointer }
+details p { margin-top:12px }
+.over { outline:3px solid var(--mint) }
+@media(max-width:735px) {
+  .intro img { display:none }
+  .intro h1 { font-size:11vw }
+  .panels { grid-template-columns:1fr; gap:0 }
+  section { padding:15px; gap:10px }
+  #swap { position:relative; transform:translateX(-50%); top:auto; margin:-7px 0; z-index:1 }
+  textarea,#table { height:175px; flex-basis:175px; font-size:16px }
+  .actions { gap:6px }
+  #download { margin-left:0 }
+  .row button { font-size:.82rem }
+  .tools .link { margin-left:0 }
+}
