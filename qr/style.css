@@ -1,0 +1,44 @@
+.intro { display:flex; align-items:center; justify-content:space-between; margin:20px 0 26px }
+.intro img { width:28%; height:auto; mask-image:radial-gradient(ellipse closest-side,black 74%,transparent) }
+.intro p:last-child { max-width:46ch }
+h1 span,.tag,.link { color:var(--mint) }
+.studio { display:grid; grid-template-columns:1.15fr 1fr; gap:22px; align-items:start }
+section { min-width:0; background:linear-gradient(125deg,#8959fa14,transparent),var(--panel); border:1px solid var(--edge); border-radius:24px; padding:clamp(18px,2.5vw,32px) }
+.outputPanel { background:linear-gradient(125deg,#1fb89320,transparent),var(--panel); border-color:#40897666; text-align:center }
+.heading { justify-content:space-between; margin-bottom:12px }
+h2 { font-size:1.35rem }
+.modes,.pairs { display:grid; grid-template-columns:repeat(4,1fr); gap:8px }
+.modes button { padding-inline:4px }
+[aria-pressed=true] { color:var(--panel); background:var(--lilac) }
+#fields { border-bottom:1px solid var(--edge); padding:22px 0; margin-bottom:14px }
+#fields > *,.pairs { display:grid; gap:14px }
+.pairs { grid-template-columns:1fr 1fr }
+label { display:grid; gap:7px; cursor:default; padding:0; min-width:0; font-size:.91rem }
+label.check { display:flex }
+input:not([type=checkbox]),textarea,select { width:100%; min-width:0; font-weight:400 }
+textarea { resize:vertical; font:inherit; color:inherit; background:var(--panel); border:1px solid var(--edge); padding:12px; border-radius:12px }
+input[type=color] { padding:4px 7px; cursor:pointer }
+.stage { display:grid; place-items:center; margin:20px auto 12px; width:min(100%,260px); aspect-ratio:1 }
+canvas { display:block; width:100%; max-width:100%; height:auto; border-radius:10px; image-rendering:pixelated }
+.actions { justify-content:center; margin-top:16px }
+.primary { background:var(--mint) }
+.primary:hover { background:var(--lilac) }
+#notice:not(:empty) { padding:20px; border:1px dashed var(--edge); border-radius:18px }
+#caption,#feedback,#warning { color:var(--muted); font-size:.9rem }
+#copy { margin-top:6px }
+@media(max-width:735px) {
+  .intro img { width:27% }
+  .intro { position:relative }
+  .intro img { position:absolute; top:6px; right:0 }
+  .intro h1 { font-size:11vw }
+  .intro .tag { font-size:.64rem; letter-spacing:.08em }
+  .studio { grid-template-columns:1fr; gap:14px }
+  .modes { gap:4px; grid-template-columns:1fr 1fr 1fr 1.3fr }
+  .modes button { font-size:clamp(.72rem,3.2vw,.9rem); padding-inline:0 }
+  .pairs { gap:10px }
+  label { font-size:.85rem }
+  #fields { padding:14px 0; margin-bottom:8px }
+  #fields input:not([type=checkbox]),textarea { font-size:16px }
+  .heading { margin-bottom:8px }
+  .stage { margin-top:14px }
+}

@@ -59,6 +59,6 @@ h2 { font-size:clamp(1.45rem,2.5vw,2rem); letter-spacing:-.04em; line-height:1.2
 .blue img { background:#071126 }
 .tile.pink { --accent:#ffaad3; background:#241524; border-color:#55314b }
 .pink img { background:#190c19 }
-@media(min-width:1024px) {
-  nav.destinations :is(.blue,.pink) { grid-column:span 3 }
+@media(min-width:736px) and (max-width:1023px) {
+  nav.destinations .tile:last-child:nth-child(odd) { grid-column:1/-1 }
 }

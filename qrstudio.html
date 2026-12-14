@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; worker-src 'self'; img-src 'self' data: blob:; font-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b11">
+  <meta name="description" content="Crea códigos QR personalizados en tu navegador con QRStudio de Alan Juarez.">
+  <title>QRStudio · Alan Juarez</title>
+  <link rel="icon" href="./imagenes/qrstudio.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="apple-touch-icon" sizes="180x180" href="./imagenes/qrstudio-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./imagenes/qrstudio-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./imagenes/qrstudio-512.png">
+  <link rel="icon" href="./imagenes/qrstudio.svg" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="./inicio.css?v=qr">
+  <link rel="stylesheet" href="./merge/editor.css?v=printer">
+  <link rel="stylesheet" href="./qr/style.css">
+  <script type="module" src="./qr/app.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./" aria-label="Inicio de Alan Juarez"><span>&lt;</span>AJ<span>/&gt;</span></a>
+    <nav><a href="./">Inicio</a><a href="./portafolio.html">Portafolio</a>
+      <button id="theme" aria-label="Cambiar tema" title="Cambiar tema">☀</button>
+    </nav>
+  </header>
+  <main id="workspace">
+    <div class="intro">
+      <div>
+        <p class="tag">Generador de códigos QR</p>
+        <h1>QR<span>Studio</span></h1>
+        <p>Crea un QR a tu estilo y descárgalo para compartir o imprimir.</p>
+      </div>
+      <img src="./imagenes/qrstudio.jpg" width="960" height="640" alt="">
+    </div>
+    <div class="studio">
+      <section id="settings" aria-label="Configuración del QR">
+        <div class="row heading"><h2>Contenido</h2><button class="link" id="clear">Limpiar</button></div>
+        <div class="modes" role="group" aria-label="Tipo de contenido">
+          <button data-kind="url" aria-pressed="true">Enlace</button>
+          <button data-kind="text" aria-pressed="false">Texto</button>
+          <button data-kind="wifi" aria-pressed="false">Wi-Fi</button>
+          <button data-kind="contact" aria-pressed="false">Contacto</button>
+        </div>
+        <div id="fields">
+          <div id="url">
+            <label>Dirección web<input id="address" type="url" autocomplete="off" placeholder="https://ejemplo.com" value="https://magicjg.github.io/"></label>
+          </div>
+          <div hidden id="text">
+            <label>Mensaje<textarea id="message" rows="4" placeholder="Escribe o pega tu texto"></textarea></label>
+          </div>
+          <form hidden id="wifi" autocomplete="off">
+            <label>Nombre de la red<input id="ssid" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+            <label>Seguridad<select id="security"><option value="WPA">WPA / WPA2</option><option value="WEP">WEP</option><option value="nopass">Red abierta</option></select></label>
+            <label id="passwordField">Contraseña<input type="password" id="password" autocomplete="new-password"></label>
+            <label class="check"><input id="hiddenNetwork" type="checkbox">Red oculta</label>
+            <p id="warning">Quien tenga el QR podrá leer la contraseña. Compártelo solo con personas de confianza.</p>
+          </form>
+          <div hidden id="contact">
+            <label>Nombre completo<input id="person" autocomplete="off" placeholder="Nombre y apellidos"></label>
+            <label>Teléfono<input id="phone" type="tel" autocomplete="off" placeholder="+52 55 1234 5678"></label>
+            <label>Correo electrónico<input id="email" type="email" autocomplete="off" placeholder="Opcional"></label>
+            <label>Organización<input id="org" autocomplete="off" placeholder="Opcional"></label>
+          </div>
+        </div>
+        <div class="row heading"><h2>Diseño</h2><button class="link" id="reset">Restablecer</button></div>
+        <div class="pairs">
+          <label>Color del QR<input type="color" id="ink" value="#102b31"></label>
+          <label>Fondo<input type="color" id="paper" value="#ffffff"></label>
+          <label>Tamaño PNG<select id="size"><option>512</option><option selected>1024</option><option>2048</option></select></label>
+          <label>Corrección<select id="level"><option value="L">Baja</option><option value="M" selected>Media</option><option value="Q">Alta</option><option value="H">Máxima</option></select></label>
+        </div>
+      </section>
+      <section class="outputPanel">
+        <p class="tag">Vista previa</p>
+        <div class="stage">
+          <canvas id="code" aria-label="Código QR generado"></canvas>
+          <p id="notice" role="status"></p>
+        </div>
+        <p id="caption"></p>
+        <div class="row actions">
+          <button id="png" class="primary" disabled>Descargar PNG ↓</button>
+          <button id="svg" disabled>SVG ↓</button>
+        </div>
+        <button id="copy" class="link" disabled>Copiar imagen</button>
+        <p id="feedback" role="status"></p>
+      </section>
+    </div>
+    <p class="privacy"><span>●</span> El QR se genera en tu dispositivo. Prueba escanearlo antes de imprimirlo.</p>
+    <noscript>Activa JavaScript para generar códigos QR.</noscript>
+  </main>
+</body>
+</html>
