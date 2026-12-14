@@ -34,3 +34,17 @@ h2 { font-size:clamp(1.45rem,2.5vw,2rem); letter-spacing:-.04em; line-height:1.2
   .arrow { width:34px; height:34px; margin:10px 15px 0 8px; font-size:1.25rem }
 }
 @media(prefers-reduced-motion:reduce) { .tile:hover { transform:none } }
+
+.destinations .pdf .art { height:clamp(200px,31vh,310px) }
+@media(min-width:736px) {
+  nav.destinations { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px }
+  nav.destinations .info { padding:20px 0 24px 20px }
+  nav.destinations h2 { font-size:clamp(1.05rem,2.13vw,1.6rem) }
+  nav.destinations .arrow { width:34px; height:34px; margin:18px 15px 0 6px; font-size:1.2rem }
+  nav.destinations img { width:100%; min-width:0 }
+}
+@media(max-width:735px) {
+  .destinations .pdf .art { height:clamp(128px,19vh,185px) }
+  .pdf .sheet { font-size:12px }
+  nav.destinations h2 { font-size:clamp(1.16rem,5.8vw,1.45rem) }
+}

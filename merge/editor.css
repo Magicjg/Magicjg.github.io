@@ -1,0 +1,86 @@
+body { --panel:#171524; --edge:#3d3652; --mint:#81f4c8; padding-bottom:44px }
+body.light { color-scheme:light; background:#f7f5ff; color:#201b32; --panel:white; --edge:#d1c9e3; --lilac:#6537af; --muted:#555366; --mint:#126857 }
+header { border-color:var(--edge) }
+header nav { color:inherit }
+.intro { margin:clamp(28px,5vh,60px) 0 32px }
+h1 { font-size:clamp(1.94rem,9.7vw,5rem) }
+h2 { font-size:clamp(1.22rem,2.55vw,1.85rem) }
+button, select, input, .desktop a {
+  font:600 .93rem system-ui,sans-serif; min-height:42px; padding:10px 15px;
+  background:var(--panel); border:1px solid var(--edge); border-radius:12px; color:inherit;
+  cursor:pointer; max-width:100%;
+}
+input { cursor:text }
+input[type=checkbox] { accent-color:var(--lilac); min-height:0; width:19px; height:19px; cursor:pointer }
+button:disabled { opacity:.45; cursor:default }
+button:enabled:hover, select:hover, .desktop a:hover { border-color:var(--lilac) }
+:focus-visible { outline:2px solid var(--mint); outline-offset:2px }
+.primary { color:var(--panel); background:var(--lilac); border-color:transparent }
+.primary:hover { background:var(--mint) }
+.link { padding:8px 0; background:none; border:0; color:var(--lilac) }
+.link:hover { text-decoration:underline }
+#theme { font-size:1.25rem; width:42px; border-radius:50%; padding:0 }
+.row, .desktop, label { display:flex; gap:10px; flex-wrap:wrap; align-items:center }
+#drop { border-radius:26px; background:var(--panel); border:1px dashed #9776c9; overflow:hidden }
+#drop.over, .over.card { outline:3px solid var(--mint) }
+#welcome { display:grid; grid-template-columns:40% 1fr; align-items:center; padding:48px 24px 38px 0; background:linear-gradient(110deg,#8851f31a,transparent) }
+#welcome .art { grid-column:auto; height:250px; background:radial-gradient(ellipse closest-side,#8457f343,transparent) }
+#welcome .sheet { font-size:23px }
+#welcome p, #editor p { color:var(--muted); margin:10px 0 22px }
+#welcome .row button { min-height:50px; padding-inline:22px }
+#welcome .link { margin-top:6px }
+#status:not(:empty) { margin-top:18px; overflow-wrap:anywhere; color:var(--lilac) }
+.privacy { margin:18px auto 38px; color:var(--muted); font-size:.91rem; text-align:center }
+.privacy span, .desktop .tag { color:var(--mint) }
+.desktop { justify-content:space-between; background:linear-gradient(115deg,#15796120,transparent),var(--panel); border:1px solid #368a784d; padding:30px 36px; border-radius:22px; gap:22px }
+.desktop h2 { font-size:1.35rem; margin-top:8px }
+.desktop a { color:var(--mint); border-color:#368a7899; padding:13px 19px }
+[hidden] { display:none !important }
+body:has(#welcome[hidden]) .intro { margin:20px 0 }
+body:has(#welcome[hidden]) h1 { font-size:2rem }
+body:has(#welcome[hidden]) .intro p { display:none }
+#editor { padding:clamp(12px,2vw,24px) }
+#editor p { font-size:.89rem; margin:12px 0 }
+#count, #number { margin-right:auto; font-size:1.1rem }
+#range { width:116px }
+#grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(155px,100%),1fr)); gap:12px; margin:20px 0; max-height:58vh; overflow:auto; padding:4px }
+.card { min-width:0; background:#8784b310; border:1px solid var(--edge); border-radius:14px; padding:10px; cursor:grab }
+.card:has(:checked) { border-color:var(--lilac); background:#9865de25 }
+label { cursor:pointer; gap:4px; padding-bottom:8px }
+.thumb { width:100%; height:158px; border-radius:6px; padding:0; background:#0b0b1122; cursor:zoom-in }
+.thumb canvas { display:block; width:100%; height:100%; object-fit:contain }
+.card small { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:8px 0 }
+.card .row { gap:4px; flex-wrap:nowrap }
+.card .row button { flex:1; font-size:1.1rem; padding:0; min-width:0 }
+.output { border-top:1px solid var(--edge); padding-top:20px }
+.output input { flex:1; min-width:130px }
+dialog { width:min(96%,900px); background:var(--panel); color:inherit; border:1px solid var(--edge); border-radius:18px; padding:14px }
+dialog::backdrop { background:#060411cc }
+#view { margin-top:12px; height:72vh; overflow:auto; text-align:center }
+#view canvas { height:auto }
+@media(max-width:735px) {
+  #welcome { grid-template-columns:1fr; text-align:center; padding:12px 14px 18px }
+  #welcome .art { height:162px }
+  #welcome .sheet { font-size:14px }
+  #welcome p { font-size:.89rem; margin:8px 0 16px }
+  #welcome .row { justify-content:center }
+  #welcome .row button { padding-inline:12px; font-size:.87rem; min-height:44px }
+  .desktop { padding:22px }
+  .desktop h2 { font-size:1.12rem }
+  .privacy { font-size:.85rem; margin-bottom:25px }
+  #grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  #count { width:100% }
+  .tools { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) }
+  #sort { grid-column:1/-1 }
+  #range { width:100%; min-width:0 }
+  .tools button { padding-inline:2px }
+  #all { grid-column:3; grid-row:2 }
+  #remove { color:var(--lilac) }
+  .card { padding:6px }
+  .thumb { height:130px }
+  .row { gap:6px }
+  button, input, select { font-size:.85rem; padding:8px }
+  .output > * { width:100%; flex:auto }
+  .output input { min-width:100% }
+  #number { font-size:.85rem }
+}
