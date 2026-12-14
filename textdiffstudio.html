@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b11">
+  <meta name="description" content="Compara texto y código localmente y exporta las diferencias.">
+  <title>TextDiffStudio · Alan Juarez</title>
+  <link rel="icon" href="./imagenes/textdiffstudio.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="apple-touch-icon" sizes="180x180" href="./imagenes/textdiffstudio-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./imagenes/textdiffstudio-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./imagenes/textdiffstudio-512.png">
+  <link rel="icon" href="./imagenes/textdiffstudio.svg" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="./inicio.css">
+  <link rel="stylesheet" href="./merge/editor.css">
+  <link rel="stylesheet" href="./validator/style.css">
+  <link rel="stylesheet" href="./diff/style.css">
+  <link rel="stylesheet" href="./textdiff/style.css">
+  <script type="module" src="./textdiff/app.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./" aria-label="Inicio de Alan Juarez"><span>&lt;</span>AJ<span>/&gt;</span></a>
+    <nav><a href="./">Inicio</a><a href="./xmldiffstudio.html">XMLDiffStudio ↗</a>
+      <button id="theme" aria-label="Cambiar tema">☀</button>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div><p class="tag">Comparador de texto</p>
+        <h1>Text<span>Diff</span>Studio</h1>
+        <p>Compara texto y código línea por línea. Revisa qué se agregó, cambió o eliminó.</p>
+      </div>
+      <img src="./imagenes/textdiffstudio.jpg" width="960" height="640" alt="">
+    </div>
+    <div class="row modes">
+      <button id="swap">⇄ Intercambiar</button>
+      <button id="clear">Limpiar</button>
+      <button class="link" id="demo">Probar ejemplo ↗</button>
+    </div>
+    <div class="inputs">
+        <section class="panel">
+          <div class="row">
+            <label for="text0" class="tag">A / Antes</label>
+            <button id="load0">＋ Abrir archivo</button>
+          </div>
+          <input type="file" hidden id="file0">
+          <textarea id="text0" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Arrastra un archivo de texto o pega aquí tu código"></textarea>
+          <small id="name0"></small>
+        </section>
+        <section class="panel">
+          <div class="row">
+            <label for="text1" class="tag">B / Después</label>
+            <button id="load1">＋ Abrir archivo</button>
+          </div>
+          <input type="file" hidden id="file1">
+          <textarea id="text1" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Arrastra un archivo de texto o pega aquí tu código"></textarea>
+          <small id="name1"></small>
+        </section>
+    </div>
+    <div class="row options">
+      <label><input type="checkbox" id="spaces"> Ignorar espacios y tabulaciones</label>
+      <label><input type="checkbox" id="lower"> Ignorar mayúsculas</label>
+      <label><input type="checkbox" id="empty"> Omitir líneas vacías</label>
+    </div>
+    <div class="row actions">
+      <button id="compare" class="primary">Comparar textos →</button>
+      <button id="cancel" hidden>Cancelar</button>
+      <span>Los archivos se procesan en este dispositivo.</span>
+    </div>
+    <p role="status" id="status"></p>
+    <section id="results" hidden>
+      <div class="row">
+        <h2>Diferencias</h2>
+        <select id="format" aria-label="Formato de reporte"><option>TXT</option><option>CSV</option><option>JSON</option></select>
+        <button id="export">Exportar ↓</button>
+      </div>
+      <div class="row" id="filters"></div>
+      <input id="search" type="search" placeholder="Buscar texto o número de línea" aria-label="Buscar texto o número de línea">
+      <p id="summary" aria-live="polite"></p>
+      <div id="rows"></div>
+      <button id="more">Mostrar más</button>
+    </section>
+    <section class="desktop">
+      <div><p class="tag">También en AJ</p><h2>¿Quieres comparar la estructura de un XML o JSON?</h2></div>
+      <a href="./xmldiffstudio.html">Abrir XMLDiffStudio ↗</a>
+    </section>
+    <noscript>Activa JavaScript para comparar tus documentos.</noscript>
+  </main>
+</body>
+</html>
