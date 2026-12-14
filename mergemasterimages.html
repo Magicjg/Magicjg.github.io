@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; worker-src 'self'; img-src 'self' data: blob:; font-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b11">
+  <meta name="description" content="Comprime y convierte imágenes JPG, PNG y WebP en tu navegador con MergeMasterImages de Alan Juarez.">
+  <title>MergeMasterImages · Alan Juarez</title>
+  <link rel="icon" href="./imagenes/mergemasterimages.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="apple-touch-icon" sizes="180x180" href="./imagenes/mergemasterimages-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./imagenes/mergemasterimages-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./imagenes/mergemasterimages-512.png">
+  <link rel="icon" href="./imagenes/mergemasterimages.svg" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="./inicio.css?v=images">
+  <link rel="stylesheet" href="./merge/editor.css?v=printer">
+  <link rel="stylesheet" href="./photos/style.css">
+  <script defer src="./merge/vendor/jszip.min.js"></script>
+  <script defer src="./photos/app.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./" aria-label="Inicio de Alan Juarez"><span>&lt;</span>AJ<span>/&gt;</span></a>
+    <nav><a href="./">Inicio</a><a href="./mergemasterpdf.html">PDF ↗</a>
+      <button id="theme" aria-label="Cambiar tema" title="Cambiar tema">☀</button>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <p class="tag">Editor de imágenes</p>
+      <h1>MergeMaster<span>Images</span></h1>
+      <p>Comprime, convierte y cambia el tamaño de tus imágenes por lotes.</p>
+    </div>
+    <input hidden id="files" type="file" accept=".jpg,.jpeg,.png,.webp" multiple>
+    <input hidden id="folder" type="file" webkitdirectory multiple>
+    <div id="drop">
+      <div id="welcome">
+        <img src="./imagenes/mergemasterimages.jpg" width="960" height="640" alt="">
+        <div>
+          <h2>Arrastra tus imágenes aquí</h2>
+          <p>JPG, PNG y WebP · Puedes mezclar formatos</p>
+          <div class="row">
+            <button class="primary" data-input="files">＋ Agregar imágenes</button>
+            <button id="example">Probar ejemplo</button>
+          </div>
+          <button class="link" data-input="folder">Agregar carpeta</button>
+        </div>
+      </div>
+      <section hidden id="editor">
+        <div class="row">
+          <h2 id="total"></h2>
+          <button data-input="files">＋ Agregar</button>
+          <button data-input="folder">Carpeta</button>
+          <button id="clear">Vaciar</button>
+        </div>
+        <div id="settings">
+          <label>Formato
+            <select id="format">
+              <option value="webp">WebP</option><option value="jpeg">JPG</option>
+              <option value="png">PNG</option><option value="original">Conservar formato</option>
+            </select>
+          </label>
+          <label>Tamaño
+            <select id="mode">
+              <option value="original">Original</option><option value="max">Lado mayor (px)</option>
+              <option value="width">Ancho (px)</option><option value="height">Alto (px)</option>
+              <option value="percent">Porcentaje</option>
+            </select>
+          </label>
+          <label id="sizeField" hidden>Medida<input id="size" type="number" min="1" max="16384" value="1200"></label>
+          <label id="qualityField"><span>Calidad · <output id="percent">82%</output></span>
+            <input id="quality" type="range" min="1" max="100" value="82">
+          </label>
+          <label id="matte" hidden>Fondo JPG<input type="color" id="color" value="#ffffff"></label>
+        </div>
+        <p id="hint"></p>
+        <div class="row bar">
+          <button class="primary" id="process">Procesar imágenes</button>
+          <button id="zip" disabled>Descargar ZIP ↓</button>
+          <strong id="summary"></strong>
+        </div>
+        <div id="gallery"></div>
+      </section>
+    </div>
+    <p role="status" id="status"></p>
+    <p class="privacy"><span>●</span> Tus imágenes se procesan en tu dispositivo. No se suben a un servidor.</p>
+    <section class="desktop">
+      <div><p class="tag">También en AJ</p><h2>¿Quieres unir tus imágenes en un PDF?</h2></div>
+      <a href="./mergemasterpdf.html">Abrir MergeMasterPDF ↗</a>
+    </section>
+    <dialog id="preview">
+      <div class="row">
+        <strong id="title"></strong>
+        <button id="before">Original</button>
+        <button id="after">Resultado</button>
+        <button id="close">Cerrar</button>
+      </div>
+      <img id="large" alt="Vista ampliada">
+      <p id="details"></p>
+    </dialog>
+    <noscript>Activa JavaScript para procesar imágenes.</noscript>
+  </main>
+</body>
+</html>

@@ -57,9 +57,8 @@ h2 { font-size:clamp(1.45rem,2.5vw,2rem); letter-spacing:-.04em; line-height:1.2
 
 .tile.blue { --accent:#81caff; background:#101c32; border-color:#263e63 }
 .blue img { background:#071126 }
-@media(min-width:736px) {
-  nav.destinations .blue { grid-column:1/-1; grid-template-columns:32% 1fr auto }
-  nav.destinations .blue img { grid-column:auto; height:170px; mask-image:radial-gradient(ellipse closest-side,black 72%,transparent) }
-  nav.destinations .blue :is(.info,.arrow) { align-self:center; margin-block:0 }
-  nav.destinations .blue .arrow { margin-right:26px }
+.tile.pink { --accent:#ffaad3; background:#241524; border-color:#55314b }
+.pink img { background:#190c19 }
+@media(min-width:1024px) {
+  nav.destinations :is(.blue,.pink) { grid-column:span 3 }
 }
