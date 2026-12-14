@@ -38,16 +38,19 @@ h2 { font-size:clamp(1.45rem,2.5vw,2rem); letter-spacing:-.04em; line-height:1.2
 @media(min-width:736px) {
   nav.destinations { grid-template-columns:repeat(6,minmax(0,1fr)); gap:16px }
   nav.destinations .tile { grid-column:span 2 }
-  nav.destinations .tile:nth-child(-n+2) { grid-column:span 3 }
+  nav.destinations h2 { overflow-wrap:anywhere }
   nav.destinations .info { padding:20px 0 24px 20px }
-  nav.destinations h2 { font-size:clamp(1rem,2.13vw,1.6rem) }
+  nav.destinations h2 { font-size:clamp(1rem,1.98vw,1.5rem) }
   nav.destinations .arrow { width:34px; height:34px; margin:18px 15px 0 6px; font-size:1.2rem }
   nav.destinations img { width:100%; min-width:0 }
 }
 @media(max-width:735px) {
-  nav.destinations h2 { font-size:clamp(1.16rem,5.8vw,1.45rem) }
+  nav.destinations h2 { font-size:clamp(1rem,5.3vw,1.45rem) }
 }
 
 @media(min-width:736px) {
   nav.destinations img { height:clamp(164px,22vh,224px) }
+}
+@media(min-width:736px) and (max-width:1023px) {
+  nav.destinations .tile { grid-column:span 3 }
 }

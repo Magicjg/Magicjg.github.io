@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; worker-src 'self'; img-src 'self' data: blob:; font-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b11">
+  <meta name="description" content="Une y separa tablas CSV y XLSX y elimina filas duplicadas en tu navegador con MergeMasterSheets de Alan Juarez.">
+  <title>MergeMasterSheets · Alan Juarez</title>
+  <link rel="icon" href="./imagenes/mergemastersheets.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="apple-touch-icon" sizes="180x180" href="./imagenes/mergemastersheets-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./imagenes/mergemastersheets-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./imagenes/mergemastersheets-512.png">
+  <link rel="icon" href="./imagenes/mergemastersheets.svg" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="./inicio.css?v=sheets">
+  <link rel="stylesheet" href="./merge/editor.css?v=printer">
+  <link rel="stylesheet" href="./sheets/style.css">
+  <script defer src="./sheets/app.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./" aria-label="Inicio de Alan Juarez"><span>&lt;</span>AJ<span>/&gt;</span></a>
+    <nav><a href="./">Inicio</a><a href="https://github.com/Magicjg/MergeMasterSheets/releases/latest" target="_blank" rel="noopener noreferrer">Windows ↗</a>
+      <button id="theme" aria-label="Cambiar tema" title="Cambiar tema">☀</button>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <p class="tag">Editor de tablas</p>
+      <h1>MergeMaster<span>Sheets</span></h1>
+      <p>Une archivos CSV y Excel, elige columnas y elimina filas duplicadas.</p>
+    </div>
+    <input hidden id="files" type="file" accept=".csv,.xlsx" multiple>
+    <input hidden id="folder" type="file" webkitdirectory multiple>
+    <div id="drop">
+      <div id="welcome">
+        <img src="./imagenes/mergemastersheets.jpg" width="960" height="640" alt="">
+        <div>
+          <h2>Arrastra tus archivos aquí</h2>
+          <p>CSV y XLSX · Usa la primera fila como encabezado</p>
+          <div class="row">
+            <button class="primary" data-input="files">＋ Agregar archivos</button>
+            <button id="example">Probar ejemplo</button>
+          </div>
+          <button class="link" data-input="folder">Agregar carpeta</button>
+        </div>
+      </div>
+      <section hidden id="editor">
+        <div class="row">
+          <h2 id="count">Hojas de origen</h2>
+          <button data-input="files">＋ Agregar</button>
+          <button data-input="folder">Carpeta</button>
+          <button id="clear">Vaciar</button>
+        </div>
+        <p>Marca las hojas que quieras procesar. El orden de la lista define qué fila se conserva al eliminar duplicados.</p>
+        <div id="sources"></div>
+        <div class="row options">
+          <select id="mode" aria-label="Operación">
+            <option value="merge">Unir por encabezados</option>
+            <option value="group">Agrupar por nombre</option>
+            <option value="split">Separar por hojas o bloques</option>
+          </select>
+          <label id="blocks" hidden>Filas por CSV <input type="number" min="1" id="limit" value="1000"></label>
+          <label><input type="checkbox" id="normalize"> Normalizar encabezados</label>
+          <label><input type="checkbox" id="common"> Solo columnas comunes</label>
+          <label><input type="checkbox" id="origin" checked> Incluir origen</label>
+        </div>
+        <p id="help"></p>
+        <details>
+          <summary>Columnas y duplicados</summary>
+          <div class="row">
+            <button id="all">Todas las columnas</button>
+            <button id="none">Ninguna</button>
+            <label><input type="checkbox" id="dedup"> Quitar duplicados</label>
+          </div>
+          <p>Marca las columnas que quieres exportar. Al quitar duplicados, elige las claves o deja que se comparen todas las columnas exportadas salvo las de origen.</p>
+          <div id="columns"></div>
+        </details>
+        <div id="preview">
+          <div class="row"><h2 id="sample">Vista previa</h2><select id="part" aria-label="Resultado a revisar"></select></div>
+          <p id="stats"></p>
+          <div class="scroll" tabindex="0"><table><thead></thead><tbody></tbody></table></div>
+          <div class="row output">
+            <input id="name" value="Consolidado" aria-label="Nombre de descarga" maxlength="90">
+            <select id="format" aria-label="Formato de salida"><option>XLSX</option><option>CSV</option></select>
+            <button class="primary" id="download">Descargar</button>
+          </div>
+          <p>Se exportan valores sin estilos ni fórmulas activas. Las fechas de Excel se muestran en formato ISO. En CSV, los textos que parecen fórmulas llevan un apóstrofo de protección.</p>
+        </div>
+      </section>
+    </div>
+    <p id="status" role="status"></p>
+    <p class="privacy"><span>●</span> Tus archivos se procesan en este dispositivo. No se suben a ningún servidor.</p>
+    <section class="desktop">
+      <div><p class="tag">Versión de escritorio</p><h2>MergeMasterSheets para Windows</h2></div>
+      <a href="https://github.com/Magicjg/MergeMasterSheets/releases/latest" target="_blank" rel="noopener noreferrer">Descargar en GitHub ↗</a>
+    </section>
+    <noscript>Activa JavaScript para editar documentos.</noscript>
+  </main>
+</body>
+</html>

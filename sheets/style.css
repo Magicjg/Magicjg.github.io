@@ -1,0 +1,31 @@
+h1 { font-size:clamp(1.65rem,8.1vw,5rem) }
+h1 span,.link,summary { color:var(--mint) }
+#drop { border-color:#438576 }
+#welcome { background:linear-gradient(115deg,#185e542e,transparent) }
+.primary { background:var(--mint) }
+.primary:hover { background:var(--lilac) }
+#editor { padding:clamp(12px,2.4vw,28px) }
+#editor h2 { margin-right:auto; font-size:1.3rem }
+#editor label { padding:0; gap:6px; flex-wrap:nowrap; font-size:.9rem; overflow-wrap:anywhere }
+#sources,#columns,.scroll { overflow:auto; max-height:232px }
+#sources .row,#columns .row { border-top:1px solid var(--edge); padding:7px 0 }
+#sources label,#columns label:first-child { flex:1; min-width:0 }
+#sources button { min-height:34px; padding:4px 10px }
+#columns input,#sources input { flex-shrink:0 }
+#limit { width:92px }
+.options,details,#preview { margin-top:18px; border-top:1px solid var(--edge); padding-top:18px }
+summary { cursor:pointer; font-weight:600 }
+details[open] summary { margin-bottom:14px }
+.scroll { max-height:390px; margin-bottom:16px; border-radius:12px; border:1px solid var(--edge) }
+table { border-collapse:collapse; width:100%; text-align:left; font-size:.91rem; white-space:pre }
+th,td { padding:10px 14px; border-right:1px solid var(--edge) }
+th { position:sticky; top:0; background:#143934; color:#9dffda }
+tr:nth-child(even) { background:#88889912 }
+#status { white-space:pre-line }
+@media(max-width:735px) {
+  body:has(#welcome[hidden]) h1 { font-size:8vw }
+  #part, #mode { width:100% }
+  #editor label { font-size:.82rem }
+  #sources .row { gap:4px }
+  #sources button { padding:3px 7px }
+}
