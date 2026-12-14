@@ -35,7 +35,6 @@ h2 { font-size:clamp(1.45rem,2.5vw,2rem); letter-spacing:-.04em; line-height:1.2
 }
 @media(prefers-reduced-motion:reduce) { .tile:hover { transform:none } }
 
-.destinations .pdf .art { height:clamp(200px,31vh,310px) }
 @media(min-width:736px) {
   nav.destinations { grid-template-columns:repeat(6,minmax(0,1fr)); gap:16px }
   nav.destinations .tile { grid-column:span 2 }
@@ -46,13 +45,9 @@ h2 { font-size:clamp(1.45rem,2.5vw,2rem); letter-spacing:-.04em; line-height:1.2
   nav.destinations img { width:100%; min-width:0 }
 }
 @media(max-width:735px) {
-  .destinations .pdf .art { height:clamp(128px,19vh,185px) }
-  .pdf .sheet { font-size:12px }
   nav.destinations h2 { font-size:clamp(1.16rem,5.8vw,1.45rem) }
 }
 
 @media(min-width:736px) {
   nav.destinations img { height:clamp(164px,22vh,224px) }
-  nav.destinations .pdf .art { height:clamp(164px,22vh,224px) }
-  nav.destinations .sheet { font-size:16px }
 }
