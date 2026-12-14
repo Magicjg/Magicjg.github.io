@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://speed.cloudflare.com; worker-src 'self'; img-src 'self' data: blob:; font-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b11">
+  <meta name="description" content="Mide la velocidad de internet en tu navegador con NetPulse de Alan Juarez.">
+  <title>NetPulse · Alan Juarez</title>
+  <link rel="icon" href="./imagenes/netpulse.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="apple-touch-icon" sizes="180x180" href="./imagenes/netpulse-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./imagenes/netpulse-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./imagenes/netpulse-512.png">
+  <link rel="icon" href="./imagenes/netpulse.svg" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="./inicio.css?v=pulse">
+  <link rel="stylesheet" href="./merge/editor.css?v=printer">
+  <link rel="stylesheet" href="./pulse/style.css">
+  <script type="module" src="./pulse/app.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./" aria-label="Inicio de Alan Juarez"><span>&lt;</span>AJ<span>/&gt;</span></a>
+    <nav><a href="./">Inicio</a><a href="https://github.com/Magicjg/NetPulse/releases/latest" target="_blank" rel="noopener noreferrer">Windows ↗</a>
+      <button id="theme" aria-label="Cambiar tema" title="Cambiar tema">☀</button>
+    </nav>
+  </header>
+  <main id="workspace">
+    <div class="intro">
+      <div>
+        <p class="tag">Prueba de velocidad</p>
+        <h1>Net<span>Pulse</span></h1>
+        <p>Mide tu conexión a internet y compara tus resultados a lo largo del tiempo.</p>
+      </div>
+      <img src="./imagenes/netpulse.jpg" width="960" height="640" alt="">
+    </div>
+    <section class="dashboard" aria-label="Medición">
+      <div class="instrument">
+        <div class="dial">
+          <svg viewBox="0 0 360 218" aria-hidden="true">
+            <defs><linearGradient id="tone"><stop stop-color="#88fbd1"/><stop offset=".55" stop-color="#55ccff"/><stop offset="1" stop-color="#c2a0ff"/></linearGradient></defs>
+            <g fill="none" stroke-width="12" stroke-linecap="round">
+              <path class="track" d="M32 182a148 148 0 0 1 296 0"/>
+              <path id="arc" stroke="url(#tone)" pathLength="100" stroke-dasharray="0 101" d="M32 182a148 148 0 0 1 296 0"/>
+            </g>
+            <g id="scale"></g>
+          </svg>
+          <div class="readout">
+            <span class="tag" id="phase">En espera</span>
+            <strong id="speed">—</strong>
+            <small id="unit">Mbps</small>
+          </div>
+        </div>
+        <button class="primary" id="start">Iniciar prueba</button>
+        <p role="status" id="notice">Cloudflare · 3 MB de prueba</p>
+      </div>
+      <div class="details">
+        <div class="metrics">
+          <div><span>↓ Descarga</span><strong id="down">—</strong> Mbps</div>
+          <div><span>↑ Subida</span><strong id="up">—</strong> Mbps</div>
+          <div><span>Latencia</span><strong id="latency">—</strong> ms</div>
+          <div><span>Variación</span><strong id="jitter">—</strong> ms</div>
+        </div>
+        <label for="mode">Datos de prueba</label>
+        <select id="mode">
+          <option value="quick">Rápida · 3 MB</option>
+          <option value="full">Ampliada · hasta 39 MB</option>
+        </select>
+        <p>Al iniciar, tu navegador intercambia datos de prueba con Cloudflare. Puede consumir datos móviles. El tráfico total incluye además las cabeceras de red.</p>
+      </div>
+    </section>
+    <details>
+      <summary>¿Cómo se mide mi conexión?</summary>
+      <p>NetPulse estima la velocidad de una transferencia HTTP a la vez con los <a href="https://github.com/cloudflare/speedtest" target="_blank" rel="noopener noreferrer">servidores de Cloudflare ↗</a>. Calcula los megabits transferidos entre los segundos que tarda cada solicitud y muestra la mediana. La latencia es la mediana de siete viajes de ida y vuelta. La variación es la diferencia absoluta promedio entre mediciones consecutivas.</p>
+      <p>El modo ampliado aumenta el tamaño de las transferencias si la primera ronda alcanza 6 Mbps. La distancia al servidor, el Wi-Fi, otras descargas y la duración de cada solicitud influyen en la medición. Usa la prueba ampliada para conexiones rápidas. La app de Windows utiliza Ookla y puede dar resultados distintos.</p>
+    </details>
+    <section class="history">
+      <div class="row"><h2>Historial</h2><button id="export" disabled>CSV ↓</button><button id="clear" disabled>Borrar</button></div>
+      <p id="storage">Las últimas 30 pruebas completas se guardan en este navegador.</p>
+      <div class="scroll">
+        <table hidden>
+          <thead><tr><th>Fecha</th><th>Prueba</th><th>Descarga</th><th>Subida</th><th>Latencia</th><th>Variación</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="desktop">
+      <div><p class="tag">Versión de escritorio</p><h2>NetPulse para Windows</h2></div>
+      <a href="https://github.com/Magicjg/NetPulse/releases/latest" target="_blank" rel="noopener noreferrer">Descargar en GitHub ↗</a>
+    </section>
+    <noscript>Activa JavaScript para medir tu conexión.</noscript>
+  </main>
+</body>
+</html>
