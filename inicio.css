@@ -35,7 +35,7 @@ h2 { font-size:clamp(1.45rem,2.5vw,2rem); letter-spacing:-.04em; line-height:1.2
 }
 @media(prefers-reduced-motion:reduce) { .tile:hover { transform:none } }
 
-:is(.destinations .pdf .art,.stamp) { height:clamp(200px,31vh,310px) }
+.destinations .pdf .art { height:clamp(200px,31vh,310px) }
 @media(min-width:736px) {
   nav.destinations { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px }
   nav.destinations .info { padding:20px 0 24px 20px }
@@ -44,17 +44,13 @@ h2 { font-size:clamp(1.45rem,2.5vw,2rem); letter-spacing:-.04em; line-height:1.2
   nav.destinations img { width:100%; min-width:0 }
 }
 @media(max-width:735px) {
-  :is(.destinations .pdf .art,.stamp) { height:clamp(128px,19vh,185px) }
-  .pdf .sheet, .stamp .seal { font-size:12px }
+  .destinations .pdf .art { height:clamp(128px,19vh,185px) }
+  .pdf .sheet { font-size:12px }
   nav.destinations h2 { font-size:clamp(1.16rem,5.8vw,1.45rem) }
 }
 
-.stamp { grid-column:1/-1; display:grid; place-items:center; background:radial-gradient(ellipse closest-side,#124646,transparent),linear-gradient(#05191b 84%,transparent) }
-.seal { position:relative; display:grid; place-items:center; width:7.8em; height:6.3em; border-radius:1em; border:.26em solid #77d6ce; background:linear-gradient(140deg,#18494b,#082128); box-shadow:inset 0 .65em #36837d,0 .3em #428d91,-.42em .72em #204951,-.42em 1em #12373c,0 1.45em 1em #0006; font-size:clamp(15px,1.65vw,20px); transform:rotate(-9deg) skewY(3deg) }
-.seal b { font:bold 2.3em monospace; color:#99ffd3; text-shadow:0 0 .5em #5fffa0; letter-spacing:-.08em }
-.seal i { display:grid; place-items:center; position:absolute; right:-.65em; bottom:-.6em; color:#0a493c; background:linear-gradient(#baffdf,#4ee6a8); font:bold 1.9em system-ui; border-radius:50%; width:1.7em; height:1.7em; box-shadow:0 .14em #239b77,0 .24em .32em #03111599 }
 @media(min-width:736px) {
-  nav.destinations :is(img,.art,.stamp) { height:clamp(164px,22vh,224px) }
+  nav.destinations img { height:clamp(164px,22vh,224px) }
   nav.destinations .pdf .art { height:clamp(164px,22vh,224px) }
-  nav.destinations :is(.sheet,.seal) { font-size:16px }
+  nav.destinations .sheet { font-size:16px }
 }
