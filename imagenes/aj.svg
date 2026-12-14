@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <title>&lt;AJ/&gt;</title>
+  <rect width="32" height="32" rx="7" fill="#151125"/>
+  <g fill="none" stroke="#c9acff" stroke-width="2.3" stroke-linejoin="round">
+    <path d="M5.5 11.5 1.7 16l3.8 4.5M26.5 11.5l3.8 4.5-3.8 4.5M25 8l-3.6 16"/>
+  </g>
+  <path fill="#faf9ff" fill-rule="evenodd" d="M6 22 8.6 10h2.8L14 22h-2.1l-.5-2.5H8.6L8.1 22Zm3-5h2l-1-4.6Z"/>
+  <path fill="#faf9ff" d="M14 10h6v8q0 4-3.8 4h-.9l-.5-2.5h1.3q1.5 0 1.5-1.6v-5.4H14Z"/>
+</svg>
