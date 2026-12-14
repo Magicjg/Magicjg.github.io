@@ -1,7 +1,7 @@
-const CACHE = "radar-aj-shell-v1";
+const CACHE = "radar-aj-shell-v2";
 const files = [
 	"./radar.html", "./radar.webmanifest", "./radar-install.js",
-	"./style.css?v=pwa1", "./script.js?v=pwa1", "./supabase-config.js",
+	"./style.css?v=push1", "./script.js?v=push1", "./supabase-config.js",
 	"./imagenes/radar-aj.png", "./imagenes/radar-180.png",
 	"./imagenes/radar-192.png", "./imagenes/radar-maskable.png",
 ].map(path => new URL(path, self.location.href).href);
@@ -9,7 +9,7 @@ const files = [
 self.addEventListener("install", event => {
 	event.waitUntil(caches.open(CACHE).then(cache =>
 		cache.addAll(files.map(url => new Request(url, { cache: "reload", credentials: "omit" })))
-	));
+	).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", event => {
@@ -41,5 +41,30 @@ self.addEventListener("fetch", event => {
 		} catch {
 			return fallback(request);
 		}
+	})());
+});
+
+self.addEventListener("push", event => {
+	let message = {};
+	try { message = event.data?.json() || {}; } catch { /* Use a generic notice. */ }
+	event.waitUntil(self.registration.showNotification(message.title || "Radar de Precios AJ", {
+		body: message.body || "Abre Radar para revisar tus precios.",
+		tag: message.tag || "radar-update",
+		icon: "./imagenes/radar-192.png",
+		lang: "es-MX",
+	}));
+});
+
+self.addEventListener("notificationclick", event => {
+	event.notification.close();
+	event.waitUntil((async () => {
+		const home = new URL("./radar.html", self.location.href).href;
+		const tabs = await self.clients.matchAll({type:"window"});
+		const radar = tabs.find(tab => tab.url === home);
+		if (radar) {
+			radar.postMessage({ type: "radar-prices" });
+			return radar.focus();
+		}
+		return self.clients.openWindow(home);
 	})());
 });

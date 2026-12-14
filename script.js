@@ -232,7 +232,11 @@
 			...(body === undefined ? {} : { body: JSON.stringify(body) }),
 		});
 		const result = await response.json().catch(() => ({}));
-		if (!response.ok) throw new Error(result.error || `El servidor respondió ${response.status}.`);
+		if (!response.ok) {
+			const error = new Error(result.error || `El servidor respondió ${response.status}.`);
+			error.status = response.status;
+			throw error;
+		}
 		return result;
 	}
 
@@ -603,8 +607,131 @@
 		await setCloudSession(data.session);
 	});
 
+	const pushPanel = document.querySelector("#pushPanel");
+	const pushState = document.querySelector("#pushState");
+	const pushFeedback = document.querySelector("#pushFeedback");
+	const togglePush = document.querySelector("#togglePush");
+	const testPush = document.querySelector("#testPush");
+	let pushDevice;
+	let pushBusy = false;
+
+	function pushRequest(action, subscription) {
+		return cloudRequest("radar-push", "POST", { action, subscription });
+	}
+
+	function showPushState(enabled) {
+		pushState.textContent = enabled ? "Activos en este dispositivo" : "Desactivados";
+		pushState.classList.toggle("active", enabled);
+		togglePush.hidden = false;
+		togglePush.textContent = enabled ? "Desactivar avisos" : "Activar avisos";
+		testPush.hidden = !enabled;
+	}
+
+	async function preparePush(version, userId) {
+		pushPanel.hidden = false;
+		pushFeedback.textContent = "";
+		pushState.textContent = "";
+		pushState.classList.remove("active");
+		togglePush.hidden = testPush.hidden = true;
+		const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+			(navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+		if (ios && !navigator.standalone && !matchMedia("(display-mode: standalone)").matches) {
+			pushFeedback.textContent = "En iPhone o iPad, agrega Radar a la pantalla de inicio y ábrelo desde su icono para activar los avisos.";
+			return;
+		}
+		if (!("serviceWorker" in navigator && "PushManager" in window && "Notification" in window)) {
+			pushFeedback.textContent = "Este navegador no admite notificaciones web. Prueba con un navegador actualizado.";
+			return;
+		}
+		if (Notification.permission === "denied") {
+			pushFeedback.textContent = "Las notificaciones están bloqueadas. Habilítalas en los ajustes del dispositivo o del navegador y vuelve a abrir Radar.";
+			return;
+		}
+		try {
+			const registration = await Promise.race([
+				navigator.serviceWorker.ready,
+				new Promise((_, reject) => setTimeout(reject, 10000)),
+			]);
+			const sub = await registration.pushManager.getSubscription();
+			const result = await pushRequest("status", sub && {endpoint:sub.endpoint});
+			if (version !== sessionVersion) return;
+			if (!result.key) throw new Error();
+			const key = Uint8Array.from(atob(result.key.replaceAll("-", "+").replaceAll("_", "/")), ch => ch.charCodeAt(0));
+			pushDevice = {userId, registration, key, sub, enabled:result.enabled};
+			showPushState(result.enabled);
+		} catch {
+			if (version === sessionVersion) pushFeedback.textContent = "No se pudo comprobar el estado de los avisos. Recarga la página.";
+		}
+	}
+
+	async function disablePush(device) {
+		if (!device?.sub) return;
+		const sub = device.sub;
+		try {
+			await pushRequest("disable", {endpoint:sub.endpoint});
+		} finally {
+			await sub.unsubscribe();
+			device.sub = null;
+			device.enabled = false;
+		}
+	}
+
+	async function runPushAction(test) {
+		const device = pushDevice;
+		if (pushBusy || !device) return;
+		pushBusy = togglePush.disabled = testPush.disabled = true;
+		pushFeedback.textContent = "";
+		try {
+			if (test) {
+				await pushRequest("test", {endpoint:device.sub.endpoint});
+				if (device === pushDevice) pushFeedback.textContent = "Prueba enviada. Revisa las notificaciones de este dispositivo.";
+			} else if (device.enabled) {
+				await disablePush(device);
+			} else {
+				// Request permission synchronously with the tap, as required by iOS.
+				const permission = await Notification.requestPermission();
+				if (permission !== "granted") throw new Error("Necesitas permitir las notificaciones para activar los avisos.");
+				if (device !== pushDevice) return;
+				if (device.sub) await device.sub.unsubscribe();
+				const sub = await device.registration.pushManager.subscribe({
+					userVisibleOnly:true, applicationServerKey:device.key,
+				});
+				if (device !== pushDevice) { await sub.unsubscribe(); return; }
+				try {
+					await pushRequest("enable", sub.toJSON());
+				} catch (error) {
+					await sub.unsubscribe();
+					throw error;
+				}
+				device.sub = sub;
+				device.enabled = true;
+				if (device === pushDevice) pushFeedback.textContent = "Avisos activados. Puedes enviar una prueba ahora.";
+			}
+		} catch (error) {
+			if (device === pushDevice) {
+				if (error?.status === 410) device.enabled = false;
+				pushFeedback.textContent = error instanceof Error && !(error instanceof DOMException)
+					? error.message : "No se pudo completar la acción. Revisa los permisos de notificaciones.";
+			}
+		} finally {
+			pushBusy = togglePush.disabled = testPush.disabled = false;
+			if (device === pushDevice) showPushState(device.enabled);
+		}
+	}
+
+	navigator.serviceWorker?.addEventListener("message", (event) => {
+		if (event.data?.type === "radar-prices" && cloudMode && !trackerApp.hidden) {
+			loadCloudProducts().catch(() => { formMessage.textContent = "No pude actualizar los precios. Recarga Radar."; });
+		}
+	});
+
+	togglePush?.addEventListener("click", () => runPushAction(false));
+	testPush?.addEventListener("click", () => runPushAction(true));
+
 	async function setCloudSession(session) {
 		const version = ++sessionVersion;
+		pushDevice = null;
+		if (pushPanel) pushPanel.hidden = true;
 		trackerApp.hidden = true;
 		adminPanel.hidden = true;
 		memberList.replaceChildren();
@@ -636,6 +763,7 @@
 		}
 		checkAccess.hidden = true;
 		trackerApp.hidden = false;
+		if (pushPanel) void preparePush(version, session.user.id);
 		connectButton.hidden = false;
 		document.querySelector("#connectionStatus").hidden = false;
 		await refreshMercadoLibreStatus();
@@ -693,6 +821,13 @@
 	});
 
 	document.querySelector("#signOutButton").addEventListener("click", async () => {
+		if (pushDevice?.enabled || (!pushDevice && !trackerApp.hidden && "serviceWorker" in navigator)) {
+			try {
+				const device = pushDevice || { sub: await (await navigator.serviceWorker.getRegistration())?.pushManager?.getSubscription() };
+				await disablePush(device);
+			}
+			catch { authMessage.textContent = "Revisa las notificaciones en los ajustes de este dispositivo."; }
+		}
 		const { error } = await supabaseClient.auth.signOut();
 		if (error) authMessage.textContent = error.message;
 	});
@@ -770,6 +905,8 @@
 				window.history.replaceState({}, "", location.pathname);
 				if (!session && !authFailed) authMessage.textContent = "Si confirmaste tu correo en otra pestaña, inicia sesión con tu contraseña. Si usaste Google, vuelve a intentarlo en esta pestaña.";
 			}
+			if (pushBusy && session && (event === "SIGNED_IN" || event === "TOKEN_REFRESHED")
+				&& session.user.id === pushDevice?.userId) return;
 			window.setTimeout(() => void setCloudSession(session), 0);
 		});
 	}

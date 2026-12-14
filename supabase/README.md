@@ -72,3 +72,13 @@ En Google Auth Platform crea un cliente OAuth de aplicación web para público e
 En Supabase, Authentication → Sign In / Providers → Google, habilita el proveedor y guarda el ID y el secreto del cliente web. Conserva la validación de nonce. Las credenciales no se guardan en este repositorio. El retorno de Supabase está en radar.html. La URI de Mercado Libre es independiente.
 
 El botón se muestra al cargar la página solo cuando Supabase indica que Google está activo. PKCE usa almacenamiento de sesión de la pestaña. Una cuenta nueva verificada queda pendiente de aprobación. Comprueba con una cuenta de prueba que solo vea la demo hasta su aprobación y que el administrador conserve el acceso con contraseña.
+
+## Avisos de bajadas
+
+Cada dispositivo requiere activación explícita desde una cuenta aprobada. En iPhone o iPad abre la app desde la pantalla de inicio. Al cerrar sesión con el botón de Radar se intenta desactivar la suscripción del dispositivo. Para equipos compartidos, desactiva los avisos antes de salir. Los avisos pueden mostrar precios y títulos en la pantalla bloqueada.
+
+En un proyecto nuevo genera una única pareja de claves VAPID P-256 y guarda las claves en base64url como RADAR_VAPID_PUBLIC y RADAR_VAPID_PRIVATE en los secretos de Edge Functions. Conserva esas claves entre despliegues. Cambiarlas obliga a volver a suscribirse. APP_URL debe ser una URL HTTPS pública. Aplica las migraciones, despliega radar-push y ejecuta schedule-push.sql después de configurar los secretos de Vault indicados en schedule.sql.
+
+Al bajar el precio de una publicación activa en la misma moneda se crea un aviso por dispositivo. Si se cruza el objetivo, cambia el título del mismo aviso. La consulta automática sigue cada 12 horas. La cola se revisa cada minuto y solo se invoca la función si hay trabajo. Se procesan hasta 24 entregas por lote, con cuatro intentos como máximo. La entrega depende del navegador y del sistema. El botón de prueba envía un aviso sin alterar el historial y permite una prueba por minuto.
+
+Pruebas locales con Node y PGlite en approval.test.cjs y con Deno mediante `deno test --allow-env --no-lock supabase/push.test.ts`. Ninguna envía notificaciones reales.

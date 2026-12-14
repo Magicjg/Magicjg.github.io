@@ -21,11 +21,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=pwa1">
+  <link rel="stylesheet" href="./style.css?v=push1">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0" integrity="sha384-WNkkpSDVun++lc5olg6hk3UJoG6WIndnfdfLtjOTYBJYWqroRMUETn46wGgXAmM5" crossorigin="anonymous"></script>
   <script src="./radar-install.js" defer></script>
   <script src="./supabase-config.js"></script>
-  <script src="./script.js?v=pwa1" defer></script>
+  <script src="./script.js?v=push1" defer></script>
 </head>
 
 <body class="tracker-page">
@@ -97,6 +97,19 @@
             </div>
           </div>
           <p id="authMessage" class="tracker-auth-message" aria-live="polite"></p>
+        </section>
+
+        <section id="pushPanel" class="tracker-panel" hidden aria-labelledby="pushTitle">
+          <div class="demo-heading">
+            <h2 id="pushTitle">Avisos de bajadas</h2>
+            <span id="pushState"></span>
+          </div>
+          <p>Revisamos precios cada 12 horas. Si uno baja, verás el producto y sus precios en la notificación, incluso con Radar cerrado.</p>
+          <p id="pushFeedback" role="status" aria-live="polite"></p>
+          <div class="tracker-auth-actions">
+            <button id="togglePush" type="button" class="tracker-primary" hidden>Activar avisos</button>
+            <button id="testPush" type="button" class="tracker-secondary" hidden>Enviar prueba</button>
+          </div>
         </section>
 
         <section id="adminPanel" class="tracker-panel" hidden aria-labelledby="adminTitle">
