@@ -6,8 +6,24 @@ export type MercadoLibreItem = {
   price: number;
   currency_id: string;
   permalink?: string;
+  thumbnail?: string;
+  secure_thumbnail?: string;
+  pictures?: {secure_url?: string; url?: string}[];
   status?: string;
 };
+
+export function productPhoto(item: MercadoLibreItem): string | undefined {
+  const first = item.pictures?.[0];
+  for (const source of [first?.secure_url, first?.url, item.secure_thumbnail, item.thumbnail]) {
+    if (!source || source.length > 2048) continue;
+    try {
+      const url = new URL(source);
+      if (!["https:", "http:"].includes(url.protocol) || url.port || url.username || url.password ||
+          !url.hostname.endsWith(".mlstatic.com")) continue;
+      return "https://" + url.hostname + url.pathname;
+    } catch { continue; }
+  }
+}
 
 export function parseMercadoLibreUrl(value: unknown): { itemId: string; siteId: string } {
   if (typeof value !== "string" || value.length > 2048) {
@@ -165,6 +181,7 @@ export async function savePriceObservation(
       current_price: price,
       title: item.title,
       product_url: item.permalink || undefined,
+      image_url: productPhoto(item),
       currency_code: currencyCode,
       last_checked_at: new Date().toISOString(),
       last_error: null,

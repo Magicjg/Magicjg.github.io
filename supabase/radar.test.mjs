@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseMercadoLibreUrl, fetchMercadoLibreItem } from "./functions/_shared/mercadolibre.ts";
+import { productPhoto, parseMercadoLibreUrl, fetchMercadoLibreItem } from "./functions/_shared/mercadolibre.ts";
 
 const catalog = "https://www.mercadolibre.com.mx/mouse-inalambrico-logitech-mx-master-4-grafite/p/MLM80697264";
 const id = "MLM4384391126";
@@ -41,4 +41,9 @@ test("Consulta autenticada y validación de precios", async (t) => {
   }
   response = new Response("", { status: 403 });
   await assert.rejects(query(), /permisos/);
+});
+
+test("Solo se guardan fotos del CDN de Mercado Libre", () => {
+  assert.equal(productPhoto({ thumbnail: "http://http2.mlstatic.com/a.jpg?tracking=x" }), "https://http2.mlstatic.com/a.jpg");
+  assert.equal(productPhoto({ pictures: [{secure_url:"https://http2.mlstatic.com.example.org/a.jpg"}] }), undefined);
 });

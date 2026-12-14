@@ -1,5 +1,5 @@
 import { preflightResponse, jsonResponse } from "../_shared/http.ts";
-import { fetchMercadoLibreItem, parseMercadoLibreUrl, accessTokenForUser } from "../_shared/mercadolibre.ts";
+import { productPhoto, fetchMercadoLibreItem, parseMercadoLibreUrl, accessTokenForUser } from "../_shared/mercadolibre.ts";
 import { authenticatedUserId, adminClient } from "../_shared/supabase.ts";
 
 Deno.serve(async (request) => {
@@ -50,6 +50,7 @@ Deno.serve(async (request) => {
         platform: "mercadolibre",
         external_id: item.id,
         current_price: item.price,
+        image_url: productPhoto(item),
         title: item.title,
         product_url: item.permalink || body.url,
         currency_code: item.currency_id || "MXN",

@@ -1,305 +1,55 @@
-<!DOCTYPE html>
-<html lang="es">
-
+<!doctype html>
+<html lang="es-MX">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alan Juarez</title>
-
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
-  <script src="https://kit.fontawesome.com/55c029bbd6.js" crossorigin="anonymous"></script>
-
-  <script src="script.js" defer></script>
-  <link rel="stylesheet" href="./style.css">
+  <meta name="theme-color" content="#0b0b11">
+  <meta name="description" content="Portafolio de Alan Juarez y acceso a sus aplicaciones, incluyendo Radar de precios.">
+  <title>Alan Juarez · Portafolio y aplicaciones</title>
+  <link rel="icon" href="./imagenes/logo-a.png">
+  <link rel="stylesheet" href="./inicio.css">
+  <script>
+    function openPortfolioLink() {
+      if (/^#(scrollspyHeading[1-4]|sobremi|sobremii|inge|socialmedia)$/.test(location.hash)) {
+        location.replace("./portafolio.html" + location.hash);
+      }
+    }
+    openPortfolioLink();
+    window.addEventListener("hashchange", openPortfolioLink);
+  </script>
 </head>
-
 <body>
-
-  <!-- Navbar -->
-  <nav id="navbar-example2" class="navbar navbar-expand-md navbar-dark bg-dark fixed-top px-3 mb-3">
-    <a class="navbar-brand" href="#">
-      <img src="./imagenes/logo-a.png" alt="logo-a" width="50" height="44">
-    </a>
-
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-
-    <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav">
-        <li class="nav-item">
-          <a class="nav-link" href="#scrollspyHeading1">Inicio</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#scrollspyHeading2">Portafolio</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="./radar.html" target="_blank" rel="noopener noreferrer">Radar de precios ↗</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#scrollspyHeading3">Experiencia</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#scrollspyHeading4">Contacto</a>
-        </li>
-      </ul>
+  <header>
+    <a class="brand" href="./" aria-label="Inicio de Alan Juarez"><span aria-hidden="true">&lt;</span>AJ<span aria-hidden="true">/&gt;</span></a>
+    <nav aria-label="Enlaces personales">
+      <a href="./portafolio.html#scrollspyHeading4">Contacto</a>
+      <a href="https://github.com/Magicjg" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <p class="tag">Ingeniero en sistemas</p>
+      <h1>Alan Juarez<span>.</span></h1>
+      <p>Desarrollo de software, automatización y herramientas para el día a día.</p>
     </div>
-  </nav>
-
-  <!-- Inicio -->
-  <div class="seccion inicio" id="scrollspyHeading1">
-    <h2>Alan Juarez</h2>
-    <h3 id="inge">Ingeniero en Sistemas | Automatización | Desarrollo de Software | Linux | Python</h3>
-    <div>
-      <ul id="socialmedia" style="width: 200px;">
-        <li class="socialicon"><a href="https://www.instagram.com/alanjg_/" target="_blank"><i
-              class="fa-brands fa-instagram"></i></a></li>
-        <li class="socialicon"><a href="https://twitter.com/AlanJG_" target="_blank"><i
-              class="fa-brands fa-twitter"></i></a></li>
-        <li class="socialicon"><a href="https://github.com/Magicjg" target="_blank"><i
-              class="fa-brands fa-github"></i></a></li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- Sobre mí -->
-  <div id="sobremi" class="seccion">
-    <h2 id="sobremii">Sobre mí</h2>
-    <img src="./imagenes/like.PNG" alt="Foto Alan Juarez" class="yoimg">
-
-    <p>
-      Mi nombre es <strong>Alan Juarez</strong>, Ingeniero en Sistemas Computacionales con experiencia en integración de
-      sistemas, automatización de procesos, manejo de datos y desarrollo de herramientas para optimizar flujos de
-      trabajo.
-    </p>
-
-    <p>
-      Actualmente trabajo en proyectos relacionados con integración de documentos electrónicos, automatización de
-      procesos empresariales y desarrollo de herramientas en Python para mejorar la productividad y reducir tareas
-      manuales.
-    </p>
-
-    <p>
-      Me interesa el desarrollo de software, la automatización, Linux y la creación de herramientas que resuelvan
-      problemas reales. Constantemente estoy aprendiendo nuevas tecnologías y desarrollando proyectos personales.
-    </p>
-  </div>
-
-  <!-- Divisor -->
-  <div class="divisor" id="scrollspyHeading2"></div>
-
-  <!-- Título portafolio -->
-  <h2 class="h-100 d-flex align-items-center justify-content-center">Proyectos</h2>
-  <h3 class="h-100 d-flex align-items-center justify-content-center">Software, automatización y herramientas
-    desarrolladas</h3>
-
-  <!-- Proyectos -->
-  <div class="container my-4">
-    <div class="row row-cols-1 row-cols-md-3 g-4">
-
-      <div class="col">
-        <div class="card h-100">
-          <img src="./imagenes/mergemasterpdf.png" class="card-img-top" alt="MergeMasterPDF">
-          <div class="card-body">
-            <h5 class="card-title">MergeMasterPDF</h5>
-            <p class="card-text">
-              Aplicación de escritorio para unir PDFs, reorganizar archivos y facilitar la gestión de documentos de
-              forma rápida y sencilla.
-            </p>
-            <div class="d-grid gap-2 col-8 mx-auto">
-              <a class="btn btn-dark" href="https://github.com/Magicjg/MergeMasterPDF" target="_blank">Saber más</a>
-            </div>
-          </div>
+    <nav class="destinations" aria-label="Portafolio y aplicaciones">
+      <a class="tile" href="./portafolio.html">
+        <img src="./imagenes/portafolio.jpg" width="960" height="640" alt="">
+        <div class="info">
+          <h2>Portafolio</h2>
+          <p>Mis proyectos, experiencia y habilidades.</p>
         </div>
-      </div>
-
-      <div class="col">
-        <div class="card h-100">
-          <img src="./imagenes/arch.png" class="card-img-top" alt="Arch Linux">
-          <div class="card-body">
-            <h5 class="card-title">Entornos</h5>
-            <p class="card-text">
-              Entorno personal de escritorio en Arch Linux utilizando Qtile y otras herramientas para crear una
-              experiencia eficiente, personalizable y orientada a productividad.
-            </p>
-            <div class="d-grid gap-2 col-8 mx-auto">
-              <a class="btn btn-dark" href="https://github.com/Magicjg/Arch-config" target="_blank">Saber más</a>
-            </div>
-          </div>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="tile mint" href="./radar.html">
+        <img src="./imagenes/radar.jpg" width="960" height="640" alt="">
+        <div class="info">
+          <h2>Radar de precios</h2>
+          <p>Compara precios y recibe avisos cuando bajen.</p>
         </div>
-      </div>
-
-      <div class="col">
-        <div class="card h-100">
-          <img src="./imagenes/bash-logo.jpg" class="card-img-top" alt="bash-logo">
-          <div class="card-body">
-            <h5 class="card-title">Bash / Shell</h5>
-            <p class="card-text">
-              Script desarrollado en Shell para automatizar procesos de actualización en sistemas Linux basados en APT.
-            </p>
-            <div class="d-grid gap-2 col-8 mx-auto">
-              <a class="btn btn-dark" href="https://github.com/Magicjg/BashUpdate" target="_blank">Saber más</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="col">
-        <div class="card h-100">
-          <img src="./imagenes/pyhton.png" class="card-img-top" alt="python-logo">
-          <div class="card-body">
-            <h5 class="card-title">Python</h5>
-            <p class="card-text">
-              Proyecto de programación en Python que demuestra lógica básica y desarrollo de un juego de consola
-              inspirado en Pokémon con jugabilidad estilo snake.
-            </p>
-            <div class="d-grid gap-2 col-8 mx-auto">
-              <a class="btn btn-dark" href="https://github.com/Magicjg/Pokemon-Basico" target="_blank">Saber más</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="col">
-        <div class="card h-100">
-          <img src="./imagenes/html-css.png" class="card-img-top" alt="html-css">
-          <div class="card-body">
-            <h5 class="card-title">HTML / CSS</h5>
-            <p class="card-text">
-              Desarrollo de esta página web como portafolio personal para presentar experiencia, proyectos y perfil
-              profesional.
-            </p>
-            <div class="d-grid gap-2 col-8 mx-auto">
-              <a class="btn btn-dark" href="https://github.com/Magicjg/Magicjg.github.io" target="_blank">Saber más</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- Proyectos personales -->
-  <div class="seccion">
-    <h2>Proyectos personales</h2>
-    <p>
-      Desarrollo herramientas de software como proyectos personales enfocados en automatización, manejo de archivos y
-      productividad. Uno de mis principales proyectos actuales es MergeMasterPDF, una aplicación de escritorio para
-      gestión de archivos PDF.
-    </p>
-  </div>
-
-  <!-- Experiencia header -->
-  <div id="scrollspyHeading3" class="seccion exp">
-    <h2>Experiencia, skills y habilidades</h2>
-    <p>Experiencia profesional, formación y conocimientos en distintas áreas de tecnología.</p>
-  </div>
-
-  <!-- Experiencia texto -->
-  <div class="textexp">
-    <h3 class="exptext"><u>Experiencia profesional</u></h3>
-
-    <p>
-      • Edicom México – Ingeniero / Consultor de Integración de Sistemas <br>
-      Junio 2024 – Actualidad
-    </p>
-
-    <p>
-      Participación en proyectos de integración de documentos electrónicos,
-      automatización de procesos empresariales y soporte técnico especializado.
-    </p>
-
-    <p>
-      Desempeño de roles como líder de proyecto, líder de equipo y consultor técnico,
-      participando en la planificación, seguimiento y ejecución de proyectos tecnológicos,
-      así como en la coordinación de actividades técnicas y operativas.
-    </p>
-
-    <p>
-      Responsabilidades incluyen análisis y resolución de incidencias,
-      configuración de entornos, validación de datos, debugging, documentación técnica,
-      pruebas funcionales e implementación de mejoras orientadas a optimización de procesos.
-    </p>
-
-    <p>
-      Experiencia en integración de sistemas, procesamiento de datos estructurados,
-      automatización de tareas y desarrollo de herramientas internas para mejorar
-      la eficiencia operativa.
-    </p>
-
-    <p>
-      • 22 de marzo de 2022 - 22 de septiembre de 2022 <br>
-      Personal de apoyo a personal docente en UNITEC <br>
-      Préstamo y recepción de equipo audiovisual, mantenimiento, configuración y reparación de equipo audiovisual, así
-      como gestión de inventarios de papelería y equipo electrónico.
-    </p>
-
-    <p>
-      • 10 de febrero de 2020 - 30 de mayo de 2020 <br>
-      Analista de Infraestructura en Fin Común <br>
-      Monitoreo de site, gestión de equipos en site, respaldos de máquinas virtuales, cableado estructurado y creación
-      de página web.
-    </p>
-
-    <h3 class="exptext"><u>Formación</u></h3>
-    <h3>Universidad Tecnológica de México, UNITEC CDMX, Alcaldía Iztapalapa</h3>
-    <p>• Egresado de Ingeniería en Sistemas Computacionales</p>
-
-    <h3>Language Center, Canadá, Ontario, Toronto</h3>
-    <p>• English Language Seminar</p>
-    <p>• English as a Second Language course at Advanced – Level 8</p>
-
-    <h3 class="exptext"><u>Idiomas</u></h3>
-    <p>• Español – nativo</p>
-    <p>• Inglés – C1</p>
-    <p>• Portugués – B2</p>
-
-    <h3 class="exptext"><u>Tecnologías y conocimientos</u></h3>
-    <p>• Python</p>
-    <p>• Bash / Shell scripting</p>
-    <p>• HTML, CSS y JavaScript</p>
-    <p>• Linux (Arch, Ubuntu)</p>
-    <p>• Git y GitHub</p>
-    <p>• Automatización de procesos</p>
-    <p>• Manejo de XML, JSON y datos estructurados</p>
-    <p>• Bases de datos</p>
-    <p>• Integración de sistemas</p>
-    <p>• Redes y sistemas</p>
-    <p>• Microsoft Word, Excel, PowerPoint y Teams</p>
-    <p>• Conocimientos básicos de Power BI</p>
-    <p>• Conocimientos intermedios en Oracle</p>
-
-    <h3 class="exptext"><u>Habilidades y capacidades</u></h3>
-    <p>• Búsqueda de información para solución de problemas</p>
-    <p>• Trabajo bajo presión y trabajo en equipo</p>
-    <p>• Capacidad de aprendizaje y toma de decisiones</p>
-    <p>• Comunicación y capacidad de diálogo</p>
-    <p>• Adaptación al uso de diferentes herramientas y softwares</p>
-    <p>• Organización y gestión del tiempo</p>
-    <p>• Inteligencia emocional</p>
-    <p>• Orientación de servicio, empatía y tolerancia</p>
-  </div>
-
-  <!-- Contacto -->
-  <div id="scrollspyHeading4" class="divisor contacto">
-    <h2>Contacto</h2>
-    <p class="contacto">
-      alan.juarezgo@outlook.com<br>
-      <a href="https://www.instagram.com/alanjg_/" target="_blank">Instagram</a><br>
-      <a href="https://twitter.com/AlanJG_" target="_blank">Twitter</a><br>
-      <a href="https://www.linkedin.com/in/alan-juarez-254735259/" target="_blank">LinkedIn</a><br>
-      <a href="https://github.com/Magicjg" target="_blank">GitHub</a>
-    </p>
-  </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-w76AqPfDkMBDXo30jS1Sgez6pr3x5MlQ1ZAGC+nuZB+EYdgRZgiwxhTBTkF7CXvN"
-    crossorigin="anonymous"></script>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </nav>
+  </main>
 </body>
-
 </html>

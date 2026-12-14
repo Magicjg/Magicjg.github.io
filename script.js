@@ -56,7 +56,7 @@
 		document.querySelector("#productPrice").required = false;
 		document.querySelector(".tracker-form-row").classList.add("is-cloud");
 		document.querySelector("#productUrl").placeholder = "https://articulo.mercadolibre.com.mx/MLM...";
-		document.querySelector(".tracker-notice p").textContent = "Modo conectado: Mercado Libre proporciona el precio actual y el historial inicia con tu primera consulta. La revisión automática se activa al configurar el Cron de Supabase.";
+		document.querySelector(".tracker-notice p").textContent = "Mercado Libre está en revisión. Cuando se habilite, podrás conectar tu cuenta y seguir publicaciones de México.";
 		document.querySelector(".tracker-form .panel-heading h2").textContent = "Seguir en Mercado Libre";
 		document.querySelector(".tracker-form .panel-heading p").textContent = "Pega el enlace de una publicación activa de México.";
 		document.querySelector("#productForm button[type=submit]").innerHTML = 'Consultar y agregar <span aria-hidden="true">→</span>';
@@ -146,6 +146,7 @@
 		return product.history.filter((entry) => (entry.currencyCode || currentCurrency) === currentCurrency);
 	}
 
+	let chartId = 0;
 	function drawChart(product, entries) {
 		const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
 		svg.setAttribute("class", "product-chart");
@@ -175,6 +176,17 @@
 			return `${x.toFixed(1)},${y.toFixed(1)}`;
 		});
 
+		const gradientId = "shade-" + (++chartId);
+		function shape(tag, attrs, parent = svg) {
+			const node = document.createElementNS(svg.namespaceURI, tag);
+			for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+			parent.append(node);
+			return node;
+		}
+		const gradient = shape("linearGradient", {id:gradientId,x1:0,y1:0,x2:0,y2:1},shape("defs",{}));
+		shape("stop", {offset:"0%", "stop-color":"#55e7ba", "stop-opacity":".23"},gradient);
+		shape("stop", {offset:"100%", "stop-color":"#55e7ba", "stop-opacity":0},gradient);
+		if (points.length > 1) shape("polygon", {points:"5,98 "+points.join(" ")+" 315,98",fill:"url(#"+gradientId+")"});
 		const polyline = document.createElementNS(svg.namespaceURI, "polyline");
 		polyline.setAttribute("points", points.join(" "));
 		svg.append(polyline);
@@ -185,7 +197,54 @@
 		circle.setAttribute("cy", lastY);
 		circle.setAttribute("r", "4");
 		svg.append(circle);
-		return svg;
+		const figure = makeElement("div", "chart-wrap");
+		const info = makeElement("div", "chart-readout");
+		const stamp = makeElement("time");
+		const change = makeElement("strong");
+		info.append(stamp, change);
+		const cursor = shape("line", {class:"cursor",y1:"6",y2:"96"});
+		const valueText = i => dateFormatter.format(new Date(entries[i].date)) + " · " +
+			formatCurrency(entries[i].price, product.currencyCode);
+		let selected;
+		function inspect(i) {
+			selected = Math.max(0, Math.min(points.length - 1, i));
+			const [x,y] = points[selected].split(",");
+			cursor.setAttribute("x1",x);
+			cursor.setAttribute("x2",x);
+			circle.setAttribute("cx",x);
+			circle.setAttribute("cy",y);
+			stamp.textContent = dateFormatter.format(new Date(entries[selected].date));
+			change.textContent = formatCurrency(entries[selected].price, product.currencyCode);
+			figure.setAttribute("aria-valuenow", selected + 1);
+			figure.setAttribute("aria-valuetext", valueText(selected));
+		}
+		figure.setAttribute("role","slider");
+		figure.setAttribute("aria-label","Historial de precios de " + product.name);
+		figure.setAttribute("aria-valuemin","1");
+		figure.setAttribute("aria-valuemax",String(entries.length));
+		figure.tabIndex = 0;
+		figure.addEventListener("keydown", event => {
+			const next = {ArrowLeft:selected-1,ArrowDown:selected-1,ArrowRight:selected+1,ArrowUp:selected+1,Home:0,End:entries.length-1}[event.key];
+			if (Number.isInteger(next)) { event.preventDefault(); inspect(next); }
+		});
+		function locate(event) {
+			const rect = svg.getBoundingClientRect();
+			const ratio = Math.max(0, Math.min(1, ((event.clientX - rect.left) / rect.width * 320 - 5) / 310));
+			const at = start + ratio * (end-start);
+			let lo = 0, hi = entries.length-1;
+			while (lo < hi) {
+				const mid = (lo + hi) >> 1;
+				if (Date.parse(entries[mid].date) < at) lo = mid+1;
+				else hi = mid;
+			}
+			inspect(lo > 0 && at-Date.parse(entries[lo-1].date) < Date.parse(entries[lo].date)-at ? lo-1 : lo);
+		}
+		svg.addEventListener("pointerdown", locate);
+		svg.addEventListener("pointermove", locate);
+		svg.addEventListener("pointerleave", event => { if (event.pointerType === "mouse") inspect(points.length-1); });
+		inspect(points.length-1);
+		figure.append(svg,info);
+		return figure;
 	}
 
 	function createStat(label, value, date) {
@@ -210,6 +269,7 @@
 			id: row.id,
 			name: row.title,
 			url,
+			image: row.image_url,
 			targetPrice: row.target_price == null ? null : Number(row.target_price),
 			currencyCode: history.at(-1).currencyCode,
 			targetCurrencyCode: row.target_currency_code || row.currency_code || "MXN",
@@ -244,7 +304,7 @@
 		const version = sessionVersion;
 		const { data, error } = await supabaseClient
 			.from("products")
-			.select("id, title, product_url, currency_code, target_price, target_currency_code, active, last_error, last_checked_at, created_at")
+			.select("id, title, product_url, image_url, currency_code, target_price, target_currency_code, active, last_error, last_checked_at, created_at")
 			.eq("active", true)
 			.order("created_at", { ascending: false });
 		if (error) throw new Error("No pude cargar los productos guardados en Supabase.");
@@ -300,7 +360,17 @@
 
 		const status = makeElement("span", `product-status${reachedTarget ? " is-target" : ""}`,
 			reachedTarget ? "Objetivo alcanzado" : product.targetPrice && !targetMatchesCurrency ? "Revisa moneda del objetivo" : product.targetPrice ? "Siguiendo objetivo" : "En seguimiento");
-		productHeading.append(nameGroup, status);
+		if (product.image) {
+			const photo = makeElement("img", "product-photo");
+			photo.alt = "";
+			photo.loading = "lazy";
+			photo.referrerPolicy = "no-referrer";
+			photo.addEventListener("error", () => photo.remove());
+			photo.src = product.image;
+			productHeading.append(photo);
+		}
+		nameGroup.append(status);
+		productHeading.append(nameGroup);
 
 		const link = makeElement("a", "product-link", "Ver tienda ↗");
 		link.href = product.url;
@@ -313,9 +383,8 @@
 		priceRow.append(makeElement("strong", "product-current-price", format(price)));
 		const changeLabel = entries.length === 1 ? "Primer registro"
 			: low.price === high ? "Sin cambios"
-			: price === low.price ? "En su mínimo registrado"
 			: dropFromHigh > 0
-			? `▼ ${dropFromHigh.toFixed(1)}% debajo del máximo`
+			? `↓ ${dropFromHigh.toFixed(1)}% desde el máximo`
 			: "En su máximo registrado";
 		priceRow.append(makeElement("span", "product-change", changeLabel));
 		card.append(priceRow, drawChart(product, entries));
@@ -324,13 +393,14 @@
 		stats.append(
 			createStat("Mínimo", format(low.price), low.date),
 			createStat("Máximo", format(high), peak.date),
+			createStat("Promedio", format(entries.reduce((sum, e) => sum + e.price, 0) / entries.length)),
 			createStat("Objetivo", targetMatchesCurrency ? format(product.targetPrice) : product.targetPrice ? "Moneda distinta" : "Sin definir"),
 		);
 		card.append(stats);
 
 		const checked = product.lastChecked || entries.at(-1).date;
 		const details = makeElement("details", "price-history");
-		details.append(makeElement("summary", "", "Historial · " + entries.length + " " + product.currencyCode));
+		details.append(makeElement("summary", "", "Historial · " + entries.length + (entries.length === 1 ? " registro" : " registros") + " · " + product.currencyCode));
 		const list = makeElement("ol", "");
 		for (const entry of entries.slice().reverse()) {
 			const row = makeElement("li", "");
@@ -362,9 +432,11 @@
 
 		productsGrid.replaceChildren(...visibleProducts.map(renderProduct));
 		emptyState.hidden = visibleProducts.length > 0;
+		if (addFirst) addFirst.hidden = !cloudMode || products.length > 0;
+		if (previewDemo) previewDemo.hidden = !cloudMode || products.length > 0;
 		if (products.length === 0) {
 			emptyState.querySelector("h2, h3").textContent = "Tu radar está listo";
-			emptyState.querySelector("p").textContent = "Agrega un producto para empezar a registrar su precio y ver su evolución aquí.";
+			emptyState.querySelector("p").textContent = cloudMode ? "Explora un historial de ejemplo mientras Mercado Libre revisa la conexión." : "Agrega un producto para empezar a registrar su precio.";
 		} else if (visibleProducts.length === 0) {
 			emptyState.querySelector("h2, h3").textContent = "No encontramos productos";
 			emptyState.querySelector("p").textContent = "Prueba con otro nombre o tienda en el campo de búsqueda.";
@@ -398,6 +470,7 @@
 				form.reset();
 				searchInput.value = "";
 				await loadCloudProducts();
+				selectView("products");
 				formMessage.textContent = "Precio consultado y producto guardado.";
 			} catch (error) {
 				formMessage.textContent = error instanceof Error ? error.message : "No se pudo agregar el producto.";
@@ -536,7 +609,7 @@
 	function showDemo() {
 		const history = sample.slice(0, Number(demoDay.value));
 		const card = renderProduct({
-			id: "demo", name: "Mouse inalámbrico", url: "https://www.mercadolibre.com.mx/",
+			id: "demo", image: "./imagenes/mouse.jpg", name: "Mouse inalámbrico", url: "https://www.mercadolibre.com.mx/",
 			currencyCode: "MXN", targetCurrencyCode: "MXN", targetPrice: 1500, history,
 		});
 		card.querySelectorAll(".product-actions, .product-link, .product-footnote").forEach(el => el.remove());
@@ -728,7 +801,43 @@
 	togglePush?.addEventListener("click", () => runPushAction(false));
 	testPush?.addEventListener("click", () => runPushAction(true));
 
+	const nav = document.querySelector("#radarNav");
+	const addFirst = document.querySelector("#addFirst");
+	const previewDemo = document.querySelector("#previewDemo");
+	previewDemo?.addEventListener("click", () => {
+		demo.hidden = !demo.hidden;
+		previewDemo.textContent = demo.hidden ? "Ver ejemplo" : "Ocultar ejemplo";
+		if (!demo.hidden) demo.scrollIntoView({block:"start"});
+	});
+	const jumpAuth = document.querySelector("#jumpAuth");
+	const page = document.body;
+	let memberId = null;
+	function selectView(view, move = true) {
+		if (!nav || nav.hidden) return;
+		page.dataset.view = view;
+		demo.hidden = true;
+		previewDemo.textContent = "Ver ejemplo";
+		for (const button of nav.querySelectorAll("button")) {
+			button.setAttribute("aria-pressed",String(button.dataset.view === view));
+		}
+		if (move) {
+			formMessage.textContent = "";
+			window.scrollTo(0,0);
+		}
+	}
+	nav?.addEventListener("click", event => {
+		const button = event.target.closest("button[data-view]");
+		if (button) selectView(button.dataset.view);
+	});
+	addFirst?.addEventListener("click", () => selectView("add"));
+
 	async function setCloudSession(session) {
+		const sameAccount = memberId && memberId === session?.user.id;
+		const previousView = sameAccount && page.dataset.view;
+		memberId = session?.user.id;
+		delete page.dataset.view;
+		if (nav) nav.hidden = true;
+		if (jumpAuth) jumpAuth.hidden = Boolean(session);
 		const version = ++sessionVersion;
 		pushDevice = null;
 		if (pushPanel) pushPanel.hidden = true;
@@ -740,6 +849,7 @@
 		connectButton.hidden = true;
 		document.querySelector("#connectionStatus").hidden = true;
 		checkAccess.hidden = true;
+		document.querySelector(".tracker-auth-intro h2").textContent = session ? "Mi cuenta" : "Conecta tu radar";
 		authForm.hidden = Boolean(session);
 		accountControls.hidden = !session;
 		if (demo) demo.hidden = false;
@@ -757,6 +867,10 @@
 		accessStatus.textContent = error ? "No se pudo verificar tu acceso." : labels[role] || labels.pending;
 		if (error || !["admin","approved"].includes(role)) return;
 		if (demo) demo.hidden = true;
+		if (nav) {
+			nav.hidden = false;
+			selectView(previousView || (callbackResult ? "account" : "products"), false);
+		}
 		if (role === "admin") {
 			adminPanel.hidden = false;
 			void loadMembers();
@@ -885,6 +999,7 @@
 		}
 	});
 
+	const callbackResult = new URLSearchParams(window.location.search).get("meli");
 	async function initializeCloud() {
 		if (googleAccess) void checkGoogleProvider();
 		const query = new URLSearchParams(location.search);
@@ -895,7 +1010,7 @@
 			authMessage.textContent = "El inicio de sesión se canceló o expiró. Puedes volver a intentarlo.";
 			window.history.replaceState({}, "", location.pathname);
 		}
-		const callbackResult = new URLSearchParams(window.location.search).get("meli");
+
 		if (callbackResult === "connected") authMessage.textContent = "Mercado Libre conectado correctamente.";
 		if (callbackResult === "error") authMessage.textContent = "No se pudo conectar Mercado Libre. Revisa la configuración OAuth e inténtalo de nuevo.";
 		if (callbackResult) window.history.replaceState({}, "", `${window.location.pathname}${window.location.hash}`);

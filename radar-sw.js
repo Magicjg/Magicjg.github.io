@@ -1,8 +1,8 @@
-const CACHE = "radar-aj-shell-v2";
+const CACHE = "radar-aj-shell-v3";
 const files = [
 	"./radar.html", "./radar.webmanifest", "./radar-install.js",
-	"./style.css?v=push1", "./script.js?v=push1", "./supabase-config.js",
-	"./imagenes/radar-aj.png", "./imagenes/radar-180.png",
+	"./style.css?v=views1", "./radar-layout.css?v=views1", "./script.js?v=views1", "./supabase-config.js",
+	"./imagenes/mouse.jpg", "./imagenes/radar-aj.png", "./imagenes/radar-180.png",
 	"./imagenes/radar-192.png", "./imagenes/radar-maskable.png",
 ].map(path => new URL(path, self.location.href).href);
 

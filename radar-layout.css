@@ -1,0 +1,118 @@
+/* Public demo and sign-in */
+.tracker-page { font-family: system-ui,sans-serif; }
+.tracker-page .price-tracker {
+  border:0; background:none; padding:18px 0 32px;
+  font-family:inherit; --tracker-panel:#161720; --tracker-muted:#b0b0c4;
+}
+.tracker-page main { background:radial-gradient(ellipse at 50% 0,#21182e,transparent 62%); }
+.tracker-page .price-tracker .container { max-width:1100px; }
+.tracker-page .tracker-heading h1 { letter-spacing:-.05em; }
+.tracker-page p { text-align:left; }
+.tracker-page .tracker-heading > p { text-align:center; }
+.tracker-page .tracker-heading > .tracker-eyebrow, .tracker-app-brand { font-family:monospace; }
+.radar-links { display:flex; align-items:center; gap:18px; }
+.radar-links a { color:#e0d9ed; text-decoration:none; font-size:.9rem; }
+#jumpAuth { border-radius:20px; background:#d9c4ff; padding:8px 20px; color:#211231; font-weight:650; }
+#cloudAuth, #radarDemo { scroll-margin-top:82px; }
+#cloudAuth, #pushPanel, #adminPanel, #radarDemo { background:#161720; border:1px solid #ffffff18; }
+#radarDemo { padding:clamp(12px,2vw,22px); }
+#radarDemo .product-card { padding:0; border:none; }
+.tracker-auth-intro .panel-icon { display:none; }
+.tracker-auth-intro p, #pushPanel p, .tracker-toolbar p, .tracker-form .panel-heading p { font-size:.92rem; line-height:1.5; }
+.tracker-auth-form label, .tracker-form label, .tracker-page .tracker-primary, .tracker-page .tracker-secondary { font-size:.88rem; }
+.tracker-page input:not([type=range]) { font-size:16px; min-width:0; }
+.tracker-page button { cursor:pointer; }
+.tracker-page button:not(.dialog-close) { min-height:42px; }
+.tracker-page .tracker-primary { background:#c7a5ff; color:#221136; font-weight:650; }
+.tracker-page :focus-visible { outline:2px solid #8ce9ce; outline-offset:4px; }
+.tracker-auth-message { overflow-wrap:anywhere; }
+.tracker-page #cloudAuth { padding:clamp(18px,3vw,30px); }
+#radarDemo label, .demo-heading span, .price-history { font-size:.86rem; }
+#demoDay { height:26px; }
+#radarDemo .demo-heading { margin-bottom:20px; }
+@media(min-width:960px) {
+  .tracker-page:not([data-view]) .container:has(#cloudAuth:not([hidden])):has(#radarDemo:not([hidden])) {
+    display:grid; grid-template-columns:minmax(0,1.45fr) minmax(330px,1fr); gap:24px; align-items:start;
+  }
+  .tracker-page:not([data-view]) .container .tracker-heading { grid-column:1/-1; margin-bottom:8px; }
+  .tracker-page:not([data-view]) #cloudAuth, .tracker-page:not([data-view]) #radarDemo { margin:0; width:100%; }
+  .tracker-page:not([data-view]) #cloudAuth { grid-template-columns:1fr; }
+}
+/* Signed-in navigation */
+body[data-view] .tracker-heading > :is(h1,.tracker-eyebrow,p:first-of-type),
+body[data-view]:not([data-view=account]) .tracker-heading:not(:has(#radarNetwork:not([hidden]),#retryRadar:not([hidden]))),
+body[data-view=account] .tracker-heading:not(:has(#installRadar:not([hidden]),#radarNetwork:not([hidden]),#retryRadar:not([hidden]))),
+body[data-view]:not([data-view=account]) :is(#cloudAuth,#adminPanel,#installRadar),
+body[data-view]:not([data-view=alerts]) #pushPanel,
+body[data-view]:not([data-view=products]) .tracker-dashboard,
+body[data-view]:not([data-view=add]) :is(#productForm,.tracker-notice),
+body:is([data-view=alerts],[data-view=account]) #trackerApp { display:none; }
+
+body[data-view] .tracker-layout { display:block; }
+body[data-view] #productForm, body[data-view] .tracker-notice { position:static; max-width:620px; margin-inline:auto; }
+body[data-view] .tracker-form-message { max-width:760px; margin:0 auto 12px; text-align:center; }
+body[data-view] .tracker-form-message:empty { display:none; }
+body[data-view] .tracker-metrics { grid-template-columns:repeat(3,minmax(0,1fr)); }
+body[data-view] .metric-card { grid-template-columns:1fr; align-content:start; }
+body[data-view] .metric-card strong { grid-area:auto; }
+.metric-card span, .metric-card small { font-size:.82rem; }
+.tracker-grid { grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr)); align-items:start; gap:16px; }
+.tracker-empty p { text-align:center; }
+.tracker-empty button { margin:14px 4px; }
+#radarNav { display:flex; align-items:center; justify-content:center; gap:8px; margin:0 auto 26px; }
+#radarNav button { display:flex; align-items:center; justify-content:center; gap:8px; color:#bcbbce; background:transparent; padding:10px 22px; border-radius:14px; border:0; font:600 .94rem system-ui,sans-serif; }
+#radarNav button[aria-pressed=true] { color:#e0c5ff; background:#302440; }
+#radarNav svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; width:21px; height:21px; }
+/* Price cards */
+.product-card { container-type:inline-size; padding:22px; border-radius:20px; }
+.product-card-heading { flex-direction:row; align-items:center; min-width:0; gap:14px; }
+.product-photo { width:74px; height:74px; border-radius:16px; object-fit:contain; background:white; }
+.product-card .product-name { font-size:1.12rem; }
+.product-store { display:block; font-size:.78rem; }
+.product-status { display:inline-block; font-size:.72rem; margin-top:5px; }
+.product-price-row { flex-wrap:wrap; gap:4px 12px; }
+.product-current-price { font:700 1.9rem system-ui,sans-serif; letter-spacing:-.045em; }
+.product-change,.product-link,.product-footnote,.product-actions button { font-size:.83rem; }
+.product-chart { height:142px; touch-action:pan-y; cursor:crosshair; }
+.product-chart polyline { stroke:#63e5b7; vector-effect:non-scaling-stroke; }
+.product-chart circle { fill:#82f7c8; }
+.product-chart .cursor { stroke:#a1efd9; stroke-dasharray:3 4; opacity:.55; }
+.chart-readout { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:.83rem; color:#b9b7ce; font-variant-numeric:tabular-nums; margin-bottom:14px; }
+.chart-readout strong { color:#7af0c0; }
+.product-stats { grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px 6px; padding-block:14px; }
+.product-stat span { font-size:.77rem; }
+.product-stat strong { font-size:1rem; letter-spacing:-.025em; }
+.product-stat span:last-child { font-size:.68rem; }
+@container(max-width:495px) {
+  .product-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .product-card-top { flex-wrap:wrap; }
+  .product-photo { width:58px; height:58px; }
+  .product-link { margin-left:auto; }
+  .product-chart { height:114px; }
+}
+@media(max-width:740px) {
+  body[data-view] { padding-bottom:calc(80px + env(safe-area-inset-bottom)); }
+  #radarNav { position:fixed; z-index:1040; inset:auto 0 0; margin:0; gap:2px; background:#12121dfc; border-top:1px solid #ffffff18; padding:7px 5px calc(7px + env(safe-area-inset-bottom)); }
+  #radarNav button { flex:1; flex-direction:column; gap:4px; padding:7px 0; font-size:.72rem; }
+  .tracker-page .price-tracker .container { padding:0; }
+  .tracker-page main { padding:12px; }
+  .tracker-page .price-tracker { padding:10px 0; min-height:0; }
+  .tracker-page .tracker-heading { margin-bottom:18px; }
+  .tracker-page .tracker-heading h1 { margin:6px 0; font-size:2rem; }
+  .tracker-page .tracker-heading > p { font-size:.92rem; }
+  body[data-view] .tracker-metrics { gap:6px; grid-template-columns:1fr 1fr 1.35fr; }
+  .metric-card small, body[data-view] .tracker-app-footer { display:none; }
+  body[data-view] .metric-card { padding:12px 7px; border-radius:12px; }
+  body[data-view] .metric-card span { font-size:.72rem; }
+  body[data-view] .metric-card strong { font-size:1rem; overflow-wrap:anywhere; white-space:normal; }
+  .product-card { padding:16px; }
+  #pushPanel, #adminPanel, #cloudAuth { margin-top:0; }
+  #cloudAuth { grid-template-columns:minmax(0,1fr); }
+  .tracker-toolbar-actions input { min-width:0; }
+  .tracker-toolbar-actions button { flex-shrink:0; }
+  .tracker-auth-actions button { flex:auto; }
+  .tracker-page .tracker-app-logo { width:30px; height:30px; }
+  .radar-links { gap:12px; }
+  .radar-links a { font-size:.8rem; }
+  #jumpAuth { padding:8px 13px; }
+}
