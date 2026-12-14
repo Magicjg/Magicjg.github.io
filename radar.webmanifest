@@ -1,0 +1,32 @@
+{
+  "id": "./radar.html",
+  "name": "Radar de Precios AJ",
+  "short_name": "Radar AJ",
+  "lang": "es-MX",
+  "description": "Sigue el historial de precios y descubre cuándo un producto alcanza tu objetivo.",
+  "start_url": "./radar.html",
+  "scope": "./radar.html",
+  "display": "standalone",
+  "background_color": "#0c0d13",
+  "theme_color": "#11121a",
+  "icons": [
+    {
+      "src": "./imagenes/radar-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "./imagenes/radar-aj.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "./imagenes/radar-maskable.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ]
+}

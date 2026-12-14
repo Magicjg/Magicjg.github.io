@@ -1025,3 +1025,14 @@ body.tracker-page {
   height: 1px;
   background: var(--tracker-border);
 }
+
+.tracker-page *, .tracker-page *::before, .tracker-page *::after { box-sizing: border-box; }
+#installRadar { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 16px; }
+#installRadar svg { color: #79e0ad; }
+#radarNetwork { margin: 14px auto 0; font-size: .85rem; color: #ffda90; }
+#installGuide p { text-align: left; line-height: 1.6; }
+#installGuide h2, #radarDemo h2 { line-height: 1.3; }
+@media (display-mode: standalone) {
+  .tracker-page .tracker-back-link, #installRadar { display: none; }
+  .tracker-app-footer { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+}

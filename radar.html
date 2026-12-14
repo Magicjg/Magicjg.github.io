@@ -4,9 +4,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0; connect-src https://uxvcyraebkyjwybpckcq.supabase.co; style-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0; connect-src https://uxvcyraebkyjwybpckcq.supabase.co; style-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#11121a">
+  <link rel="manifest" href="./radar.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="./imagenes/radar-180.png">
+  <meta name="apple-mobile-web-app-title" content="Radar AJ">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="description" content="Registra y consulta el historial de precios de tus productos favoritos.">
   <title>Radar de Precios AJ | Alan Juarez</title>
   <link rel="icon" href="./imagenes/radar-aj.png" type="image/png">
@@ -16,10 +21,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=google1">
+  <link rel="stylesheet" href="./style.css?v=pwa1">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0" integrity="sha384-WNkkpSDVun++lc5olg6hk3UJoG6WIndnfdfLtjOTYBJYWqroRMUETn46wGgXAmM5" crossorigin="anonymous"></script>
+  <script src="./radar-install.js" defer></script>
   <script src="./supabase-config.js"></script>
-  <script src="./script.js?v=google1" defer></script>
+  <script src="./script.js?v=pwa1" defer></script>
 </head>
 
 <body class="tracker-page">
@@ -38,6 +44,14 @@
           <span class="tracker-eyebrow">RADAR AJ · MÉXICO</span>
           <h1>Radar de precios</h1>
           <p>Guarda productos, registra sus precios y descubre cómo han cambiado antes de comprar.</p>
+          <button type="button" id="installRadar" class="tracker-secondary" hidden>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+            </svg>
+            Instalar Radar
+          </button>
+          <p id="radarNetwork" role="status" hidden></p>
+          <button type="button" class="tracker-secondary" id="retryRadar" hidden>Reintentar conexión</button>
         </header>
 
         <section id="radarDemo" aria-labelledby="demoTitle" hidden>
@@ -164,6 +178,15 @@
       </div>
     </section>
   </main>
+
+  <dialog id="installGuide" class="price-dialog" aria-labelledby="installTitle">
+    <div class="price-dialog-content">
+      <img class="tracker-app-logo" src="./imagenes/radar-aj.png" width="44" height="44" alt="">
+      <h2 id="installTitle">Instalar Radar</h2>
+      <p id="installSteps"></p>
+      <button type="button" class="tracker-primary" id="closeInstall">Entendido</button>
+    </div>
+  </dialog>
 
   <dialog id="priceDialog" class="price-dialog">
     <form id="priceUpdateForm" class="price-dialog-content">

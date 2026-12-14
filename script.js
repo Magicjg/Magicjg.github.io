@@ -774,7 +774,11 @@
 		});
 	}
 
-	if (cloudMode) void initializeCloud();
+	if ((!navigator.onLine || document.documentElement.hasAttribute("data-offline")) && cloudConfig.url) {
+		cloudAuth.hidden = true;
+		trackerApp.hidden = true;
+		document.querySelector(".tracker-app-footer span:last-child").textContent = "Demostración sin conexión";
+	} else if (cloudMode) void initializeCloud();
 	else if (cloudConfig.url || cloudConfig.anonKey) {
 		cloudAuth.hidden = false;
 		authForm.hidden = true;
