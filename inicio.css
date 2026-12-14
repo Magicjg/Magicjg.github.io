@@ -65,6 +65,3 @@ h2 { font-size:clamp(1.45rem,2.5vw,2rem); letter-spacing:-.04em; line-height:1.2
 
 .tile.cyan { --accent:#76e3ff; background:#101c2a; border-color:#274259 }
 .cyan img { background:#071524 }
-@media(min-width:1024px) {
-  nav.destinations .tile:nth-last-child(-n+2) { grid-column:span 3 }
-}

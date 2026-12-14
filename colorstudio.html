@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; worker-src 'self'; img-src 'self' data: blob:; font-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b11">
+  <meta name="description" content="Genera paletas y extrae colores de imágenes en tu navegador con ColorStudio de Alan Juarez.">
+  <title>ColorStudio · Alan Juarez</title>
+  <link rel="icon" href="./imagenes/colorstudio.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="apple-touch-icon" sizes="180x180" href="./imagenes/colorstudio-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./imagenes/colorstudio-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./imagenes/colorstudio-512.png">
+  <link rel="icon" href="./imagenes/colorstudio.svg" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="./inicio.css?v=color">
+  <link rel="stylesheet" href="./merge/editor.css?v=printer">
+  <link rel="stylesheet" href="./colors/style.css">
+  <script type="module" src="./colors/app.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./" aria-label="Inicio de Alan Juarez"><span>&lt;</span>AJ<span>/&gt;</span></a>
+    <nav><a href="./">Inicio</a><a href="./portafolio.html">Portafolio</a>
+      <button id="theme" aria-label="Cambiar tema" title="Cambiar tema">☀</button>
+    </nav>
+  </header>
+  <main id="workspace">
+    <div class="intro">
+      <div>
+        <p class="tag">Laboratorio de color</p>
+        <h1>Color<span>Studio</span></h1>
+        <p>Crea una paleta desde cero o descubre los colores de una foto.</p>
+      </div>
+      <img src="./imagenes/colorstudio.jpg" width="960" height="640" alt="">
+    </div>
+    <div class="row tools">
+      <div class="row">
+        <input id="base" type="color" value="#9462ff" aria-label="Color base">
+        <input id="hex" value="#9462FF" aria-label="Color base hexadecimal" maxlength="7" spellcheck="false">
+        <select id="mode" aria-label="Armonía">
+          <option>Libre</option><option>Análoga</option><option>Complementaria</option><option>Tríada</option><option>Monocromática</option>
+        </select>
+      </div>
+      <button id="generate" class="primary">⤨ Nueva paleta</button>
+    </div>
+    <div id="palette"></div>
+    <div class="row tools">
+      <div class="row">
+        <select id="format" aria-label="Formato de copia"><option>HEX</option><option>RGB</option><option>HSL</option></select>
+        <button id="copy">Copiar paleta</button>
+      </div>
+      <div class="row">
+        <select id="filetype" aria-label="Formato de descarga"><option>PNG</option><option>CSS</option><option>JSON</option></select>
+        <button id="save">Descargar ↓</button>
+      </div>
+    </div>
+    <p id="status" role="status">Toca un color para copiarlo. Fíjalo para conservarlo al generar otra paleta.</p>
+    <section id="drop">
+      <div>
+        <h2>Extraer de una imagen</h2>
+        <p>Arrastra una foto aquí. Se procesa en tu dispositivo.</p>
+      </div>
+      <div class="row">
+        <input hidden id="file" type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/gif">
+        <button id="open">Elegir imagen</button>
+        <button id="sample" class="link">Probar ejemplo</button>
+      </div>
+      <canvas hidden id="preview" aria-label="Toca para copiar un color de la imagen"></canvas>
+    </section>
+  </main>
+</body>
+</html>
