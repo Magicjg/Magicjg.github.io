@@ -37,9 +37,11 @@ h2 { font-size:clamp(1.45rem,2.5vw,2rem); letter-spacing:-.04em; line-height:1.2
 
 .destinations .pdf .art { height:clamp(200px,31vh,310px) }
 @media(min-width:736px) {
-  nav.destinations { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px }
+  nav.destinations { grid-template-columns:repeat(6,minmax(0,1fr)); gap:16px }
+  nav.destinations .tile { grid-column:span 2 }
+  nav.destinations .tile:nth-child(-n+2) { grid-column:span 3 }
   nav.destinations .info { padding:20px 0 24px 20px }
-  nav.destinations h2 { font-size:clamp(1.05rem,2.13vw,1.6rem) }
+  nav.destinations h2 { font-size:clamp(1rem,2.13vw,1.6rem) }
   nav.destinations .arrow { width:34px; height:34px; margin:18px 15px 0 6px; font-size:1.2rem }
   nav.destinations img { width:100%; min-width:0 }
 }

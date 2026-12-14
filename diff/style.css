@@ -1,0 +1,38 @@
+.panel .row { justify-content:space-between }
+.panel { min-width:0 }
+.panel.over { outline:2px solid var(--mint) }
+textarea { display:block; resize:vertical; width:100%; height:210px; font:15px/1.6 monospace; padding:14px; margin:14px 0 4px; border:1px solid var(--edge); background:#08081169; color:inherit; border-radius:12px; tab-size:2 }
+.light textarea { background:#f8f7ff }
+textarea::placeholder, small, .actions span, #summary { color:var(--muted) }
+small { overflow-wrap:anywhere }
+.actions span { font-size:.9rem }
+.desktop, #results { margin-top:32px }
+#results h2 { margin-right:auto }
+#results .row { justify-content:flex-start }
+#search { width:100%; cursor:text; font-weight:400; margin-bottom:10px }
+#filters button { font-size:.87rem; padding:8px 12px }
+.agregado { --accent:var(--mint) }
+.eliminado { --accent:#ff9d98 }
+.cambio { --accent:var(--lilac) }
+.tipo { --accent:#ffc875 }
+.light .tipo { --accent:#8b5207 }
+.light .eliminado { --accent:#a72c24 }
+#filters button { color:var(--accent,inherit) }
+#filters [aria-pressed=true] { color:var(--panel); background:var(--accent,var(--lilac)) }
+#summary { margin-bottom:14px }
+article { padding:18px 0; border-top:1px solid var(--edge) }
+article strong { color:var(--accent) }
+code { overflow-wrap:anywhere; font-size:.94rem }
+article .values { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+article .values div { padding:14px; background:#8887b314; border-radius:12px; min-width:0 }
+pre { margin:8px 0 0; max-height:360px; overflow:auto }
+@media(max-width:735px) {
+  .intro h1 { font-size:11vw }
+  textarea { height:130px; font-size:16px }
+  .actions { display:flex }
+  .actions .primary { flex:1 }
+  article .values { grid-template-columns:1fr }
+  #results h2 { width:100% }
+  .modes { justify-content:flex-start }
+  .modes .link { margin-left:auto }
+}

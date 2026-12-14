@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b11">
+  <meta name="description" content="Compara archivos XML o JSON localmente y exporta las diferencias.">
+  <title>XMLDiffStudio · Alan Juarez</title>
+  <link rel="icon" href="./imagenes/logo-a.png">
+  <link rel="stylesheet" href="./inicio.css">
+  <link rel="stylesheet" href="./merge/editor.css">
+  <link rel="stylesheet" href="./validator/style.css">
+  <link rel="stylesheet" href="./diff/style.css">
+  <script type="module" src="./diff/app.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./" aria-label="Inicio de Alan Juarez"><span>&lt;</span>AJ<span>/&gt;</span></a>
+    <nav><a href="./">Inicio</a><a href="https://github.com/Magicjg/XMLDiffStudio/releases/latest" target="_blank" rel="noopener noreferrer">Windows ↗</a>
+      <button id="theme" aria-label="Cambiar tema">☀</button>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div><p class="tag">Comparador de documentos</p>
+        <h1>XML<span>Diff</span>Studio</h1>
+        <p>Compara dos versiones de un XML o JSON y revisa cada cambio lado a lado.</p>
+      </div>
+      <img src="./imagenes/xmldiffstudio.jpg" width="960" height="640" alt="">
+    </div>
+    <div class="row modes">
+      <button id="swap">⇄ Intercambiar</button>
+      <button id="clear">Limpiar</button>
+      <button class="link" id="demo">Probar ejemplo ↗</button>
+    </div>
+    <div class="inputs">
+        <section class="panel">
+          <div class="row">
+            <label for="text0" class="tag">A / Antes</label>
+            <button id="load0">＋ Abrir archivo</button>
+          </div>
+          <input type="file" hidden accept=".xml,.json" id="file0">
+          <textarea id="text0" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Arrastra un archivo o pega aquí tu XML o JSON"></textarea>
+          <small id="name0"></small>
+        </section>
+        <section class="panel">
+          <div class="row">
+            <label for="text1" class="tag">B / Después</label>
+            <button id="load1">＋ Abrir archivo</button>
+          </div>
+          <input type="file" hidden accept=".xml,.json" id="file1">
+          <textarea id="text1" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Arrastra un archivo o pega aquí tu XML o JSON"></textarea>
+          <small id="name1"></small>
+        </section>
+    </div>
+    <div class="row actions">
+      <button id="compare" class="primary">Comparar documentos →</button>
+      <button id="cancel" hidden>Cancelar</button>
+      <span>Los archivos se procesan en este dispositivo.</span>
+    </div>
+    <p role="status" id="status"></p>
+    <section id="results" hidden>
+      <div class="row">
+        <h2>Diferencias</h2>
+        <select id="format" aria-label="Formato de reporte"><option>JSON</option><option>CSV</option><option>TXT</option></select>
+        <button id="export">Exportar ↓</button>
+      </div>
+      <div class="row" id="filters"></div>
+      <input id="search" type="search" placeholder="Buscar en rutas y valores" aria-label="Buscar en rutas y valores">
+      <p id="summary" aria-live="polite"></p>
+      <div id="rows"></div>
+      <button id="more">Mostrar más</button>
+    </section>
+    <section class="desktop">
+      <div><p class="tag">Versión de escritorio</p><h2>XMLDiffStudio para Windows</h2></div>
+      <a href="https://github.com/Magicjg/XMLDiffStudio/releases/latest" target="_blank" rel="noopener noreferrer">Descargar en GitHub ↗</a>
+    </section>
+    <noscript>Activa JavaScript para comparar tus documentos.</noscript>
+  </main>
+</body>
+</html>
