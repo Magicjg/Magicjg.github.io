@@ -1,0 +1,77 @@
+body {
+  --mint:#81f4c8;
+  --line:1px solid #ffffff19;
+  background:radial-gradient(ellipse 80% 600px at 55% 0,#211830,transparent),#0b0b11;
+}
+[id] { scroll-margin-top:24px }
+.radar, footer a:hover, #socialmedia a:hover { color:var(--mint) }
+.hero, article, .profile { display:grid; grid-template-columns:1fr 1fr }
+.hero { align-items:center; padding:clamp(42px,6vw,84px) 0 }
+.hero img {
+  width:110%; height:auto; margin-left:-5%;
+  mask-image:radial-gradient(ellipse closest-side,#000 68%,transparent 100%);
+}
+h1 { font-size:clamp(2.8rem,6.8vw,5.3rem) }
+h1 + p { font-size:clamp(1rem,1.5vw,1.16rem); max-width:46ch; line-height:1.65 }
+p { color:var(--muted) }
+.actions, #socialmedia, footer { display:flex; gap:12px; flex-wrap:wrap }
+.actions { margin-top:26px }
+.actions a { padding:12px 20px; font-weight:650; border-radius:26px; border:1px solid #464254 }
+.actions a:first-child { background:var(--lilac); border-color:transparent; color:#141123 }
+.actions a:hover { border-color:var(--mint); background:var(--mint); color:#141123 }
+h2 { font-size:clamp(2rem,4vw,3rem); margin-bottom:26px }
+h2 span, summary, .mail { color:var(--lilac) }
+h3,h4 { margin:0; letter-spacing:-.03em; line-height:1.25 }
+h3 { font-size:clamp(1.28rem,2.3vw,1.75rem) }
+h4 { font-size:1.12rem; font-weight:600 }
+.destinations { grid-template-columns:repeat(2,minmax(0,1fr)); padding-bottom:76px }
+.info { overflow-wrap:anywhere }
+.compact { background:#14131e; border-color:#292837 }
+.compact .arrow { background:transparent; color:var(--accent); border:1px solid #ffffff24 }
+.compact h3 { margin-top:8px; font-size:1.35rem }
+.compact .tag { font-size:.69rem; letter-spacing:.09em }
+.art, .tile img { height:clamp(176px,20vw,240px) }
+.art {
+  grid-column:1/-1; display:grid; place-items:center;
+  background:radial-gradient(ellipse at center,#312055,transparent 64%),linear-gradient(#110f20 84%,transparent);
+}
+.sheet {
+  position:relative; width:5.5em; height:7em; border-radius:.8em; font-size:clamp(15px,1.65vw,20px);
+  transform:rotate(9deg) skewY(-3deg);
+  background:linear-gradient(125deg,#fffaff,#c4b4f9);
+  box-shadow:inset 0 0 4px white,0 4px 0 #9c87ce,-.5em .5em 0 #ae81ff,-.5em .7em 0 #7950dd,-1em 1em 0 #7246c6,-1em 1.2em 0 #472099,-.9em 1.6em 1em #08061b;
+}
+.sheet::before { content:""; position:absolute; inset:19% 20% auto; height:5%; border-radius:10px; background:#9884ce; box-shadow:0 .66em #ab99dd,0 1.32em #b7a3ef }
+.sheet b { position:absolute; bottom:12%; right:-10%; padding:.1em .55em; color:white; background:linear-gradient(#a16dfa,#763beb); border-radius:.4em; box-shadow:0 4px #5124a8,0 6px 8px #28104e77; font-size:1.25em }
+article { grid-template-columns:34% 1fr; border-top:var(--line); gap:20px; padding:32px 0 }
+article p,.profile p { margin-top:9px; line-height:1.65 }
+article h3 + p { font-size:.89rem; color:var(--mint) }
+.profile { gap:22px; margin:26px 0 64px }
+.profile > div, #scrollspyHeading4 { padding:clamp(22px,3vw,36px); border-radius:24px; background:#14131e; border:var(--line) }
+.profile h4, details { margin-top:22px }
+ul { display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:22px 0 }
+li { padding:5px 12px; background:#19312f; color:#a8f6d7; font-size:.88rem; border-radius:20px }
+summary { cursor:pointer }
+#scrollspyHeading4 { background:linear-gradient(115deg,#241936,#13141e); border-color:#423359 }
+#scrollspyHeading4 h2 { margin-bottom:12px }
+.mail { font-size:clamp(1rem,3vw,2rem); letter-spacing:-.03em; overflow-wrap:anywhere }
+.mail:hover { text-decoration:underline }
+#socialmedia { margin-top:24px; gap:16px 26px }
+footer { padding:32px 0; justify-content:space-between; color:var(--muted) }
+@media(max-width:735px) {
+  header { flex-wrap:wrap; gap:14px; position:relative }
+  header nav { width:100%; justify-content:space-between; gap:4px; font-size:clamp(.8rem,3.6vw,.95rem) }
+  .radar { position:absolute; right:0; top:21px }
+  .hero, .destinations, article, .profile { grid-template-columns:1fr }
+  .hero { padding:34px 0 24px }
+  .hero img { width:100%; max-width:385px; margin:12px auto 0 }
+  h1 { font-size:clamp(2.5rem,12vw,4rem) }
+  .actions { margin-top:20px; font-size:.94rem }
+  .actions a { padding:11px 16px }
+  .destinations { padding-bottom:44px }
+  .compact .info { padding-top:18px }
+  .compact .arrow { margin-top:18px }
+  article { padding:24px 0; gap:16px }
+  .profile { margin:10px 0 36px; gap:16px }
+  #socialmedia { font-size:.9rem }
+}
