@@ -1,0 +1,48 @@
+.intro { display:flex; justify-content:space-between; align-items:center }
+.intro .seal { margin:0 6% 0 24px; font-size:clamp(14px,1.4vw,18px) }
+.intro h1 { font-size:clamp(2rem,8vw,4.7rem) }
+.intro p:last-child { max-width:56ch }
+fieldset { border:0; min-width:0; padding:0; margin:0 }
+.modes { margin-bottom:18px }
+.modes .link { margin-left:auto }
+[aria-pressed=true] { background:var(--lilac); color:var(--panel) }
+.inputs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px }
+.panel,#results { padding:clamp(18px,2.3vw,28px); border:1px solid var(--edge); border-radius:22px; background:linear-gradient(130deg,#8851f319,transparent),var(--panel) }
+.panel:last-child { background:linear-gradient(130deg,#27cd9c14,transparent),var(--panel); border-color:#38877670 }
+.panel:last-child :is(.tag,strong) { color:var(--mint) }
+h2 { font-size:clamp(1.35rem,2.4vw,1.65rem); margin:8px 0 18px }
+.pick { width:100%; background:transparent; padding:28px 8px; border:1px dashed currentColor; color:var(--lilac); display:grid; gap:6px }
+.panel:last-child .pick { color:var(--mint) }
+.pick span { color:var(--muted); font-weight:400 }
+.pick:hover,.pick.over { background:#9979da20 }
+.actions { margin:20px 0 }
+#open { margin-left:auto }
+ul { list-style:none; padding:0; margin:0; max-height:210px; overflow:auto }
+li, summary { display:flex; align-items:center; gap:12px; overflow-wrap:anywhere; padding:8px 0 }
+li button { margin-left:auto; padding:0 12px; min-height:34px }
+#root { width:100%; margin-top:10px }
+#results { margin:20px 0 }
+#results .row { justify-content:space-between; margin-bottom:14px }
+details { border-top:1px solid var(--edge); padding:8px 0 }
+summary { cursor:pointer; flex-wrap:wrap }
+summary::before { content:"▸" }
+details[open] summary::before { content:"▾" }
+summary b { color:var(--mint); margin-left:auto }
+.bad b { color:#ffa99f }
+.light .bad b { color:#a22721 }
+pre { font: .92rem/1.6 monospace; white-space:pre-wrap; overflow-wrap:anywhere }
+@media(max-width:735px) {
+  .intro .seal { display:none }
+  .intro h1 { font-size:10.7vw }
+  .inputs { grid-template-columns:1fr; gap:14px }
+  .pick { padding:18px 6px }
+  .modes { justify-content:space-between }
+  .modes .link, #open { margin-left:0 }
+  .actions { display:grid; grid-template-columns:1fr 1fr }
+  h2 { margin:6px 0 12px }
+}
+@media(max-width:380px) {
+  .modes .link { padding:2px 0; min-height:30px }
+  .actions .primary { grid-column:1/-1 }
+}
+#status { scroll-margin-top:20px }

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b11">
+  <meta name="description" content="Valida XML con XSD y JSON con JSON Schema. Procesamiento local por lotes y reporte descargable.">
+  <title>XSDocValidator · Alan Juarez</title>
+  <link rel="icon" href="./imagenes/logo-a.png">
+  <link rel="stylesheet" href="./inicio.css">
+  <link rel="stylesheet" href="./merge/editor.css">
+  <link rel="stylesheet" href="./validator/style.css">
+  <script defer src="./merge/vendor/jszip.min.js"></script>
+  <script type="module" src="./validator/app.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./" aria-label="Inicio de Alan Juarez"><span>&lt;</span>AJ<span>/&gt;</span></a>
+    <nav><a href="./">Inicio</a><a href="https://github.com/Magicjg/XSDocValidator/releases/latest" target="_blank" rel="noopener noreferrer">Windows ↗</a>
+      <button id="theme" aria-label="Cambiar tema">☀</button>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div><p class="tag">Validador de documentos</p>
+        <h1>XS<span>Doc</span>Validator</h1>
+        <p>Comprueba tus archivos XML y JSON y encuentra los errores de cada documento.</p>
+      </div>
+      <div class="seal" aria-hidden="true"><b>&lt;/&gt;</b><i>✓</i></div>
+    </div>
+    <fieldset id="workspace">
+      <div class="row modes">
+        <button id="xml" aria-pressed="true">XML + XSD</button>
+        <button id="json" aria-pressed="false">JSON + Schema</button>
+        <button class="link" id="demo">Probar ejemplo ↗</button>
+      </div>
+      <div class="inputs">
+        <section class="panel">
+          <p class="tag">01 / Definir reglas</p>
+          <h2>Esquemas</h2>
+          <button class="pick" data-slot="0">
+            <strong>＋ Agregar esquemas</strong>
+            <span>Arrastra XSD o un ZIP con esquemas</span>
+          </button>
+          <input type="file" multiple hidden id="file0">
+          <ul id="list0"></ul>
+          <select hidden id="root" aria-label="Esquema principal"></select>
+        </section>
+        <section class="panel">
+          <p class="tag">02 / Validar</p>
+          <h2>Documentos</h2>
+          <button class="pick" data-slot="1">
+            <strong>＋ Agregar documentos</strong>
+            <span>Arrastra uno o varios XML</span>
+          </button>
+          <input type="file" multiple hidden id="file1">
+          <ul id="list1"></ul>
+        </section>
+      </div>
+      <div class="row actions">
+        <button id="validate" class="primary" disabled>Validar documentos →</button>
+        <button id="reset">Limpiar</button>
+        <button id="open">Abrir proyecto</button>
+        <input type="file" hidden accept=".json" id="project">
+        <button id="save" disabled>Guardar proyecto</button>
+      </div>
+    </fieldset>
+    <p id="status" role="status"></p>
+    <section id="results" hidden>
+      <div class="row"><h2>Resultados</h2><button id="report">Descargar reporte ↓</button></div>
+      <div id="rows"></div>
+    </section>
+    <p class="privacy"><span>●</span> Procesamiento local. Los proyectos web incluyen el contenido de tus archivos.</p>
+    <section class="desktop">
+      <div><p class="tag">Versión de escritorio</p><h2>XSDocValidator para Windows</h2></div>
+      <a href="https://github.com/Magicjg/XSDocValidator/releases/latest" target="_blank" rel="noopener noreferrer">Descargar en GitHub ↗</a>
+    </section>
+    <noscript>Activa JavaScript para validar tus documentos.</noscript>
+  </main>
+</body>
+</html>
