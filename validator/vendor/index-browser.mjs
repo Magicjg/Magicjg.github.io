@@ -118,7 +118,7 @@ function validateMemoryLimitOptions({initialMemory, maxMemory}) {
 }
 
 function parseErrors(/** @type {string} */ output) {
-	const errorLines = outpu
+	const errorLines = output
 		.split('\n')
 		.slice(0, -2);
 
@@ -145,7 +145,7 @@ function parseErrors(/** @type {string} */ output) {
 		const wasValid = !errorInfo.loc && errorInfo.rawMessage
 			.trim()
 			.endsWith(' validates');
-		// don't list those files in errors lis
+		// don't list those files in errors list
 		return !wasValid;
 	});
 }
@@ -183,7 +183,7 @@ function validateXML(options) {
 					errors: valid ? [] : parseErrors(data.stderr),
 					rawOutput: data.stderr
 					/* Traditionally, stdout has been suppressed both
-					 * by libxml2 compile options as well as explic
+					 * by libxml2 compile options as well as explict
 					 * --noout in arguments; hence »rawOutput« refers
 					 * only to stderr, which is a reasonable attribute value
 					 * despite the slightly odd attribute name.
