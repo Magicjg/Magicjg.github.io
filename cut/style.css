@@ -1,0 +1,27 @@
+body { --lilac:#ffaad3 }
+body.light { --lilac:#98205f }
+#drop { border-color:var(--lilac) }
+#welcome { background:linear-gradient(110deg,#ef41971a,transparent) }
+#busy { text-align:center; padding:70px 16px }
+#step { margin:24px 0 }
+progress,input { accent-color:var(--lilac) }
+#studio { display:grid; grid-template-columns:minmax(0,1fr) 320px }
+.stage { display:grid; place-items:center; padding:14px; min-width:0; background:#08061140 }
+canvas { max-width:100%; max-height:65vh; background:repeating-conic-gradient(#dedce3 0 25%,#fff 0 50%) 0 0/24px 24px }
+canvas.paint { touch-action:none; cursor:crosshair }
+.controls { padding:22px 15px }
+.controls h2 { font-size:1.05rem; margin:22px 0 10px }
+.controls .row>* { flex:1; white-space:nowrap; justify-content:center }
+.controls>label { margin:10px 0 }
+input { padding:0; cursor:pointer; flex:1 }
+input[type=color] { width:44px; flex:none; border:0 }
+[aria-pressed=true] { color:var(--lilac); border-color:var(--lilac); background:#ee489416 }
+#save { margin-top:22px; width:100% }
+#dimensions { color:var(--muted); font-size:.83rem; text-align:center; margin-top:10px }
+@media(max-width:735px) {
+  #studio { grid-template-columns:100% }
+  canvas { max-height:42vh }
+  .controls { padding:12px }
+  .controls h2 { margin-top:13px }
+  .privacy { font-size:.81rem }
+}

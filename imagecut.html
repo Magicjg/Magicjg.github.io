@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; img-src 'self' data: blob:; font-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b11">
+  <meta name="description" content="Quita el fondo de tus fotos con IA en tu navegador con ImageCut de Alan Juarez.">
+  <title>ImageCut · Alan Juarez</title>
+  <link rel="icon" href="./imagenes/imagecut.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="apple-touch-icon" sizes="180x180" href="./imagenes/imagecut-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./imagenes/imagecut-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./imagenes/imagecut-512.png">
+  <link rel="icon" href="./imagenes/imagecut.svg" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="./inicio.css?v=forge">
+  <link rel="stylesheet" href="./merge/editor.css?v=printer">
+  <link rel="stylesheet" href="./cut/style.css">
+  <script type="module" src="./cut/app.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./" aria-label="Inicio de Alan Juarez"><span>&lt;</span>AJ<span>/&gt;</span></a>
+    <nav><a href="./">Inicio</a><a href="./portafolio.html">Portafolio</a>
+      <button id="theme" aria-label="Cambiar tema" title="Cambiar tema">☀</button>
+    </nav>
+  </header>
+  <main id="workspace">
+    <div class="intro">
+      <p class="tag">Recorte con inteligencia artificial</p>
+      <h1>Image<span>Cut</span></h1>
+    </div>
+    <input type="file" id="file" hidden accept="image/jpeg,image/png,image/webp">
+    <section id="drop">
+      <div id="welcome">
+        <img src="./imagenes/imagecut.jpg" width="960" height="640" alt="">
+        <div>
+          <h2>Quita el fondo de una foto</h2>
+          <p>Arrastra una imagen, pégala o elígela en tu dispositivo.<br>JPG, PNG o WebP · Hasta 25 MB</p>
+          <div class="row">
+            <button id="choose" class="primary">Elegir imagen</button>
+            <button id="example">Probar ejemplo</button>
+          </div>
+        </div>
+      </div>
+      <div id="busy" hidden><progress aria-label="Procesando"></progress><p id="step" role="status"></p><button id="cancel">Cancelar</button></div>
+      <div id="studio" hidden>
+        <div class="stage">
+          <canvas id="out" aria-label="Vista previa del recorte"></canvas>
+        </div>
+        <div class="controls">
+          <div class="row"><button id="compare" aria-pressed="false">Ver original</button><button id="change">Otra foto</button></div>
+          <h2>Retocar bordes</h2>
+          <div class="row"><button id="erase" aria-pressed="false">Borrar</button><button id="restore" aria-pressed="false">Recuperar</button></div>
+          <label>Pincel<input id="brush" type="range" min="2" max="100" value="26"></label>
+          <div class="row"><button id="undo" disabled>Deshacer</button><button id="reset" disabled>Reiniciar</button></div>
+          <h2>Fondo</h2>
+          <div class="row"><button id="clear" aria-pressed="true">Transparente</button><label>Color<input id="color" type="color" value="#ffb5d6"></label></div>
+          <button id="save" class="primary">Descargar PNG ↓</button>
+          <p id="dimensions"></p>
+        </div>
+      </div>
+    </section>
+    <p id="status" role="status"></p>
+    <p class="privacy"><span>Procesamiento local</span> · Tu foto se queda en este dispositivo.<br>La primera vez se descargan unos 16 MB para la IA. Las imágenes grandes se ajustan a 4096 px por lado y 12 megapíxeles como máximo.</p>
+  </main>
+</body>
+</html>
