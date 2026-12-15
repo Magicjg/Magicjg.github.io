@@ -1,0 +1,36 @@
+#name { margin-right:auto; overflow-wrap:anywhere; font-size:1.25rem }
+#wave { background:#0e0c1e; border-radius:15px; overflow:hidden; position:relative; margin-top:16px }
+canvas { display:block; width:100%; height:clamp(125px,21vh,220px); cursor:crosshair; touch-action:none }
+#cursor { position:absolute; top:0; bottom:0; width:2px; background:white; pointer-events:none }
+.trim label { font-size:.9rem; color:var(--muted) }
+.trim input { color:var(--mint); width:108px; padding:8px; font-size:16px }
+.trim label:last-child { margin-left:auto }
+#gain { accent-color:var(--lilac); cursor:pointer; padding:0 }
+#level { width:46px }
+.transport { margin:16px 0; border-block:1px solid var(--edge); padding:16px 0 }
+#clock { margin-left:auto; font:1rem monospace; color:var(--mint) }
+#tracks { padding:0; max-height:32vh; overflow:auto }
+li { display:flex; gap:6px; margin-bottom:6px; align-items:center }
+li button { padding:6px; min-width:40px }
+li button:first-child { flex:1; text-align:left; overflow-wrap:anywhere; padding-inline:12px }
+[aria-pressed=true] { color:var(--lilac); background:#9371fc19; border-color:var(--lilac) }
+#save { margin-left:auto }
+#status { flex:1 }
+.privacy a { text-decoration:underline }
+@media(max-width:800px) {
+  .trim label:last-child { margin-left:0; width:100% }
+  #gain { flex:1 }
+  .trim label:not(:last-child) { flex:1; display:grid; gap:4px }
+  .trim input { width:100%; min-width:0 }
+  #reset { align-self:end }
+  #clock { width:100%; text-align:center }
+  .transport button { flex:auto }
+}
+@media(max-width:530px) {
+  .trim label:not(:last-child) { flex:1 1 44% }
+  #reset,#save { width:100% }
+  #tracks button { min-width:34px }
+  #tracks li { gap:4px }
+  .export label,.export select { flex:1 }
+  .export label { flex-basis:100% }
+}

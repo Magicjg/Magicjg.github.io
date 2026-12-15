@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; worker-src 'self'; img-src 'self' data: blob:; font-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b11">
+  <meta name="description" content="Recorta, une y convierte audios en tu navegador con AudioStudio de Alan Juarez.">
+  <title>AudioStudio · Alan Juarez</title>
+  <link rel="icon" href="./imagenes/audiostudio.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="apple-touch-icon" sizes="180x180" href="./imagenes/audiostudio-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./imagenes/audiostudio-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./imagenes/audiostudio-512.png">
+  <link rel="icon" href="./imagenes/audiostudio.svg" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="./inicio.css?v=forge">
+  <link rel="stylesheet" href="./merge/editor.css?v=printer">
+  <link rel="stylesheet" href="./audio/style.css">
+  <script type="module" src="./audio/app.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./" aria-label="Inicio de Alan Juarez"><span>&lt;</span>AJ<span>/&gt;</span></a>
+    <nav><a href="./">Inicio</a><a href="./portafolio.html">Portafolio</a>
+      <button id="theme" aria-label="Cambiar tema" title="Cambiar tema">☀</button>
+    </nav>
+  </header>
+  <main id="workspace">
+    <div class="intro">
+      <p class="tag">Editor de audio</p>
+      <h1>Audio<span>Studio</span></h1>
+    </div>
+    <input type="file" multiple hidden id="files" accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg,.webm">
+    <section id="drop">
+      <div id="welcome">
+        <img src="./imagenes/audiostudio.jpg" width="960" height="640" alt="">
+        <div>
+          <h2>Recorta, une y convierte tus audios</h2>
+          <p>Arrastra una o varias pistas para comenzar.<br>MP3, WAV y otros formatos compatibles con tu navegador.</p>
+          <div class="row">
+            <button id="choose" class="primary">Elegir audios</button>
+            <button id="example">Probar ejemplo</button>
+          </div>
+        </div>
+      </div>
+      <div id="editor" hidden>
+        <div class="row"><h2 id="name"></h2><button id="add">+ Añadir audio</button></div>
+        <div id="wave">
+          <canvas aria-label="Forma de onda de la pista seleccionada"></canvas>
+          <div id="cursor" hidden></div>
+        </div>
+        <p>Arrastra sobre la onda para seleccionar el fragmento que quieres conservar.</p>
+        <div class="row trim">
+          <label>Inicio (s)<input type="number" id="start" min="0" step="0.001"></label>
+          <label>Fin (s)<input type="number" id="end" min="0" step="0.001"></label>
+          <button id="reset">Pista completa</button>
+          <label>Volumen<input type="range" id="gain" min="0" max="200" value="100"><output id="level"></output></label>
+        </div>
+        <div class="row transport">
+          <button id="listen">▶ Fragmento</button>
+          <button id="play">▶ Todo</button>
+          <button id="stop" disabled>■ Detener</button>
+          <span id="clock"></span>
+        </div>
+        <h3>Orden de reproducción</h3>
+        <ol id="tracks"></ol>
+        <div class="row export">
+          <label>Formato<select id="format"><option value="wav">WAV · 16 bits</option><option value="mp3">MP3 · 192 kbps</option></select></label>
+          <button id="save" class="primary">Exportar audio ↓</button>
+        </div>
+      </div>
+    </section>
+    <div class="row"><p id="status" role="status"></p><button id="cancel" hidden>Cancelar</button></div>
+    <p class="privacy"><span>Procesamiento local</span> · Tus audios se quedan en este dispositivo.<br>Hasta 10 minutos en total y 50 MB por archivo. Salida estéreo a 44.1 kHz.<br>
+      MP3 con <a href="https://lame.sourceforge.io/">LAME</a> · <a href="https://github.com/shijinyu/lamejs/tree/1fb0ef5fa177413107e2e107d054a9b994e3f79c">lamejs 1.2.7</a> · <a href="./audio/vendor/LGPL.txt">LGPL</a></p>
+  </main>
+</body>
+</html>
