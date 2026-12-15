@@ -4,11 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0b11">
-  <meta name="description" content="Portafolio de Alan Juarez y acceso a sus aplicaciones, incluyendo Radar de precios, MergeMasterPDF, XSDocValidator, XMLDiffStudio, MergeMasterSheets, DataConverter, MergeMasterImages, QRStudio, NetPulse, TextDiffStudio, ColorStudio y FileForge.">
+  <meta name="description" content="Portafolio de Alan Juarez y catálogo de aplicaciones web para trabajar con archivos, datos, código e imágenes.">
   <title>Alan Juarez · Portafolio y aplicaciones</title>
   <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48 64x64">
   <link rel="icon" href="./imagenes/aj.svg" type="image/svg+xml" sizes="any">
-  <link rel="stylesheet" href="./inicio.css?v=forge">
+  <link rel="stylesheet" href="./inicio.css?v=catalogo">
+  <link rel="stylesheet" href="./catalogo.css">
+  <script src="./catalogo.js" defer></script>
   <script>
     function openPortfolioLink() {
       if (/^#(scrollspyHeading[1-4]|sobremi|sobremii|inge|socialmedia)$/.test(location.hash)) {
@@ -23,122 +25,132 @@
   <header>
     <a class="brand" href="./" aria-label="Inicio de Alan Juarez"><span aria-hidden="true">&lt;</span>AJ<span aria-hidden="true">/&gt;</span></a>
     <nav aria-label="Enlaces personales">
+      <a href="#apps">Apps</a>
       <a href="./portafolio.html#scrollspyHeading4">Contacto</a>
       <a href="https://github.com/Magicjg" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </nav>
   </header>
   <main>
     <div class="intro">
-      <p class="tag">Ingeniero en sistemas</p>
-      <h1>Alan Juarez<span>.</span></h1>
-      <p>Desarrollo de software, automatización y herramientas para el día a día.</p>
+      <div>
+        <p class="tag">Ingeniero en sistemas</p>
+        <h1>Alan Juarez<span>.</span></h1>
+        <p>Software, automatización y herramientas para el día a día.</p>
+        <a class="profile-link" href="./portafolio.html">Ver portafolio ↗</a>
+      </div>
+      <img src="./imagenes/portafolio.jpg" width="960" height="640" alt="">
     </div>
-    <nav class="destinations" aria-label="Portafolio y aplicaciones">
-      <a class="tile" href="./portafolio.html">
-        <img src="./imagenes/portafolio.jpg" width="960" height="640" alt="">
-        <div class="info">
-          <h2>Portafolio</h2>
-          <p>Mis proyectos, experiencia y habilidades.</p>
-        </div>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-      <a class="tile mint" href="./radar.html">
-        <img src="./imagenes/radar.jpg" width="960" height="640" alt="">
-        <div class="info">
-          <h2>Radar de precios</h2>
-          <p>Compara precios y recibe avisos cuando bajen.</p>
-        </div>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-      <a class="tile" href="./mergemasterpdf.html">
+    <section id="apps" aria-labelledby="title">
+      <div class="toolbar">
+        <h2 id="title">Aplicaciones <span id="count" role="status"></span></h2>
+        <label hidden id="searchbox">
+          <svg viewBox="0 0 24 24" width="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" id="search" placeholder="Buscar por nombre o tarea" aria-label="Buscar aplicaciones">
+        </label>
+      </div>
+      <div id="filters" role="group" aria-label="Filtrar aplicaciones" hidden></div>
+      <div id="catalog">
+      <a data-group="Archivos" data-keywords="combinar unir dividir paginas separar" class="tile" href="./mergemasterpdf.html">
         <img src="./imagenes/mergemasterpdf-3d.jpg" width="960" height="640" alt="">
         <div class="info">
-          <h2>MergeMasterPDF</h2>
+          <h3>MergeMasterPDF</h3>
           <p>Une, ordena y separa tus PDF en el navegador.</p>
         </div>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
-      <a class="tile mint validator" href="./xsdocvalidator.html">
-        <img src="./imagenes/xsdocvalidator.jpg" width="960" height="640" alt="">
+      <a data-group="Utilidades" data-keywords="compras mercado libre ofertas" class="tile mint" href="./radar.html">
+        <img src="./imagenes/radar.jpg" width="960" height="640" alt="">
         <div class="info">
-          <h2>XSDocValidator</h2>
-          <p>Valida XML y JSON y localiza errores en tus archivos.</p>
+          <h3>Radar de precios</h3>
+          <p>Compara precios y recibe avisos cuando bajen.</p>
         </div>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
-      <a class="tile" href="./xmldiffstudio.html">
-        <img src="./imagenes/xmldiffstudio.jpg" width="960" height="640" alt="">
-        <div class="info">
-          <h2>XMLDiffStudio</h2>
-          <p>Compara dos XML o JSON y revisa qué cambió.</p>
-        </div>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-      <a class="tile mint" href="./mergemastersheets.html">
-        <img src="./imagenes/mergemastersheets.jpg" width="960" height="640" alt="">
-        <div class="info">
-          <h2>MergeMasterSheets</h2>
-          <p>Une tablas, separa hojas y elimina duplicados en CSV y Excel.</p>
-        </div>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-      <a class="tile blue" href="./dataconverter.html">
-        <img src="./imagenes/dataconverter.jpg" width="960" height="640" alt="">
-        <div class="info">
-          <h2>DataConverter</h2>
-          <p>Convierte datos entre XML, JSON, CSV y Excel.</p>
-        </div>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-      <a class="tile pink" href="./mergemasterimages.html">
+      <a data-group="Diseño" data-keywords="fotos jpg png webp redimensionar comprimir convertir" class="tile pink" href="./mergemasterimages.html">
         <img src="./imagenes/mergemasterimages.jpg" width="960" height="640" alt="">
         <div class="info">
-          <h2>MergeMasterImages</h2>
+          <h3>MergeMasterImages</h3>
           <p>Comprime, convierte y cambia el tamaño de tus imágenes.</p>
         </div>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
-      <a class="tile mint" href="./qrstudio.html">
-        <img src="./imagenes/qrstudio.jpg" width="960" height="640" alt="">
+      <a data-group="Archivos" data-keywords="xlsx hojas calculo combinar unir" class="tile mint" href="./mergemastersheets.html">
+        <img src="./imagenes/mergemastersheets.jpg" width="960" height="640" alt="">
         <div class="info">
-          <h2>QRStudio</h2>
-          <p>Crea códigos QR para enlaces, texto, Wi-Fi y contactos.</p>
+          <h3>MergeMasterSheets</h3>
+          <p>Une tablas, separa hojas y elimina duplicados en CSV y Excel.</p>
         </div>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
-      <a class="tile cyan" href="./netpulse.html">
-        <img src="./imagenes/netpulse.jpg" width="960" height="640" alt="">
+      <a data-group="Datos y código" data-keywords="convertir xlsx" class="tile blue" href="./dataconverter.html">
+        <img src="./imagenes/dataconverter.jpg" width="960" height="640" alt="">
         <div class="info">
-          <h2>NetPulse</h2>
-          <p>Mide la descarga, la subida y la latencia de tu conexión.</p>
+          <h3>DataConverter</h3>
+          <p>Convierte datos entre XML, JSON, CSV y Excel.</p>
         </div>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
-      <a class="tile" href="./textdiffstudio.html">
-        <img src="./imagenes/textdiffstudio.jpg" width="960" height="640" alt="">
-        <div class="info">
-          <h2>TextDiffStudio</h2>
-          <p>Compara texto y código y localiza los cambios línea por línea.</p>
-        </div>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-      <a class="tile" href="./colorstudio.html">
-        <img src="./imagenes/colorstudio.jpg" width="960" height="640" alt="">
-        <div class="info">
-          <h2>ColorStudio</h2>
-          <p>Genera paletas y extrae los colores de tus imágenes.</p>
-        </div>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-      <a class="tile orange" href="./fileforge.html">
+      <a data-group="Archivos" data-keywords="descomprimir comprimir extraer" class="tile orange" href="./fileforge.html">
         <img src="./imagenes/fileforge.jpg" width="960" height="640" alt="">
         <div class="info">
-          <h2>FileForge</h2>
+          <h3>FileForge</h3>
           <p>Comprime archivos y carpetas o extrae el contenido de un ZIP.</p>
         </div>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
-    </nav>
+      <a data-group="Diseño" data-keywords="hex rgb hsl fotos diseño" class="tile" href="./colorstudio.html">
+        <img src="./imagenes/colorstudio.jpg" width="960" height="640" alt="">
+        <div class="info">
+          <h3>ColorStudio</h3>
+          <p>Genera paletas y extrae los colores de tus imágenes.</p>
+        </div>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a data-group="Datos y código" data-keywords="validar esquema schema xsd" class="tile mint validator" href="./xsdocvalidator.html">
+        <img src="./imagenes/xsdocvalidator.jpg" width="960" height="640" alt="">
+        <div class="info">
+          <h3>XSDocValidator</h3>
+          <p>Valida XML y JSON y localiza errores en tus archivos.</p>
+        </div>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a data-group="Diseño" data-keywords="generar wifi crear" class="tile mint" href="./qrstudio.html">
+        <img src="./imagenes/qrstudio.jpg" width="960" height="640" alt="">
+        <div class="info">
+          <h3>QRStudio</h3>
+          <p>Crea códigos QR para enlaces, texto, Wi-Fi y contactos.</p>
+        </div>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a data-group="Datos y código" data-keywords="diferencias comparar" class="tile" href="./textdiffstudio.html">
+        <img src="./imagenes/textdiffstudio.jpg" width="960" height="640" alt="">
+        <div class="info">
+          <h3>TextDiffStudio</h3>
+          <p>Compara texto y código y localiza los cambios línea por línea.</p>
+        </div>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a data-group="Utilidades" data-keywords="velocidad internet ping red" class="tile cyan" href="./netpulse.html">
+        <img src="./imagenes/netpulse.jpg" width="960" height="640" alt="">
+        <div class="info">
+          <h3>NetPulse</h3>
+          <p>Mide la descarga, la subida y la latencia de tu conexión.</p>
+        </div>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a data-group="Datos y código" data-keywords="diferencias comparar" class="tile" href="./xmldiffstudio.html">
+        <img src="./imagenes/xmldiffstudio.jpg" width="960" height="640" alt="">
+        <div class="info">
+          <h3>XMLDiffStudio</h3>
+          <p>Compara dos XML o JSON y revisa qué cambió.</p>
+        </div>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      </div>
+      <p id="empty" hidden></p>
+      <button id="more" hidden></button>
+      <p id="notice" role="status"></p>
+    </section>
   </main>
 </body>
 </html>
