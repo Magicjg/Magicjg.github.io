@@ -1,0 +1,35 @@
+body { --lilac:var(--mint) }
+body.light { --lilac:var(--mint) }
+.intro { display:flex; justify-content:space-between; align-items:center; margin:8px 0 16px }
+.intro img { width:min(27%,218px); height:auto; mask-image:radial-gradient(ellipse closest-side,black 72%,transparent) }
+h1 { font-size:clamp(1.72rem,8vw,4rem); margin:6px 0 }
+#templates { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:14px }
+[aria-pressed=true] { background:#53e6be1c; border-color:var(--mint); color:var(--mint) }
+.workspace { display:grid; grid-template-columns:minmax(0,1fr) 330px; align-items:start; gap:16px }
+section { background:var(--panel); border:1px solid var(--edge); border-radius:22px; padding:16px }
+#stage { position:sticky; top:12px; min-width:0 }
+#stage.over { outline:3px dashed var(--mint) }
+#surface { display:grid; place-items:center; min-width:0 }
+canvas { display:block; width:auto; height:auto; max-width:100%; max-height:65vh; border-radius:12px; touch-action:none; cursor:grab; background:repeating-conic-gradient(#d2d4d8 0 25%,white 0 50%) 0 0/22px 22px }
+canvas:active { cursor:grabbing }
+#caption { font-size:.89rem; text-align:center; margin:12px 0 0; color:var(--muted); overflow-wrap:anywhere }
+.controls { display:grid; gap:10px }
+.controls .row button { flex:1; padding-inline:5px }
+label { flex-wrap:nowrap; font-size:.9rem; justify-content:space-between }
+select { width:70%; min-width:0; padding-inline:8px }
+input { cursor:pointer; accent-color:var(--mint) }
+input[type=range] { flex:1; min-width:0; padding:0 }
+output { width:44px; text-align:right; color:var(--mint) }
+input[type=color] { width:50px; padding:4px }
+label:has(input[type=checkbox]) { justify-content:start }
+@media(max-width:800px){
+  .workspace { grid-template-columns:100%; gap:10px }
+  #stage { position:static; padding:10px }
+  canvas { max-height:43vh }
+  .intro { margin:18px 0 }
+  .tag { font-size:.63rem; letter-spacing:.08em }
+  #templates { gap:4px }
+  #templates button { padding:7px 2px; font-size:.8rem }
+  .controls { padding:13px }
+  #caption { font-size:.8rem }
+}
