@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; worker-src 'self'; img-src 'self' data: blob:; font-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b11">
+  <meta name="description" content="Comprime archivos y extrae ZIP en tu navegador con FileForge de Alan Juarez.">
+  <title>FileForge · Alan Juarez</title>
+  <link rel="icon" href="./imagenes/fileforge.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="apple-touch-icon" sizes="180x180" href="./imagenes/fileforge-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./imagenes/fileforge-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./imagenes/fileforge-512.png">
+  <link rel="icon" href="./imagenes/fileforge.svg" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="./inicio.css?v=forge">
+  <link rel="stylesheet" href="./merge/editor.css?v=printer">
+  <link rel="stylesheet" href="./forge/style.css">
+  <script type="module" src="./forge/app.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./" aria-label="Inicio de Alan Juarez"><span>&lt;</span>AJ<span>/&gt;</span></a>
+    <nav><a href="./">Inicio</a><a href="./portafolio.html">Portafolio</a>
+      <button id="theme" aria-label="Cambiar tema" title="Cambiar tema">☀</button>
+    </nav>
+  </header>
+  <main id="workspace">
+    <div class="intro">
+      <div><p class="tag">Herramientas ZIP</p><h1>File<span>Forge</span></h1></div>
+      <div class="switch" role="group" aria-label="Operación">
+        <button id="pack" aria-pressed="true">Comprimir</button>
+        <button id="unpack" aria-pressed="false">Descomprimir</button>
+      </div>
+    </div>
+    <section id="drop">
+      <div id="welcome">
+        <img src="./imagenes/fileforge.jpg" width="960" height="640" alt="">
+        <div>
+          <h2 id="heading">Arrastra tus archivos aquí</h2>
+          <p id="hint">Reúne archivos y carpetas en un solo ZIP.</p>
+          <input type="file" id="files" multiple hidden>
+          <input type="file" id="folder" webkitdirectory multiple hidden>
+          <div class="row">
+            <button class="primary" id="choose">Elegir archivos</button>
+            <button id="browse">Elegir carpeta</button>
+          </div>
+        </div>
+      </div>
+      <div id="contents" hidden>
+        <div class="row"><strong id="summary"></strong><button id="clear">Limpiar</button></div>
+        <ul id="list"></ul>
+        <div class="row" id="options">
+          <label>Nombre del ZIP<input id="name" value="FileForge" maxlength="100"></label>
+          <label>Compresión<select id="level">
+            <option value="0">Sin compresión</option><option value="1">Rápida</option>
+            <option value="6" selected>Equilibrada</option><option value="9">Máxima</option>
+          </select></label>
+          <button class="primary" id="create">Crear y descargar ZIP</button>
+        </div>
+        <button class="primary" id="extract" hidden>Extraer todo en una carpeta</button>
+      </div>
+    </section>
+    <div class="row"><p role="status" id="status"></p><button hidden id="cancel">Cancelar</button></div>
+    <p class="privacy"><span>Procesamiento local</span> · Tus archivos se quedan en tu dispositivo.<br>Hasta 200 MB y 2,000 archivos por operación. Solo ZIP sin contraseña.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,31 @@
+body { --accent:#ffad60 }
+body.light { --accent:#a34409 }
+h1 span,.tag,#status:not(:empty) { color:var(--accent) }
+.intro { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px }
+.switch { display:flex; padding:5px; border:1px solid var(--edge); border-radius:16px; background:var(--panel) }
+.switch button { border-color:transparent; color:var(--muted) }
+.primary,[aria-pressed=true]:is(.switch button) { background:var(--accent); color:var(--panel) }
+button:enabled:hover,select:hover { border-color:var(--accent) }
+#drop { border-color:var(--accent) }
+#welcome { background:linear-gradient(110deg,#ff852519,transparent); padding-block:30px }
+#welcome img { mask-image:radial-gradient(ellipse closest-side,black 54%,transparent 100%) }
+#contents { padding:clamp(14px,3vw,32px); border-top:1px solid var(--edge) }
+#summary,#status { flex:1; overflow-wrap:anywhere }
+#list { padding:0; max-height:40vh; overflow:auto; list-style:none }
+li { display:flex; align-items:center; gap:10px; padding:8px 0; border-top:1px solid var(--edge) }
+li span { flex:1; overflow-wrap:anywhere }
+small { color:var(--muted) }
+#options { align-items:end }
+label { flex-direction:column; align-items:start; font-size:.9rem; min-width:0 }
+label:first-child { flex:1; min-width:min(190px,100%) }
+input { width:100% }
+#cancel { margin-top:18px }
+@media(max-width:735px) {
+  .switch { width:100% }
+  .switch button { flex:1 }
+  #welcome { padding:8px 12px 24px }
+  #welcome img { max-height:180px }
+  #options>*,select { width:100% }
+  li { font-size:.88rem }
+  li button { font-size:.8rem }
+}
