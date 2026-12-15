@@ -1,0 +1,54 @@
+body { --lilac:#ffb16c; --soft:#ff963414 }
+body.light { --lilac:#a34808; --soft:#ff96341a }
+.intro { margin:16px 0 24px; display:flex; align-items:center; justify-content:space-between }
+.intro img { width:27%; height:auto; mask-image:radial-gradient(ellipse closest-side,black 68%,transparent) }
+.intro p:last-child { max-width:42ch }
+#categories,#matches,.pair { display:grid; gap:10px }
+#categories { grid-template-columns:repeat(5,minmax(0,1fr)) }
+#categories button { padding:10px 3px }
+[aria-pressed=true] { color:var(--lilac); border-color:var(--lilac); background:var(--soft) }
+#calculator { margin:20px 0 28px; padding:clamp(16px,3vw,32px); border:1px solid var(--edge); border-radius:24px; background:linear-gradient(125deg,transparent 45%,var(--soft)),var(--panel) }
+.pair { grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:22px }
+label,#hint,#others p,#matches span { color:var(--muted); font-size:.92rem }
+.value { display:flex; align-items:center; gap:6px; min-height:76px; margin:6px 0 14px; border-bottom:1px solid var(--edge) }
+.value:focus-within { border-color:var(--lilac) }
+#amount,output { flex:1; width:0; min-width:0; padding:0; border:none; background:none; font:650 clamp(1.45rem,3.2vw,2.6rem) system-ui; letter-spacing:-.04em; font-variant-numeric:tabular-nums }
+#amount { outline:none }
+#amount[aria-invalid=true] { color:var(--lilac) }
+output { color:var(--lilac); overflow-wrap:anywhere; line-height:1.15; padding:5px 0 }
+#sign { font-size:1.2rem; padding:6px 14px }
+#swap { width:52px; height:52px; border-radius:50%; padding:0; background:var(--lilac); color:var(--panel); font-size:1.6rem }
+#swap:hover { background:var(--mint) }
+select { width:100%; min-width:0; font-size:1rem }
+#hint { margin-top:20px }
+#others p { margin:6px 0 16px }
+#matches { grid-template-columns:repeat(3,minmax(0,1fr)) }
+#matches button { text-align:left; padding:15px 18px; display:grid; gap:6px; overflow-wrap:anywhere }
+#matches span { font-weight:400 }
+#matches strong { font-size:1.12rem; font-variant-numeric:tabular-nums }
+@media(max-width:900px) {
+  #categories button { font-size:.82rem }
+  .pair { gap:10px }
+}
+@media(max-width:735px) {
+  .intro { margin:22px 0 }
+  .intro img { width:33% }
+  .intro p:last-child { font-size:.88rem }
+  .tag { font-size:.64rem }
+  #categories { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  #categories button { min-height:37px; padding:4px 1px; font-size:.81rem }
+  #calculator { margin:14px 0 22px }
+  .pair { grid-template-columns:100%; gap:0 }
+  #swap { width:40px; height:40px; transform:rotate(90deg); justify-self:center; margin:8px 0 -14px }
+  .value { min-height:48px; margin:2px 0 10px }
+  #amount,output { font-size:1.55rem }
+  #hint { font-size:.82rem; margin-top:12px }
+  #matches { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  #matches button { padding:12px }
+  #matches strong { font-size:.96rem }
+}
+@media(min-width:490px) and (max-width:735px) {
+  #categories { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
+
+output.long { font-size:clamp(1.14rem,2.5vw,2.1rem) }

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; worker-src 'self'; img-src 'self' data: blob:; font-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b11">
+  <meta name="description" content="Convierte unidades de longitud, temperatura, velocidad, almacenamiento y más en tu navegador con UnitForge de Alan Juarez.">
+  <title>UnitForge · Alan Juarez</title>
+  <link rel="icon" href="./imagenes/unitforge.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="apple-touch-icon" sizes="180x180" href="./imagenes/unitforge-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./imagenes/unitforge-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./imagenes/unitforge-512.png">
+  <link rel="icon" href="./imagenes/unitforge.svg" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="./inicio.css?v=forge">
+  <link rel="stylesheet" href="./merge/editor.css?v=printer">
+  <link rel="stylesheet" href="./units/style.css">
+  <script type="module" src="./units/app.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./" aria-label="Inicio de Alan Juarez"><span>&lt;</span>AJ<span>/&gt;</span></a>
+    <nav><a href="./">Inicio</a><a href="./portafolio.html">Portafolio</a>
+      <button id="theme" aria-label="Cambiar tema" title="Cambiar tema">☀</button>
+    </nav>
+  </header>
+  <main id="workspace">
+    <div class="intro">
+      <div>
+        <p class="tag">Conversor de unidades</p>
+        <h1>Unit<span>Forge</span></h1>
+        <p>Elige una categoría y compara las equivalencias al instante.</p>
+      </div>
+      <img src="./imagenes/unitforge.jpg" width="960" height="640" alt="">
+    </div>
+    <div id="categories" role="group" aria-label="Categorías"></div>
+    <section id="calculator" aria-label="Conversión">
+      <div class="pair">
+        <div class="field">
+          <label for="amount">Cantidad</label>
+          <div class="value"><input type="text" inputmode="decimal" id="amount" value="1" autocomplete="off" maxlength="64" spellcheck="false" aria-describedby="hint"><button id="sign" title="Cambiar signo" aria-label="Cambiar signo">±</button></div>
+          <select id="from" aria-label="Unidad de origen"></select>
+        </div>
+        <button id="swap" aria-label="Intercambiar unidades" title="Intercambiar unidades">⇄</button>
+        <div class="field">
+          <label for="result">Resultado</label>
+          <div class="value"><output id="result" for="amount from to"></output><button id="copy">Copiar</button></div>
+          <select id="to" aria-label="Unidad de destino"></select>
+        </div>
+      </div>
+      <p id="hint" role="status"></p>
+    </section>
+    <section id="others">
+      <h2>Otras equivalencias</h2>
+      <p>Elige una para usarla como resultado.</p>
+      <div id="matches"></div>
+    </section>
+  </main>
+</body>
+</html>
