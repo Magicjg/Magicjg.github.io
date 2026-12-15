@@ -59,3 +59,6 @@ h3 { font-size:clamp(1.08rem,1.84vw,1.32rem); margin:0; letter-spacing:-.035em; 
   .arrow { display:none }
   .star { top:5px; right:3px; background:transparent; border-color:transparent }
 }
+
+.tile.red { --accent:#ff9189; background:#251319; border-color:#5e2e36 }
+.red img { background:#19070f }

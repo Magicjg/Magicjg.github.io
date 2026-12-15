@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; img-src 'self' data: blob:; font-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b11">
+  <meta name="description" content="Protege o desbloquea documentos PDF en tu navegador con PDFShield de Alan Juarez.">
+  <title>PDFShield · Alan Juarez</title>
+  <link rel="icon" href="./imagenes/pdfshield.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="apple-touch-icon" sizes="180x180" href="./imagenes/pdfshield-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./imagenes/pdfshield-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./imagenes/pdfshield-512.png">
+  <link rel="icon" href="./imagenes/pdfshield.svg" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="./inicio.css?v=forge">
+  <link rel="stylesheet" href="./merge/editor.css?v=printer">
+  <link rel="stylesheet" href="./shield/style.css">
+  <script type="module" src="./shield/app.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./" aria-label="Inicio de Alan Juarez"><span>&lt;</span>AJ<span>/&gt;</span></a>
+    <nav><a href="./">Inicio</a><a href="./portafolio.html">Portafolio</a>
+      <button id="theme" aria-label="Cambiar tema" title="Cambiar tema">☀</button>
+    </nav>
+  </header>
+  <main id="workspace">
+    <div class="intro">
+      <div><p class="tag">Seguridad de documentos</p><h1>PDF<span>Shield</span></h1></div>
+      <div class="switch" role="group" aria-label="Operación">
+        <button id="lock" aria-pressed="true">Proteger</button>
+        <button id="unlock" aria-pressed="false">Desbloquear</button>
+      </div>
+    </div>
+    <section id="drop">
+      <div id="welcome">
+        <img src="./imagenes/pdfshield.jpg" width="960" height="640" alt="">
+        <div>
+          <h2 id="title">Protege tu PDF con contraseña</h2>
+          <p id="hint">Arrastra un PDF para crear una copia cifrada con AES de 256 bits.</p>
+          <input id="file" type="file" accept=".pdf,application/pdf" hidden>
+          <div class="row"><button class="primary" id="choose">Elegir PDF</button><span id="size">Hasta 50 MB</span></div>
+          <p id="filename"></p>
+        </div>
+      </div>
+      <form id="settings" hidden autocomplete="off">
+        <label><span id="prompt">Nueva contraseña</span><input type="password" id="password" autocomplete="new-password" required></label>
+        <label id="repeat">Confirmar contraseña<input type="password" id="confirm" autocomplete="new-password" required></label>
+        <label class="check"><input id="show" type="checkbox"> Mostrar contraseña</label>
+        <p id="help"></p>
+        <div class="row">
+          <button class="primary" id="submit">Proteger y descargar</button>
+          <button type="button" id="clear">Quitar PDF</button>
+        </div>
+      </form>
+      <div id="busy" hidden><progress aria-label="Procesando"></progress><p>Preparando tu copia…</p><button id="cancel">Cancelar</button></div>
+    </section>
+    <p id="status" role="status"></p>
+    <p class="privacy"><span>Procesamiento local</span> · El PDF y la contraseña se quedan en tu dispositivo.<br>Conserva el original. Modificar un PDF puede invalidar sus firmas digitales.</p>
+  </main>
+</body>
+</html>

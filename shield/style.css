@@ -1,0 +1,27 @@
+body { --lilac:#ff958d }
+body.light { --lilac:#a32830 }
+.intro { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px }
+.switch { display:flex; padding:5px; border:1px solid var(--edge); border-radius:16px; background:var(--panel) }
+.switch button { border-color:transparent; color:var(--muted) }
+.switch [aria-pressed=true] { background:var(--lilac); color:var(--panel) }
+#drop { border-color:var(--lilac) }
+#welcome { background:linear-gradient(110deg,#ff45221c,transparent); padding-block:22px }
+#welcome>div { min-width:0 }
+#welcome #filename { overflow-wrap:anywhere; color:var(--mint); margin-bottom:0 }
+#filename:empty { display:none }
+#size,#help { color:var(--muted); font-size:.92rem }
+#settings { border-top:1px solid var(--edge); padding:24px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px }
+#settings label:not(.check) { flex-direction:column; align-items:stretch }
+#settings input[type=password],#settings input[type=text] { font-size:16px; min-width:0 }
+#help,.check,#settings .row { grid-column:1/-1 }
+#busy { text-align:center; padding:50px 10px }
+#busy p { margin:20px }
+progress,#settings input { accent-color:var(--lilac) }
+@media(max-width:735px) {
+  .switch { width:100% }
+  .switch button { flex:1 }
+  #welcome img { max-height:165px }
+  #welcome { padding-block:8px 20px }
+  #settings { grid-template-columns:100%; padding:16px }
+  #settings button { flex:auto }
+}
