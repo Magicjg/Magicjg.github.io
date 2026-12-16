@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0b11">
+  <meta name="theme-color" content="#090412">
   <meta name="description" content="Escribe HTML, CSS y JavaScript y prueba tu proyecto en tu navegador con CodeStudio de Alan Juarez.">
   <title>CodeStudio · Alan Juarez</title>
   <link rel="icon" href="./imagenes/codestudio.ico" sizes="16x16 32x32 48x48 64x64">
@@ -26,10 +26,17 @@
   <script defer src="./studio/vendor/addon/edit/matchbrackets.js"></script>
   <script defer src="./studio/vendor/addon/edit/closebrackets.js"></script>
   <script defer src="./studio/app.js"></script>
+  <link rel="stylesheet" href="./brand/shared/tokens.css">
+  <script defer src="./brand/shared/site.js"></script>
+  <meta property="og:title" content="CodeStudio · Alan Juarez">
+  <meta property="og:description" content="Escribe HTML, CSS y JavaScript y prueba tu proyecto en tu navegador con CodeStudio de Alan Juarez.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://magicjg.github.io/codestudio.html">
+  <meta property="og:image" content="https://magicjg.github.io/brand/wallpapers/desktop.jpg">
 </head>
 <body>
   <header>
-    <a class="brand" href="./" aria-label="Inicio de Alan Juarez"><span>&lt;</span>AJ<span>/&gt;</span></a>
+    <a class="brand" href="./" aria-label="AJ · Inicio"><img src="./brand/logos/primary.png" width="800" height="347" alt="AJ"></a>
     <nav><a href="./">Inicio</a><a href="./portafolio.html">Portafolio</a>
       <button id="theme" aria-label="Cambiar tema" title="Cambiar tema">☀</button>
     </nav>
@@ -66,5 +73,10 @@
     </div>
     <p class="privacy">Escribe el contenido de <code>&lt;body&gt;</code> en HTML. La vista previa bloquea recursos externos.<br>El ZIP incluye index.html, style.css y script.js. Guarda una copia antes de cambiar de navegador.</p>
   </main>
+  <div class="aj-foot" role="contentinfo">
+    <a class="aj-stamp" href="./"><img src="./brand/logos/primary.png" alt="AJ">Personal Projects Suite</a>
+    <nav aria-label="Acerca de AJ"><button class="aj-info" id="ajAbout" type="button">Acerca de</button><a href="./#apps">Apps</a><a href="./confianza.html">Privacidad y seguridad</a><a href="./confianza.html#creditos">Licencias</a></nav>
+    <span>© Alan Juarez</span>
+  </div>
 </body>
 </html>

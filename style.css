@@ -2,7 +2,6 @@ body{
   font-family: 'Source Code Pro', monospace;
   background-color: rgb(61, 60, 60);
   color: rgb(255, 255, 255);
-  background-image: url(./imagenes/fondobody.jpg);
   background-repeat: no-repeat;
   background-size: cover;
 }
@@ -57,7 +56,6 @@ justify-content: center;
 }
 
 .inicio{
-  background-image: url(./imagenes/iniciofondo.jpg);
   padding-top: 70px;
   padding-bottom: 90px;
   border-radius: 5px;
@@ -72,7 +70,6 @@ justify-content: center;
 }
 
 .exp{
-  background-image: url(./imagenes/fondoskills.jpg);
   color: #333;
   padding-top: 10px;
   border-radius: 5px;

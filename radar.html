@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0; connect-src https://uxvcyraebkyjwybpckcq.supabase.co; style-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.mlstatic.com">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0; connect-src https://uxvcyraebkyjwybpckcq.supabase.co; style-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.mlstatic.com">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#11121a">
   <link rel="manifest" href="./radar.webmanifest">
@@ -27,6 +27,13 @@
   <script src="./radar-install.js" defer></script>
   <script src="./supabase-config.js"></script>
   <script src="./script.js?v=views1" defer></script>
+  <link rel="stylesheet" href="./brand/shared/tokens.css">
+  <script defer src="./brand/shared/site.js"></script>
+  <meta property="og:title" content="Radar de Precios AJ | Alan Juarez">
+  <meta property="og:description" content="Registra y consulta el historial de precios de tus productos favoritos.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://magicjg.github.io/radar.html">
+  <meta property="og:image" content="https://magicjg.github.io/brand/wallpapers/desktop.jpg">
 </head>
 
 <body class="tracker-page">
@@ -79,7 +86,7 @@
             <span class="panel-icon" aria-hidden="true">⇄</span>
             <div>
               <h2>Conecta tu radar</h2>
-              <p>Las cuentas nuevas necesitan aprobación del administrador. La conexión con Mercado Libre sigue en revisión.</p>
+              <p>Las cuentas nuevas necesitan aprobación del administrador. La conexión con Mercado Libre está pendiente de configuración y validación.</p>
             </div>
           </div>
           <form id="authForm" class="tracker-auth-form">
@@ -233,6 +240,11 @@
     <span>RADAR DE PRECIOS</span>
     <span>Tu historial permanece en este navegador</span>
   </footer>
+  <div class="aj-foot" role="contentinfo">
+    <a class="aj-stamp" href="./"><img src="./brand/logos/primary.png" alt="AJ">Personal Projects Suite</a>
+    <nav aria-label="Acerca de AJ"><button class="aj-info" id="ajAbout" type="button">Acerca de</button><a href="./#apps">Apps</a><a href="./confianza.html">Privacidad y seguridad</a><a href="./confianza.html#creditos">Licencias</a></nav>
+    <span>© Alan Juarez</span>
+  </div>
 </body>
 
 </html>

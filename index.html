@@ -3,13 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0b11">
+  <meta name="theme-color" content="#090412">
   <meta name="description" content="Portafolio de Alan Juarez y catálogo de aplicaciones web para trabajar con archivos, datos, código e imágenes.">
-  <title>Alan Juarez · Portafolio y aplicaciones</title>
-  <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48 64x64">
-  <link rel="icon" href="./imagenes/aj.svg" type="image/svg+xml" sizes="any">
+  <title>AJ · Personal Projects Suite</title>
   <link rel="stylesheet" href="./inicio.css?v=catalogo">
-  <link rel="stylesheet" href="./catalogo.css?v=shield">
+  <link rel="stylesheet" href="./catalogo.css?v=icons">
   <script src="./catalogo.js" defer></script>
   <script>
     function openPortfolioLink() {
@@ -20,26 +18,29 @@
     openPortfolioLink();
     window.addEventListener("hashchange", openPortfolioLink);
   </script>
+  <link rel="stylesheet" href="./brand/shared/tokens.css">
+  <script defer src="./brand/shared/site.js"></script>
+  <meta property="og:title" content="AJ · Personal Projects Suite">
+  <meta property="og:description" content="Portafolio de Alan Juarez y catálogo de aplicaciones web para trabajar con archivos, datos, código e imágenes.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://magicjg.github.io/">
+  <meta property="og:image" content="https://magicjg.github.io/brand/wallpapers/desktop.jpg">
+  <link rel="stylesheet" href="./brand/shared/suite.css">
+  <link rel="icon" href="./brand/logos/tab.png">
 </head>
-<body>
-  <header>
-    <a class="brand" href="./" aria-label="Inicio de Alan Juarez"><span aria-hidden="true">&lt;</span>AJ<span aria-hidden="true">/&gt;</span></a>
-    <nav aria-label="Enlaces personales">
-      <a href="#apps">Apps</a>
-      <a href="./portafolio.html#scrollspyHeading4">Contacto</a>
-      <a href="https://github.com/Magicjg" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-    </nav>
-  </header>
+<body class="suite home">
+  <header class="aj-top"><a class="brand" href="./" aria-label="AJ · Inicio"><img src="./brand/logos/primary.png" width="800" height="347" alt="AJ"></a><nav aria-label="Personal Projects Suite"><a href="./#apps">Apps</a><a href="./labs.html">Labs</a><a href="./wallpapers.html">Wallpapers</a><a href="./marca.html">Marca</a><a href="./merch.html">Merch</a><a href="./portafolio.html">Portafolio ↗</a></nav></header>
   <main>
-    <div class="intro">
+    <div class="welcome">
       <div>
-        <p class="tag">Ingeniero en sistemas</p>
-        <h1>Alan Juarez<span>.</span></h1>
-        <p>Software, automatización y herramientas para el día a día.</p>
-        <a class="profile-link" href="./portafolio.html">Ver portafolio ↗</a>
+        <p class="aj-kicker"><i></i> ALAN JUAREZ / DESARROLLADOR</p>
+        <h1>Personal<br>Projects <span>Suite.</span></h1>
+        <p class="lead">Creo herramientas para resolver tareas cotidianas, probar ideas y compartir lo que aprendo.</p>
+        <div class="cta"><a class="primary-aj" href="#apps">Explorar apps ↓</a><a href="./portafolio.html">Conoce mi trabajo ↗</a></div>
       </div>
-      <img src="./imagenes/portafolio.jpg" width="960" height="640" alt="">
+      <div class="chip" aria-hidden="true"><div class="processor"><img src="./brand/logos/primary.png" alt=""></div></div>
     </div>
+    <p class="motto">Built out of curiosity. Designed with purpose.</p>
     <section id="apps" aria-labelledby="title">
       <div class="toolbar">
         <h2 id="title">Aplicaciones <span id="count" role="status"></span></h2>
@@ -63,6 +64,14 @@
         <div class="info">
           <h3>Radar de precios</h3>
           <p>Compara precios y recibe avisos cuando bajen.</p>
+        </div>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a data-group="Diseño" data-keywords="icono favicon ico icns png logo android ios windows mac escritorio convertir imagen" class="tile yellow" href="./iconforge.html">
+        <img src="./imagenes/iconforge.jpg" width="960" height="640" alt="">
+        <div class="info">
+          <h3>IconForge</h3>
+          <p>Convierte tu logo en iconos para la web, escritorio y móvil.</p>
         </div>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
@@ -199,6 +208,23 @@
       <button id="more" hidden></button>
       <p id="notice" role="status"></p>
     </section>
+    <details class="aj-news" id="novedades">
+      <summary>Novedades <time datetime="2026-12-15">2026.12.15</time></summary>
+      <p><a href="./iconforge.html">IconForge</a> se suma al catálogo. Convierte una imagen en iconos para web, escritorio y móvil desde tu navegador.</p>
+      <p>También renové la identidad de AJ y actualicé el motor de vista previa de <a href="./mergemasterpdf.html">MergeMasterPDF</a>.</p>
+      <p><a href="https://github.com/Magicjg/Magicjg.github.io/blob/main/RELEASE.md">Notas de la versión ↗</a></p>
+    </details>
+    <section class="philosophy">
+      <div><span>01 / Create.</span><p>Una idea se entiende mejor cuando la puedes probar.</p></div>
+      <div><span>02 / Simplify.</span><p>Si repito una tarea, busco cómo hacerla más sencilla.</p></div>
+      <div><span>03 / Evolve.</span><p>Comparto lo que funciona y sigo mejorándolo.</p></div>
+    </section>
+    <div class="cta"><a href="./portafolio.html#scrollspyHeading4">Contacto ↗</a><a href="https://github.com/Magicjg" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
   </main>
+  <div class="aj-foot" role="contentinfo">
+    <a class="aj-stamp" href="./"><img src="./brand/logos/primary.png" alt="AJ">Personal Projects Suite</a>
+    <nav aria-label="Acerca de AJ"><a href="./#apps">Apps</a><a href="./confianza.html">Privacidad y seguridad</a><a href="./confianza.html#creditos">Licencias</a></nav>
+    <span>© Alan Juarez</span>
+  </div>
 </body>
 </html>

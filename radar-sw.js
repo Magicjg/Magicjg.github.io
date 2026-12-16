@@ -1,6 +1,8 @@
-const CACHE = "radar-aj-shell-v3";
+const CACHE = "radar-aj-shell-v4";
 const files = [
 	"./radar.html", "./radar.webmanifest", "./radar-install.js",
+	"./brand/shared/tokens.css", "./brand/shared/site.js", "./brand/logos/primary.png",
+	"./brand/fonts/inter-latin-wght-normal.woff2", "./brand/fonts/jetbrains-mono-latin-wght-normal.woff2",
 	"./style.css?v=views1", "./radar-layout.css?v=views1", "./script.js?v=views1", "./supabase-config.js",
 	"./imagenes/mouse.jpg", "./imagenes/radar-aj.png", "./imagenes/radar-180.png",
 	"./imagenes/radar-192.png", "./imagenes/radar-maskable.png",
