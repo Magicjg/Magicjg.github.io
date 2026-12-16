@@ -8,3 +8,5 @@ Editor local de CSV y XLSX enlazado desde la portada y el portafolio. Ejecutar e
 - Vista previa de las primeras 100 filas de cada tabla. Se exporta el resultado completo, en ZIP si hay varias tablas.
 - Se leen valores, incluidas fórmulas con resultado guardado. No se preservan fórmulas, gráficos, macros o estilos. No se admiten libros cifrados. El tamaño práctico depende de la memoria del navegador.
 - ExcelJS 4.4.0 y Papa Parse 5.7.2 están en vendor con sus licencias. JSZip 3.10.1 se comparte con MergeMasterPDF.
+
+La distribución web de ExcelJS parte de lib/exceljs.bare.js con uuid 11.1.1. Solo se usan libros XLSX en memoria. No se utiliza el lector de archivos de Node ni la protección criptográfica de hojas. Para CSV se usa Papa Parse. Véanse los [avisos de las dependencias integradas](vendor/THIRD-PARTY.txt).

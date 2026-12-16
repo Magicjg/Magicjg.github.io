@@ -1,4 +1,4 @@
-import {validate} from "./engine.js";
+import {validate} from "./engine.js?v=rc1";
 const $ = id => document.getElementById(id);
 const picks = [...document.querySelectorAll(".pick")];
 let mode = "xml", files = [[],[]], report = [];

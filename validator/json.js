@@ -1,4 +1,4 @@
-import {Ajv, Ajv19, Ajv20, formats} from "./vendor/ajv.mjs";
+import {Ajv, Ajv19, Ajv20, formats} from "./vendor/ajv.mjs?v=rc1";
 
 function check({schemas,main,document}) {
   const instance = JSON.parse(document);

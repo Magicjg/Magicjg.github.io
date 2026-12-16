@@ -26,7 +26,7 @@ function run(data,done) {
   busy=true;
   $("drop").inert=true;
   note(data.files?"Leyendo archivos…":"Preparando descarga…");
-  const worker=new Worker("./sheets/worker.js");
+  const worker=new Worker("./sheets/worker.js?v=rc1");
   const finish=()=>{worker.terminate();busy=false;$("drop").inert=false;};
   worker.onerror=()=>{finish();note("No se pudo procesar el archivo. Prueba con menos filas.");};
   worker.onmessage=({data})=>{

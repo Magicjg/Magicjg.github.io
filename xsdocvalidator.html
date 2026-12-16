@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0b11">
+  <meta name="theme-color" content="#090412">
   <meta name="description" content="Valida XML con XSD y JSON con JSON Schema. Procesamiento local por lotes y reporte descargable.">
   <title>XSDocValidator · Alan Juarez</title>
   <link rel="icon" href="./imagenes/xsdocvalidator.ico" sizes="16x16 32x32 48x48 64x64">
@@ -15,11 +15,18 @@
   <link rel="stylesheet" href="./merge/editor.css">
   <link rel="stylesheet" href="./validator/style.css">
   <script defer src="./merge/vendor/jszip.min.js"></script>
-  <script type="module" src="./validator/app.js"></script>
+  <script type="module" src="./validator/app.js?v=rc1"></script>
+  <link rel="stylesheet" href="./brand/shared/tokens.css">
+  <script defer src="./brand/shared/site.js"></script>
+  <meta property="og:title" content="XSDocValidator · Alan Juarez">
+  <meta property="og:description" content="Valida XML con XSD y JSON con JSON Schema. Procesamiento local por lotes y reporte descargable.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://magicjg.github.io/xsdocvalidator.html">
+  <meta property="og:image" content="https://magicjg.github.io/brand/wallpapers/desktop.jpg">
 </head>
 <body>
   <header>
-    <a class="brand" href="./" aria-label="Inicio de Alan Juarez"><span>&lt;</span>AJ<span>/&gt;</span></a>
+    <a class="brand" href="./" aria-label="AJ · Inicio"><img src="./brand/logos/primary.png" width="800" height="347" alt="AJ"></a>
     <nav><a href="./">Inicio</a><a href="https://github.com/Magicjg/XSDocValidator/releases/latest" target="_blank" rel="noopener noreferrer">Windows ↗</a>
       <button id="theme" aria-label="Cambiar tema">☀</button>
     </nav>
@@ -81,5 +88,10 @@
     </section>
     <noscript>Activa JavaScript para validar tus documentos.</noscript>
   </main>
+  <div class="aj-foot" role="contentinfo">
+    <a class="aj-stamp" href="./"><img src="./brand/logos/primary.png" alt="AJ">Personal Projects Suite</a>
+    <nav aria-label="Acerca de AJ"><button class="aj-info" id="ajAbout" type="button">Acerca de</button><a href="./#apps">Apps</a><a href="./confianza.html">Privacidad y seguridad</a><a href="./confianza.html#creditos">Licencias</a></nav>
+    <span>© Alan Juarez</span>
+  </div>
 </body>
 </html>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; img-src 'self' data: blob:; font-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0b11">
+  <meta name="theme-color" content="#090412">
   <meta name="description" content="Protege o desbloquea documentos PDF en tu navegador con PDFShield de Alan Juarez.">
   <title>PDFShield · Alan Juarez</title>
   <link rel="icon" href="./imagenes/pdfshield.ico" sizes="16x16 32x32 48x48 64x64">
@@ -16,10 +16,17 @@
   <link rel="stylesheet" href="./merge/editor.css?v=printer">
   <link rel="stylesheet" href="./shield/style.css">
   <script type="module" src="./shield/app.js"></script>
+  <link rel="stylesheet" href="./brand/shared/tokens.css">
+  <script defer src="./brand/shared/site.js"></script>
+  <meta property="og:title" content="PDFShield · Alan Juarez">
+  <meta property="og:description" content="Protege o desbloquea documentos PDF en tu navegador con PDFShield de Alan Juarez.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://magicjg.github.io/pdfshield.html">
+  <meta property="og:image" content="https://magicjg.github.io/brand/wallpapers/desktop.jpg">
 </head>
 <body>
   <header>
-    <a class="brand" href="./" aria-label="Inicio de Alan Juarez"><span>&lt;</span>AJ<span>/&gt;</span></a>
+    <a class="brand" href="./" aria-label="AJ · Inicio"><img src="./brand/logos/primary.png" width="800" height="347" alt="AJ"></a>
     <nav><a href="./">Inicio</a><a href="./portafolio.html">Portafolio</a>
       <button id="theme" aria-label="Cambiar tema" title="Cambiar tema">☀</button>
     </nav>
@@ -58,5 +65,10 @@
     <p id="status" role="status"></p>
     <p class="privacy"><span>Procesamiento local</span> · El PDF y la contraseña se quedan en tu dispositivo.<br>Conserva el original. Modificar un PDF puede invalidar sus firmas digitales.</p>
   </main>
+  <div class="aj-foot" role="contentinfo">
+    <a class="aj-stamp" href="./"><img src="./brand/logos/primary.png" alt="AJ">Personal Projects Suite</a>
+    <nav aria-label="Acerca de AJ"><button class="aj-info" id="ajAbout" type="button">Acerca de</button><a href="./#apps">Apps</a><a href="./confianza.html">Privacidad y seguridad</a><a href="./confianza.html#creditos">Licencias</a></nav>
+    <span>© Alan Juarez</span>
+  </div>
 </body>
 </html>

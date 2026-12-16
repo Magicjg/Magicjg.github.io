@@ -7,7 +7,7 @@ let sheets=[], base="convertido", converted=null, version=0, loading=false;
 
 function workbook(data) {
   return new Promise((resolve,reject)=>{
-    const worker=new Worker("./sheets/worker.js");
+    const worker=new Worker("./sheets/worker.js?v=rc1");
     worker.onmessage=({data})=>{
       worker.terminate();
       const error=data.error || data.errors?.[0];

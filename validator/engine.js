@@ -56,7 +56,7 @@ async function checkXML(items,main,document) {
 }
 
 function checkJSON(schemas,main,document) {
-  const worker = new Worker(new URL("./json.js",import.meta.url),{type:"module"});
+  const worker = new Worker(new URL("./json.js?v=rc1",import.meta.url),{type:"module"});
   let timer;
   return new Promise((resolve,reject) => {
     timer = setTimeout(() => reject(Error("El esquema superó los 15 segundos de validación.")),15000);

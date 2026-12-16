@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; worker-src 'self'; img-src 'self' data: blob:; font-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090412">
+  <meta name="description" content="Crea favicons e iconos para escritorio, Android e iOS en tu navegador con IconForge de Alan Juarez.">
+  <title>IconForge · Alan Juarez</title>
+  <link rel="icon" href="./imagenes/iconforge.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="apple-touch-icon" sizes="180x180" href="./imagenes/iconforge-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./imagenes/iconforge-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./imagenes/iconforge-512.png">
+  <link rel="icon" href="./imagenes/iconforge.svg" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="./inicio.css?v=forge">
+  <link rel="stylesheet" href="./merge/editor.css?v=printer">
+  <link rel="stylesheet" href="./icons/style.css">
+  <script src="./merge/vendor/jszip.min.js"></script>
+  <script type="module" src="./icons/app.js"></script>
+  <link rel="stylesheet" href="./brand/shared/tokens.css">
+  <script defer src="./brand/shared/site.js"></script>
+  <meta property="og:title" content="IconForge · Alan Juarez">
+  <meta property="og:description" content="Crea favicons e iconos para escritorio, Android e iOS en tu navegador con IconForge de Alan Juarez.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://magicjg.github.io/iconforge.html">
+  <meta property="og:image" content="https://magicjg.github.io/brand/wallpapers/desktop.jpg">
+</head>
+<body>
+  <header>
+    <a class="brand" href="./" aria-label="AJ · Inicio"><img src="./brand/logos/primary.png" width="800" height="347" alt="AJ"></a>
+    <nav><a href="./">Inicio</a><a href="./portafolio.html">Portafolio</a>
+      <button id="theme" aria-label="Cambiar tema" title="Cambiar tema">☀</button>
+    </nav>
+  </header>
+  <main id="workspace">
+    <div class="intro">
+      <div><p class="tag">Generador de iconos</p><h1>Icon<span>Forge</span></h1></div>
+      <img src="./imagenes/iconforge.jpg" width="960" height="640" alt="">
+    </div>
+    <div class="workspace">
+      <section id="stage" aria-label="Vista previa">
+        <div id="surface"><canvas id="preview" width="512" height="512" aria-label="Arrastra para mover la imagen"></canvas></div>
+        <p id="caption">Ejemplo · Arrastra una imagen aquí o pégala</p>
+        <div class="samples" aria-label="Tamaños reales en píxeles">
+          <div><canvas width="16" height="16"></canvas>16 px</div>
+          <div><canvas width="32" height="32"></canvas>32 px</div>
+          <div><canvas width="48" height="48"></canvas>48 px</div>
+          <div><canvas width="64" height="64"></canvas>64 px</div>
+          <div><canvas width="96" height="96"></canvas>96 px</div>
+        </div>
+      </section>
+      <section id="controls" aria-label="Ajustes">
+        <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+        <button class="primary" id="choose">Elegir imagen</button>
+        <label>Encuadre<select id="fit"><option value="contain">Ajustar</option><option value="cover">Rellenar</option></select></label>
+        <label>Escala<input type="range" id="scale" min="25" max="300" value="100"><output id="percent">100%</output></label>
+        <label>Forma<select id="shape"><option value="0">Cuadrado</option><option value="0.22" selected>Redondeado</option><option value="0.5">Círculo</option></select></label>
+        <label>Fondo<input type="color" id="color" value="#181226"><span><input id="clear" type="checkbox" checked> Transparente</span></label>
+        <div class="row"><button id="reset">Restablecer</button><button id="demo">Ver ejemplo</button></div>
+        <h2>Exportar</h2>
+        <label>Archivo<select id="format"><option value="all">Paquete completo · ZIP</option><option value="web">Web y favicon · ZIP</option><option value="desktop">Escritorio · ZIP</option><option value="mobile">Android e iOS · ZIP</option><option value="ico">Windows · ICO</option><option value="icns">macOS · ICNS</option><option value="png">Imagen · PNG</option></select></label>
+        <label id="sizeRow" hidden>Tamaño<select id="size"><option value="16">16 × 16 px</option><option value="32">32 × 32 px</option><option value="48">48 × 48 px</option><option value="64">64 × 64 px</option><option value="128">128 × 128 px</option><option value="180">180 × 180 px</option><option value="192">192 × 192 px</option><option value="256">256 × 256 px</option><option value="512" selected>512 × 512 px</option><option value="1024">1024 × 1024 px</option></select></label>
+        <button id="save" class="primary" disabled>Descargar ZIP ↓</button>
+      </section>
+    </div>
+    <p id="status" role="status"></p>
+    <p class="privacy"><span>Procesamiento local</span> · PNG, JPG, WebP o SVG de hasta 20 MB.<br>Para iOS se usa el color de fondo elegido y se dejan las esquinas cuadradas.</p>
+  </main>
+  <div class="aj-foot" role="contentinfo">
+    <a class="aj-stamp" href="./"><img src="./brand/logos/primary.png" alt="AJ">Personal Projects Suite</a>
+    <nav aria-label="Acerca de AJ"><button class="aj-info" id="ajAbout" type="button">Acerca de</button><a href="./#apps">Apps</a><a href="./confianza.html">Privacidad y seguridad</a><a href="./confianza.html#creditos">Licencias</a></nav>
+    <span>© Alan Juarez</span>
+  </div>
+</body>
+</html>

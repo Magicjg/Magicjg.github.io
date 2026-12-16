@@ -1,5 +1,5 @@
 "use strict";
-importScripts("vendor/exceljs.min.js","vendor/papaparse.min.js","../merge/vendor/jszip.min.js");
+importScripts("vendor/exceljs.min.js?v=rc1","vendor/papaparse.min.js","../merge/vendor/jszip.min.js");
 
 function scalar(v) {
   if (v == null) return "";

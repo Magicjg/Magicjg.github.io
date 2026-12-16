@@ -8,7 +8,7 @@ Los proyectos web incluyen los textos de todos los documentos y esquemas. Son in
 
 - xmllint-wasm 5.3.0, módulos para navegador y xmllint.wasm en vendor.
 - JSZip 3.10.1 compartido con MergeMasterPDF.
-- Ajv 8.20.0 y ajv-formats 3.0.1, fast-uri 3.1.3, fast-deep-equal 3.1.3, json-schema-traverse 1.0.0, require-from-string 2.0.2. Draft 7, 2019-09 y 2020-12 (predeterminado). Para reconstruir vendor/ajv.mjs usa esbuild 0.28.2 con --bundle --format=esm --minify y esta entrada.
+- Ajv 8.20.0 y ajv-formats 3.0.1, fast-uri 3.1.9, fast-deep-equal 3.1.3, json-schema-traverse 1.0.0. Draft 7, 2019-09 y 2020-12 (predeterminado). Para reconstruir vendor/ajv.mjs usa esbuild 0.28.2 con --bundle --format=esm --minify --target=es2020 --legal-comments=inline y esta entrada.
 
 ```js
 export {default as Ajv} from "ajv";

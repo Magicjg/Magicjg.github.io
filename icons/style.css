@@ -1,0 +1,40 @@
+body { --lilac:#ffda65 }
+body.light { --lilac:#895400 }
+.intro { display:flex; justify-content:space-between; align-items:center; margin:8px 0 16px }
+.intro img { width:min(30%,226px); height:auto; mask-image:radial-gradient(ellipse closest-side,black 68%,transparent) }
+h1 { font-size:clamp(2rem,9vw,4rem); margin:6px 0 }
+.workspace { display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:18px }
+section { background:var(--panel); border:1px solid var(--edge); border-radius:22px; padding:18px }
+#stage { min-width:0; display:flex; flex-direction:column }
+#stage.over { outline:3px dashed var(--lilac) }
+#surface { flex:1; display:grid; place-items:center; border-radius:14px; padding:22px; background:repeating-conic-gradient(#dedde8 0 25%,#f3f2fb 0 50%) 0 0/28px 28px }
+#preview { width:min(100%,300px); height:auto; touch-action:none; cursor:grab }
+#preview:active { cursor:grabbing }
+#caption,.samples { color:var(--muted); font-size:.86rem; text-align:center }
+#caption { margin:12px 0 20px; overflow-wrap:anywhere }
+.samples { display:flex; justify-content:space-evenly; align-items:end; gap:6px; flex-wrap:wrap }
+.samples canvas { display:block; margin:0 auto 8px }
+#controls { display:grid; gap:12px; align-content:start }
+#controls .row button { flex:1 }
+label { justify-content:space-between; font-size:.92rem; flex-wrap:nowrap }
+label span { display:flex; gap:6px; align-items:center }
+select { max-width:75%; min-width:0; padding-inline:8px }
+input { cursor:pointer; accent-color:var(--lilac) }
+input[type=range] { flex:1; min-width:0; padding:0 }
+output { min-width:42px; text-align:right; color:var(--lilac) }
+input[type=color] { padding:4px; width:52px }
+h2 { font-size:1.1rem; padding-top:16px; margin-top:4px; border-top:1px solid var(--edge) }
+@media(max-width:800px) {
+  .workspace { grid-template-columns:100%; gap:12px }
+  .intro { margin:16px 0 }
+  .tag { font-size:.64rem }
+  section { padding:12px }
+  #surface { padding:15px }
+  #preview { width:min(60%,200px) }
+  #caption { margin:10px 0 }
+  .samples { font-size:.72rem }
+  .samples div:last-child { display:none }
+  #controls { gap:8px }
+  select { max-width:70% }
+  label { font-size:.85rem }
+}
