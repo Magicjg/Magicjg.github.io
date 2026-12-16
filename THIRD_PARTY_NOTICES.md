@@ -28,6 +28,7 @@ El [anexo de avisos](sheets/vendor/THIRD-PARTY.txt) incluye los componentes inte
 
 - El navegador solicita [Supabase JS 2.120.0](https://www.npmjs.com/package/@supabase/supabase-js/v/2.120.0) y [Bootstrap CSS 5.3.0-alpha1](https://www.npmjs.com/package/bootstrap/v/5.3.0-alpha1) desde jsDelivr. Ambos paquetes declaran MIT. Las funciones de servidor importan Supabase JS por esm.sh con versión declarada en el código del servidor.
 - Las funciones de notificación importan [web-push 3.6.7](https://www.npmjs.com/package/web-push/v/3.6.7), MPL-2.0. La fuente [Source Code Pro](https://github.com/adobe-fonts/source-code-pro/blob/release/LICENSE.md) se solicita a Google Fonts bajo SIL OFL 1.1.
+- [Frankfurter](https://frankfurter.dev/) proporciona las tasas de referencia de CurrencyForge y la conversión estimada de GameRadar. [CheapShark](https://apidocs.cheapshark.com/) proporciona los datos de ofertas y mínimos históricos de GameRadar. Los enlaces de compra pasan por su servicio de redirección.
 - GitHub Pages, Google, Supabase, Mercado Libre, los servicios de notificaciones y Cloudflare son proveedores externos con términos propios. El uso de sus nombres identifica integraciones. Sus marcas no pertenecen a AJ.
 
 ## Antes de redistribuir una versión

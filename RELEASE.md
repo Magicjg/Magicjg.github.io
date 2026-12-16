@@ -1,22 +1,22 @@
-# AJ · Personal Projects Suite · 2026.12.15
+# AJ · Personal Projects Suite · 2026.12.16
 
-Empecé este catálogo para compartir herramientas que uso en mi día a día. Ahora reúne 19 aplicaciones web para trabajar con archivos, datos, código, imágenes y audio.
+El [catálogo de AJ](https://magicjg.github.io/#apps) llega a **21 aplicaciones**. Añadí dos herramientas que puedes usar sin crear una cuenta. Las encontrarás en **Información y seguimiento** junto a Radar de precios.
 
-## IconForge llega a la colección
+## [CurrencyForge 1.0](https://magicjg.github.io/currencyforge.html)
 
-Con [IconForge](./iconforge.html) puedes convertir una imagen en iconos para web, escritorio y móvil. Prueba el ejemplo o usa una imagen propia. El procesamiento se hace en tu dispositivo.
+Convierte entre 40 monedas y explora cómo cambió una tasa entre dos fechas. La gráfica muestra mínimos, máximos y variación. Guarda tus pares favoritos o descarga las tasas diarias en CSV.
 
-## Una identidad compartida
+El importe se calcula en tu dispositivo. Las tasas de referencia de Frankfurter pueden diferir de las que aplica tu banco.
 
-Las aplicaciones conservan sus colores y herramientas. Desde «Acerca de» puedes consultar qué se guarda y volver al catálogo. En [AJ Labs](./labs.html) puedes experimentar con el circuito de la portada. Los [fondos](./wallpapers.html) son gratuitos para uso personal. [AJ Merch](./merch.html) es una colección conceptual sin venta.
+## [GameRadar 1.0](https://magicjg.github.io/gameradar.html)
 
-## Mejoras de esta edición
+Busca juegos de PC, compara ofertas entre tiendas y consulta el mínimo histórico registrado por CheapShark. Guarda hasta 20 favoritos y fija objetivos en USD. GameRadar comprueba tus objetivos cuando consultas un juego o abres Favoritos.
 
-- MergeMasterPDF actualiza el motor de vista previa. Antes de compartir un proyecto revisa los originales que contiene.
-- MergeMasterSheets, DataConverter y XSDocValidator actualizan sus bibliotecas de procesamiento local.
-- Radar mantiene su demo. La conexión con Mercado Libre sigue pendiente de configuración y validación.
+Los precios en pesos son estimaciones con la tasa de Frankfurter. Confirma el precio regional y la disponibilidad en la tienda antes de comprar.
 
-[Historial de cambios](CHANGELOG.md) · [Privacidad y créditos](./confianza.html) · [Contacto](./portafolio.html#scrollspyHeading4)
+Ambas herramientas necesitan conexión para consultar datos y guardan los favoritos en el navegador que usas.
+
+[Historial de cambios](https://github.com/Magicjg/Magicjg.github.io/blob/aj-2026.12.16/CHANGELOG.md) · [Privacidad y créditos](https://magicjg.github.io/confianza.html) · [Versión anterior](https://github.com/Magicjg/Magicjg.github.io/releases/tag/aj-2026.12.15)
 
 Built out of curiosity. Designed with purpose.
 
