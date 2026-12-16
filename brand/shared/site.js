@@ -24,6 +24,7 @@
       "iconforge.html": "Las imágenes que eliges, pegas o arrastras se procesan localmente. Los paquetes incluyen los iconos generados y, según el formato, archivos de configuración.",
       "fileforge.html": "Los archivos se empaquetan o extraen en tu dispositivo. Los ZIP pueden incluir nombres de carpetas y el contenido íntegro de los archivos.",
       "audiostudio.html": "El audio se decodifica y edita en tu dispositivo. Los fragmentos exportados pueden contener voces reconocibles.",
+      "worldclock.html": "WorldClock usa el reloj y las zonas horarias del navegador sin solicitar ubicación. Las zonas elegidas, la referencia y el formato de hora se guardan en este navegador. Restablecer borra esas preferencias. Las fechas de consulta no se guardan.",
       "gameradar.html": "CheapShark recibe tu IP y las consultas de ofertas, títulos e identificadores de juegos. Frankfurter recibe tu IP al consultar USD/MXN. Los favoritos y objetivos se guardan en este navegador hasta que los quites. Las ofertas abren enlaces de CheapShark hacia tiendas externas.",
       "currencyforge.html": "Frankfurter recibe tu IP, las divisas y las fechas al abrir la app o cambiar la consulta. El importe se calcula en tu dispositivo. Los pares favoritos se guardan en este navegador hasta que los quites.",
       "unitforge.html": "Los cálculos se hacen localmente. Al copiar, el resultado pasa al portapapeles.",

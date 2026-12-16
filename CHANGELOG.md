@@ -1,5 +1,11 @@
 # Historial de AJ · Personal Projects Suite
 
+## 2026.12.16.1
+
+- WorldClock 1.0 se incorpora al catálogo como aplicación número 22. Compara hasta 12 zonas horarias con relojes en vivo y formato de 12 o 24 horas.
+- El comparador permite cambiar la referencia sin mover el instante elegido. Indica el cambio de día y distingue horas repetidas o inexistentes por cambios de horario.
+- Las preferencias se guardan en el navegador. Se actualizaron la portada, los avisos de privacidad y el inventario de licencias.
+
 ## 2026.12.16
 
 - CurrencyForge 1.0 incorpora 40 divisas, gráfica histórica, comparación entre fechas, pares favoritos y exportación CSV.
