@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.frankfurter.dev; img-src 'self' data: blob:; font-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090412">
+  <meta name="description" content="Convierte divisas y consulta tipos de cambio históricos en tu navegador con CurrencyForge de Alan Juarez.">
+  <title>CurrencyForge · Alan Juarez</title>
+  <link rel="icon" href="./imagenes/currencyforge.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="apple-touch-icon" sizes="180x180" href="./imagenes/currencyforge-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./imagenes/currencyforge-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./imagenes/currencyforge-512.png">
+  <link rel="icon" href="./imagenes/currencyforge.svg" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="./inicio.css?v=forge">
+  <link rel="stylesheet" href="./currency/style.css">
+  <script type="module" src="./currency/app.js"></script>
+  <link rel="stylesheet" href="./brand/shared/tokens.css">
+  <script defer src="./brand/shared/site.js"></script>
+  <meta property="og:title" content="CurrencyForge · Alan Juarez">
+  <meta property="og:description" content="Convierte divisas y consulta tipos de cambio históricos en tu navegador con CurrencyForge de Alan Juarez.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://magicjg.github.io/currencyforge.html">
+  <meta property="og:image" content="https://magicjg.github.io/imagenes/currencyforge.jpg">
+</head>
+<body>
+  <header>
+    <a class="brand" href="./" aria-label="AJ · Inicio"><img src="./brand/logos/primary.png" width="800" height="347" alt="AJ"></a>
+    <nav><a href="./">Inicio</a><a href="./portafolio.html">Portafolio</a>
+      <button id="theme" aria-label="Cambiar tema" title="Cambiar tema">☀</button>
+    </nav>
+  </header>
+  <main id="workspace">
+    <div class="hero">
+      <div><p class="tag">Divisas · v1.0</p><h1>Currency<span>Forge</span></h1>
+      <p>Convierte divisas y compara el tipo de cambio entre dos fechas.</p></div>
+      <img src="./imagenes/currencyforge.jpg" width="960" height="640" alt="">
+    </div>
+    <section aria-label="Conversor">
+      <div class="pair">
+        <label>Importe<input id="amount" inputmode="decimal" value="100" autocomplete="off" maxlength="18"></label>
+        <label>De<select id="from"></select></label>
+        <button id="swap" aria-label="Intercambiar monedas">⇄</button>
+        <label>A<select id="to"></select></label>
+      </div>
+      <div class="line"><div><output id="result" for="amount from to">—</output><p id="rate"></p></div>
+      <button id="star" aria-pressed="false">☆ Guardar par</button></div>
+      <div id="favorites" aria-label="Pares favoritos" role="group"></div>
+      <p id="feedback" role="status"></p>
+    </section>
+    <section aria-labelledby="title">
+      <div class="line"><h2 id="title">Historial</h2><div id="presets" role="group" aria-label="Periodo">
+        <button data-days="7">7 días</button><button data-days="30">30 días</button><button data-days="90">90 días</button><button data-days="365">1 año</button>
+      </div></div>
+      <div class="dates"><label>Desde<input type="date" id="start"></label><label>Hasta<input type="date" id="end"></label>
+      <button id="csv" disabled>↓ CSV</button></div>
+      <p id="status" role="status"></p><button hidden id="retry">Reintentar</button>
+      <div id="series" hidden>
+        <div class="metrics"><div>Mínimo<b id="min"></b><small id="minDate"></small></div><div>Máximo<b id="max"></b><small id="maxDate"></small></div><div>Variación<b id="delta"></b><small id="range"></small></div></div>
+        <div id="chart"></div>
+        <label id="point" for="cursor"></label><input type="range" id="cursor" min="0" aria-label="Consultar fecha en la gráfica">
+        <details><summary>Ver tasas diarias</summary><div class="scroll"><table><thead><tr><th>Fecha</th><th>Tasa por unidad</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+      </div>
+    </section>
+    <p class="source">Tasas de referencia de <a href="https://frankfurter.dev/" rel="noreferrer">Frankfurter ↗</a>. Usamos la última tasa disponible del periodo. Tu banco puede aplicar otra tasa y comisiones. El importe se queda en tu dispositivo.</p>
+  </main>
+  <div class="aj-foot" role="contentinfo">
+    <a class="aj-stamp" href="./"><img src="./brand/logos/primary.png" alt="AJ">Personal Projects Suite</a>
+    <nav aria-label="Acerca de AJ"><button class="aj-info" id="ajAbout" type="button">Acerca de</button><a href="./#apps">Apps</a><a href="./confianza.html">Privacidad y seguridad</a><a href="./confianza.html#creditos">Licencias</a></nav>
+    <span>© Alan Juarez</span>
+  </div>
+</body>
+</html>

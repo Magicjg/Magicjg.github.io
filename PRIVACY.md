@@ -26,6 +26,7 @@ El catálogo guarda favoritas en el almacenamiento local del navegador. La búsq
 | IconForge | Las imágenes que eliges, pegas o arrastras se procesan localmente. Los paquetes incluyen los iconos generados y, según el formato, archivos de configuración. |
 | FileForge | Los archivos se empaquetan o extraen en tu dispositivo. Los ZIP pueden incluir nombres de carpetas y el contenido íntegro de los archivos. |
 | AudioStudio | El audio se decodifica y edita en tu dispositivo. Los fragmentos exportados pueden contener voces reconocibles. |
+| CurrencyForge | Frankfurter recibe tu IP, las divisas y las fechas al abrir la app o cambiar la consulta. El importe se calcula en tu dispositivo. Los pares favoritos se guardan en este navegador hasta que los quites. |
 | UnitForge | Los cálculos se hacen localmente. Al copiar, el resultado pasa al portapapeles. |
 | QRStudio | El QR codifica los datos ingresados, incluidas claves Wi-Fi o contactos. Quien lo escanee podrá leerlos. Copiar envía la imagen al portapapeles. |
 | CodeStudio | El borrador se guarda en este navegador y se ejecuta en una vista aislada. No pegues secretos. Un proyecto exportado y abierto aparte queda fuera de ese aislamiento. |
