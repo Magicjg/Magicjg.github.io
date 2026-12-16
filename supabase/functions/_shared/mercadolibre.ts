@@ -62,7 +62,7 @@ export async function accessTokenForUser(
 ): Promise<string> {
   const { data: connection, error } = await admin
     .from("mercadolibre_connections")
-    .select("access_token, refresh_token, expires_at")
+    .select("access_token, refresh_token, expires_at, updated_at")
     .eq("user_id", userId)
     .maybeSingle();
 
@@ -106,7 +106,7 @@ export async function accessTokenForUser(
   }
 
   const refreshed = await response.json();
-  if (!response.ok || !refreshed.access_token || !refreshed.refresh_token || !Number.isFinite(Number(refreshed.expires_in))) {
+  if (!response.ok || !refreshed.access_token || !refreshed.refresh_token || !Number.isFinite(Number(refreshed.expires_in)) || Number(refreshed.expires_in) <= 0) {
     throw new Error("No se pudo renovar la autorización de Mercado Libre. Vuelve a conectar tu cuenta.");
   }
 
@@ -119,7 +119,8 @@ export async function accessTokenForUser(
       updated_at: new Date().toISOString(),
     })
     .eq("user_id", userId)
-    .eq("refresh_token", connection.refresh_token)
+    // PostgREST encodes filters in the URL. Match the row revision, never a credential.
+    .eq("updated_at", connection.updated_at)
     .select("access_token, refresh_token, expires_at")
     .maybeSingle();
   if (updateError || !updatedConnection) {
