@@ -10,4 +10,6 @@ Página independiente en /mergemasterpdf.html. Se sirve por HTTP desde la raíz 
 
 ## Dependencias
 
-Distribuciones locales sin CDN en vendor, con sus licencias. pdf-lib 1.17.1 (dist/pdf-lib.min.js) para generar PDF, JSZip 3.10.1 (dist/jszip.min.js) para proyectos y descargas y pdfjs-dist 5.6.205 (legacy/build/pdf.min.mjs y pdf.worker.min.mjs) para renderizar. Actualiza los dos módulos de PDF.js juntos.
+Distribuciones locales sin CDN en vendor, con sus licencias. pdf-lib 1.17.1 (dist/pdf-lib.min.js) para generar PDF, JSZip 3.10.1 (dist/jszip.min.js) para proyectos y descargas y pdfjs-dist 6.5.438 (legacy/build/pdf.min.mjs y pdf.worker.min.mjs) para renderizar. Actualiza los dos módulos de PDF.js juntos.
+
+Las vistas se renderizan en canvas sin visor interactivo, gestor de scripting ni capa XFA. No se distribuyen los módulos opcionales sandbox o renderer. El modo normal no sanea documentos ni garantiza la eliminación de acciones o adjuntos.

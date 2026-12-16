@@ -1,8 +1,9 @@
 "use strict";
 const $ = id => document.getElementById(id);
 const {PDFDocument, degrees} = PDFLib;
-const pdfjs = import("./vendor/pdf.min.mjs").then(lib => {
-  lib.GlobalWorkerOptions.workerSrc = new URL("./merge/vendor/pdf.worker.min.mjs", location.href).href;
+const pdfjs = import("./vendor/pdf.min.mjs?v=6.5.438").then(lib => {
+  if (lib.version !== "6.5.438") throw Error("Versión de PDF.js inesperada");
+  lib.GlobalWorkerOptions.workerSrc = new URL("./merge/vendor/pdf.worker.min.mjs?v=6.5.438", location.href).href;
   return lib;
 }).catch(() => null);
 const activePreviews = new Set();
@@ -69,7 +70,11 @@ async function paint(page, pixels) {
   activePreviews.add(src);
   src.preview ??= (async () => {
     const data = /\.pdf$/i.test(src.file.name) ? await src.file.arrayBuffer() : await src.doc.save();
-    return lib.getDocument({data, worker, isEvalSupported:false, useWasm:false}).promise;
+    // Canvas only. Do not initialize a viewer, scripting manager or XFA layer.
+    return lib.getDocument({
+      data, worker, enableXfa:false, useWasm:false, useWorkerFetch:false,
+      isEvalSupported:false
+    }).promise;
   })();
   const original = await (await src.preview).getPage(index + 1);
   const rotation = (original.rotate + angle) % 360;
