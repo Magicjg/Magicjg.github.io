@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data: blob:; font-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090412">
+  <meta name="description" content="Compara zonas horarias y organiza reuniones entre ciudades en tu navegador con WorldClock de Alan Juarez.">
+  <title>WorldClock · Alan Juarez</title>
+  <link rel="icon" href="./imagenes/worldclock.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="apple-touch-icon" sizes="180x180" href="./imagenes/worldclock-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./imagenes/worldclock-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./imagenes/worldclock-512.png">
+  <link rel="icon" href="./imagenes/worldclock.svg" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="./inicio.css?v=forge">
+  <link rel="stylesheet" href="./clock/style.css">
+  <script type="module" src="./clock/app.js"></script>
+  <link rel="stylesheet" href="./brand/shared/tokens.css">
+  <script defer src="./brand/shared/site.js"></script>
+  <meta property="og:title" content="WorldClock · Alan Juarez">
+  <meta property="og:description" content="Compara zonas horarias y organiza reuniones entre ciudades en tu navegador con WorldClock de Alan Juarez.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://magicjg.github.io/worldclock.html">
+  <meta property="og:image" content="https://magicjg.github.io/imagenes/worldclock.jpg">
+</head>
+<body>
+  <header>
+    <a class="brand" href="./" aria-label="AJ · Inicio"><img src="./brand/logos/primary.png" width="800" height="347" alt="AJ"></a>
+    <nav><a href="./">Inicio</a><a href="./portafolio.html">Portafolio</a>
+      <button id="theme" aria-label="Cambiar tema" title="Cambiar tema">☀</button>
+    </nav>
+  </header>
+  <main id="workspace">
+    <div class="hero">
+      <div><p class="tag">Hora mundial · v1.0</p><h1>World<span>Clock</span></h1>
+      <p>Elige un momento y descubre qué hora será en cada ciudad.</p></div>
+      <img src="./imagenes/worldclock.jpg" width="960" height="640" alt="">
+    </div>
+    <section class="panel" aria-label="Comparar horarios">
+      <div class="line"><h2 id="mode">Ahora</h2><div class="line"><button id="format">24 h</button><button id="now">Volver a ahora</button></div></div>
+      <div class="fields">
+        <label>Zona de referencia<select id="base"></select></label>
+        <label>Fecha<input id="date" type="date" min="1970-01-01" max="2100-12-31"></label>
+        <label>Hora<input id="time" type="time" step="60"></label>
+      </div>
+      <label id="repeat" hidden>Esta hora ocurre dos veces. Elige una opción<select id="occurrence"></select></label>
+      <p id="warning" role="status"></p>
+    </section>
+    <div class="line toolbar"><h2>Mis relojes</h2><button id="add">＋ Añadir ciudad</button></div>
+    <div id="clocks"></div>
+    <p id="storage" role="status"></p>
+    <div class="line bottom"><p>Las diferencias se calculan respecto a la zona de referencia. Los horarios dependen del reloj y de las reglas de zona horaria de tu dispositivo.</p><button id="reset">Restablecer</button></div>
+    <dialog id="picker" aria-labelledby="pickerTitle">
+      <div class="line"><h2 id="pickerTitle">Añadir ciudad</h2><button id="close" aria-label="Cerrar">×</button></div>
+      <input id="query" type="search" placeholder="Ciudad o zona horaria" aria-label="Buscar ciudad o zona horaria" autofocus>
+      <div id="matches"></div>
+    </dialog>
+  </main>
+  <div class="aj-foot" role="contentinfo">
+    <a class="aj-stamp" href="./"><img src="./brand/logos/primary.png" alt="AJ">Personal Projects Suite</a>
+    <nav aria-label="Acerca de AJ"><button class="aj-info" id="ajAbout" type="button">Acerca de</button><a href="./#apps">Apps</a><a href="./confianza.html">Privacidad y seguridad</a><a href="./confianza.html#creditos">Licencias</a></nav>
+    <span>© Alan Juarez</span>
+  </div>
+</body>
+</html>
