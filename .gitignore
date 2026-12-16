@@ -4,3 +4,21 @@ supabase/.branches/
 .env
 .env.*
 !.env.example
+
+# Keep local reviews, credentials and editable artwork out of Pages.
+AJ-Revision*/
+AJ-Lanzamiento/
+AJ-RC*/
+AJ_Brand_Identity_Kit*/
+client_secret*.json
+*.pem
+*.pfx
+*.key
+*.psd
+*.ai
+*.log
+audit.json
+evidencia/
+capturas/
+private/
+node_modules/
