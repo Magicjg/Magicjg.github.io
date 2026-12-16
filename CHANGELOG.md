@@ -1,5 +1,12 @@
 # Historial de AJ · Personal Projects Suite
 
+## 2026.12.16
+
+- CurrencyForge 1.0 incorpora 40 divisas, gráfica histórica, comparación entre fechas, pares favoritos y exportación CSV.
+- GameRadar 1.0 permite buscar juegos de PC, comparar tiendas, consultar mínimos históricos y guardar hasta 20 favoritos con objetivos en USD.
+- El catálogo reúne 21 aplicaciones. La categoría Información y seguimiento agrupa las dos incorporaciones con Radar de precios.
+- Actualicé los avisos de privacidad y las atribuciones de Frankfurter y CheapShark.
+
 ## 2026.12.15
 
 - IconForge se incorpora al catálogo con siete opciones de descarga, incluidas imágenes RGB para Apple.

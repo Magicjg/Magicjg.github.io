@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://www.cheapshark.com https://api.frankfurter.dev; img-src 'self' data: blob:; font-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090412">
+  <meta name="description" content="Compara ofertas de juegos de PC y consulta mínimos históricos en tu navegador con GameRadar de Alan Juarez.">
+  <title>GameRadar · Alan Juarez</title>
+  <link rel="icon" href="./imagenes/gameradar.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="apple-touch-icon" sizes="180x180" href="./imagenes/gameradar-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./imagenes/gameradar-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./imagenes/gameradar-512.png">
+  <link rel="icon" href="./imagenes/gameradar.svg" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="./inicio.css?v=forge">
+  <link rel="stylesheet" href="./games/style.css">
+  <script type="module" src="./games/app.js"></script>
+  <link rel="stylesheet" href="./brand/shared/tokens.css">
+  <script defer src="./brand/shared/site.js"></script>
+  <meta property="og:title" content="GameRadar · Alan Juarez">
+  <meta property="og:description" content="Compara ofertas de juegos de PC y consulta mínimos históricos en tu navegador con GameRadar de Alan Juarez.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://magicjg.github.io/gameradar.html">
+  <meta property="og:image" content="https://magicjg.github.io/imagenes/gameradar.jpg">
+</head>
+<body>
+  <header>
+    <a class="brand" href="./" aria-label="AJ · Inicio"><img src="./brand/logos/primary.png" width="800" height="347" alt="AJ"></a>
+    <nav><a href="./">Inicio</a><a href="./portafolio.html">Portafolio</a>
+      <button id="theme" aria-label="Cambiar tema" title="Cambiar tema">☀</button>
+    </nav>
+  </header>
+  <main id="workspace">
+    <div class="hero">
+      <div><p class="tag">Juegos de PC · v1.0</p><h1>Game<span>Radar</span></h1>
+      <p>Compara tiendas, consulta el mínimo histórico y fija tu precio ideal.</p></div>
+      <img src="./imagenes/gameradar.jpg" width="960" height="640" alt="">
+    </div>
+    <form id="search" role="search">
+      <input id="query" aria-label="Nombre del juego" maxlength="90" placeholder="Busca un juego de PC…" type="search" required>
+      <button class="primary">Buscar</button>
+    </form>
+    <div class="bar">
+      <div class="tabs"><button id="offers">Ofertas</button><button id="saved">☆ Favoritos</button></div>
+      <span id="fx">Consultando USD/MXN…</span>
+    </div>
+    <p id="status" role="status"></p>
+    <button id="retry" hidden>Reintentar</button>
+    <div id="results"></div>
+    <p class="source">Ofertas en USD de <a href="https://www.cheapshark.com/" rel="noreferrer">CheapShark ↗</a>. Los importes en pesos son estimaciones con la tasa de <a href="https://frankfurter.dev/" rel="noreferrer">Frankfurter ↗</a>. Verifica el precio y la disponibilidad en México en cada tienda.</p>
+    <dialog id="detail" aria-labelledby="title">
+      <button id="close" aria-label="Cerrar comparación">×</button>
+      <h2 id="title"></h2>
+      <p id="low"></p>
+      <div id="prices"></div>
+      <p id="goalStatus" role="status"></p>
+      <form id="target">
+        <label for="goal">Precio objetivo en USD</label>
+        <div class="goal"><input id="goal" type="number" min="0" max="99999" step="0.01" required placeholder="10.00"><button class="primary">Guardar</button></div>
+      </form>
+      <p class="note">Guardar añade el juego a favoritos. Se revisa al consultar el juego o abrir Favoritos. Al quitarlo se borra el objetivo.</p>
+      <button id="toggle"></button>
+    </dialog>
+  </main>
+  <div class="aj-foot" role="contentinfo">
+    <a class="aj-stamp" href="./"><img src="./brand/logos/primary.png" alt="AJ">Personal Projects Suite</a>
+    <nav aria-label="Acerca de AJ"><button class="aj-info" id="ajAbout" type="button">Acerca de</button><a href="./#apps">Apps</a><a href="./confianza.html">Privacidad y seguridad</a><a href="./confianza.html#creditos">Licencias</a></nav>
+    <span>© Alan Juarez</span>
+  </div>
+</body>
+</html>

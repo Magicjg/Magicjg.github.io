@@ -23,6 +23,7 @@ El archivo [LICENSE](LICENSE) contiene MIT y el aviso «Copyright (c) 2023 Alan 
 | ImageCut | cut/ | MIT raíz | ONNX Runtime Web, modelo U²-Net |
 | PDFShield | shield/ | MIT raíz | qpdf y su distribución WASM |
 | CodeStudio | studio/ | MIT raíz | CodeMirror, JSZip |
+| GameRadar | games/ | Alcance de la licencia raíz para código propio | Datos externos de [CheapShark](https://apidocs.cheapshark.com/) y [Frankfurter](https://frankfurter.dev/) |
 | CurrencyForge | currency/ | Alcance de la licencia raíz para código propio | [Frankfurter](https://frankfurter.dev/) · datos externos |
 | UnitForge | units/ | MIT raíz | API del navegador |
 | AudioStudio | audio/ | MIT raíz | lamejs |
