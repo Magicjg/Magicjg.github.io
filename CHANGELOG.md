@@ -1,5 +1,11 @@
 # Historial de AJ · Personal Projects Suite
 
+## 2026.12.24.1
+
+- ChartStudio 1.0 permite importar una tabla, elegir columnas, personalizar seis tipos de gráfica y descargar PNG, SVG, PDF o un proyecto JSON.
+- MarkdownStudio 1.0 incluye vista previa local, controles de formato, tablas, listas de tareas y exportación a Markdown, HTML e impresión.
+- Actualicé el catálogo de 25 herramientas, las notas de privacidad, las atribuciones y las huellas de las dependencias locales.
+
 ## 2026.12.24
 
 - WeatherStudio 1.0 llega al catálogo como aplicación número 23. Incluye el pronóstico por hora y por día, viento, humedad, UV y calidad del aire.

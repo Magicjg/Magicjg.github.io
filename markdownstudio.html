@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; worker-src 'self'; img-src 'self' data: blob:; font-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090412">
+  <meta name="description" content="Escribe en Markdown con vista previa local y exporta tu documento como Markdown, HTML o PDF desde el navegador.">
+  <title>MarkdownStudio · Alan Juarez</title>
+  <link rel="icon" href="./imagenes/markdownstudio.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="apple-touch-icon" sizes="180x180" href="./imagenes/markdownstudio-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./imagenes/markdownstudio-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./imagenes/markdownstudio-512.png">
+  <link rel="icon" href="./imagenes/markdownstudio.svg" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="./inicio.css?v=forge">
+  <link rel="stylesheet" href="./studios/style.css">
+  <script type="module" src="./studios/markdown.js"></script>
+  <link rel="stylesheet" href="./brand/shared/tokens.css">
+  <script defer src="./brand/shared/site.js"></script>
+  <meta property="og:title" content="MarkdownStudio · Alan Juarez">
+  <meta property="og:description" content="Escribe en Markdown con vista previa local y exporta tu documento como Markdown, HTML o PDF desde el navegador.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://magicjg.github.io/markdownstudio.html">
+  <meta property="og:image" content="https://magicjg.github.io/imagenes/markdownstudio.jpg">
+</head>
+<body class="markdown">
+  <header>
+    <a class="brand" href="./" aria-label="AJ · Inicio"><img src="./brand/logos/primary.png" width="800" height="347" alt="AJ"></a>
+    <nav><a href="./">Inicio</a><a href="./portafolio.html">Portafolio</a>
+      <button id="theme" aria-label="Cambiar tema" title="Cambiar tema">☀</button>
+    </nav>
+  </header>
+  <main id="workspace">
+    <div class="hero">
+      <div><p class="tag">Editor de documentos · v1.0</p>
+        <h1>Markdown<span>Studio</span></h1><p>Escribe en Markdown y revisa el resultado mientras editas.</p></div>
+      <img src="./imagenes/markdownstudio.jpg" width="960" height="640" alt="">
+    </div>
+    <div class="bar">
+      <input type="file" id="file" accept=".md,.markdown,.txt" hidden>
+      <button id="open" class="primary">Abrir archivo</button><button id="new">Nuevo</button><button id="example">Ejemplo</button>
+      <button id="md">Guardar .md</button><button id="html">Exportar HTML</button><button id="print">Imprimir / PDF</button>
+    </div>
+    <div class="layout">
+      <section class="panel">
+        <h2>Markdown</h2>
+        <div class="bar" id="tools" role="group" aria-label="Formato">
+          <button>Título</button><button>Negrita</button><button>Cursiva</button><button>Lista</button><button>Enlace</button><button>Código</button><button>Tabla</button>
+        </div>
+        <textarea id="source" aria-label="Texto Markdown" placeholder="Escribe aquí o arrastra un archivo .md"></textarea>
+        <p id="count"></p>
+      </section>
+      <section class="panel preview"><h2>Vista previa</h2><article id="preview" tabindex="0" aria-label="Documento"></article></section>
+    </div>
+    <p>El texto se queda en esta pestaña. Guarda tu archivo antes de cerrar. El HTML incrustado se muestra como texto y las imágenes como descripciones.</p>
+    <p id="status" role="status"></p>
+  </main>
+  <div class="aj-foot" role="contentinfo">
+    <a class="aj-stamp" href="./"><img src="./brand/logos/primary.png" alt="AJ">Personal Projects Suite</a>
+    <nav aria-label="Acerca de AJ"><button class="aj-info" id="ajAbout" type="button">Acerca de</button><a href="./#apps">Apps</a><a href="./confianza.html">Privacidad y seguridad</a><a href="./confianza.html#creditos">Licencias</a></nav>
+    <span>© Alan Juarez</span>
+  </div>
+</body>
+</html>
