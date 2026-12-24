@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com; img-src 'self' data: blob:; font-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090412">
+  <meta name="description" content="Consulta el clima, la calidad del aire y el pronóstico de 14 días en tu navegador con WeatherStudio de Alan Juarez.">
+  <title>WeatherStudio · Alan Juarez</title>
+  <link rel="icon" href="./imagenes/weatherstudio.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="apple-touch-icon" sizes="180x180" href="./imagenes/weatherstudio-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./imagenes/weatherstudio-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./imagenes/weatherstudio-512.png">
+  <link rel="icon" href="./imagenes/weatherstudio.svg" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="./inicio.css?v=forge">
+  <link rel="stylesheet" href="./weather/style.css">
+  <script type="module" src="./weather/app.js"></script>
+  <link rel="stylesheet" href="./brand/shared/tokens.css">
+  <script defer src="./brand/shared/site.js"></script>
+  <meta property="og:title" content="WeatherStudio · Alan Juarez">
+  <meta property="og:description" content="Consulta el clima, la calidad del aire y el pronóstico de 14 días en tu navegador con WeatherStudio de Alan Juarez.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://magicjg.github.io/weatherstudio.html">
+  <meta property="og:image" content="https://magicjg.github.io/imagenes/weatherstudio.jpg">
+</head>
+<body>
+  <header>
+    <a class="brand" href="./" aria-label="AJ · Inicio"><img src="./brand/logos/primary.png" width="800" height="347" alt="AJ"></a>
+    <nav><a href="./">Inicio</a><a href="./portafolio.html">Portafolio</a>
+      <button id="theme" aria-label="Cambiar tema" title="Cambiar tema">☀</button>
+    </nav>
+  </header>
+  <main id="workspace">
+    <div class="hero">
+      <div><p class="tag">Clima y ambiente · v1.0</p><h1>Weather<span>Studio</span></h1></div>
+      <img src="./imagenes/weatherstudio.jpg" width="960" height="640" alt="">
+    </div>
+    <div class="line tools">
+      <form id="search" role="search"><input id="query" type="search" placeholder="Busca una ciudad…" aria-label="Ciudad" required maxlength="90" minlength="2"><button class="primary">Buscar</button></form>
+      <button id="locate" aria-describedby="privacy">◎ Mi ubicación</button>
+    </div>
+    <p id="privacy">Mi ubicación comparte coordenadas aproximadas con Open-Meteo solo si das permiso.</p>
+    <p id="message" role="status"></p><div id="matches"></div>
+    <div id="favorites" role="group" aria-label="Ciudades favoritas"></div>
+    <p id="status" role="status"></p><button id="retry" hidden>Reintentar</button>
+    <div id="report" hidden>
+      <section id="sky" aria-labelledby="city">
+        <canvas width="1200" height="360" aria-hidden="true"></canvas>
+        <div class="line"><h2 id="city"></h2><div class="line"><button id="star"></button><button id="motion">Pausar</button></div></div>
+        <p id="stamp"></p><strong id="temp"></strong><p id="condition"></p><p id="feels"></p>
+      </section>
+      <div id="metrics"></div><p id="air"></p>
+      <section class="panel">
+        <div class="line"><h2>Por hora</h2><select id="day" aria-label="Día del pronóstico"></select></div>
+        <p id="solar"></p>
+        <p class="legend">━ Temperatura (°C) <span>▮ Probabilidad de precipitación (%)</span></p>
+        <div id="plot" tabindex="0" role="region" aria-label="Gráfica por hora. Desplaza para ver el día completo."></div>
+      </section>
+      <section class="panel"><h2>Próximos 14 días</h2><p>Elige un día para ver sus horas. Las temperaturas indican la mínima y la máxima.</p><div id="days"></div></section>
+      <button id="refresh">Actualizar pronóstico</button>
+    </div>
+    <p class="source">Pronósticos de <a href="https://open-meteo.com/">Open-Meteo</a> · Aire de <a href="https://atmosphere.copernicus.eu/">CAMS</a> vía Open-Meteo · Ciudades de <a href="https://www.geonames.org/">GeoNames</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Valores redondeados, traducidos y graficados. Son estimaciones de modelos y pueden cambiar. Para alertas consulta a las autoridades locales.</p>
+  </main>
+  <div class="aj-foot" role="contentinfo">
+    <a class="aj-stamp" href="./"><img src="./brand/logos/primary.png" alt="AJ">Personal Projects Suite</a>
+    <nav aria-label="Acerca de AJ"><button class="aj-info" id="ajAbout" type="button">Acerca de</button><a href="./#apps">Apps</a><a href="./confianza.html">Privacidad y seguridad</a><a href="./confianza.html#creditos">Licencias</a></nav>
+    <span>© Alan Juarez</span>
+  </div>
+</body>
+</html>
