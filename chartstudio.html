@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; worker-src 'self'; img-src 'self' data: blob:; font-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090412">
+  <meta name="description" content="Crea gráficas en tu navegador con ChartStudio de Alan Juarez. Importa Excel, CSV o JSON y exporta PNG, SVG y PDF.">
+  <title>ChartStudio · Alan Juarez</title>
+  <link rel="icon" href="./imagenes/chartstudio.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="apple-touch-icon" sizes="180x180" href="./imagenes/chartstudio-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./imagenes/chartstudio-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./imagenes/chartstudio-512.png">
+  <link rel="icon" href="./imagenes/chartstudio.svg" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="./inicio.css?v=forge">
+  <link rel="stylesheet" href="./studios/style.css">
+  <script defer src="./sheets/vendor/papaparse.min.js"></script>
+  <script defer src="./merge/vendor/pdf-lib.min.js"></script>
+  <script type="module" src="./studios/chart.js"></script>
+  <link rel="stylesheet" href="./brand/shared/tokens.css">
+  <script defer src="./brand/shared/site.js"></script>
+  <meta property="og:title" content="ChartStudio · Alan Juarez">
+  <meta property="og:description" content="Crea gráficas en tu navegador con ChartStudio de Alan Juarez. Importa Excel, CSV o JSON y exporta PNG, SVG y PDF.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://magicjg.github.io/chartstudio.html">
+  <meta property="og:image" content="https://magicjg.github.io/imagenes/chartstudio.jpg">
+</head>
+<body class="chart">
+  <header>
+    <a class="brand" href="./" aria-label="AJ · Inicio"><img src="./brand/logos/primary.png" width="800" height="347" alt="AJ"></a>
+    <nav><a href="./">Inicio</a><a href="./portafolio.html">Portafolio</a>
+      <button id="theme" aria-label="Cambiar tema" title="Cambiar tema">☀</button>
+    </nav>
+  </header>
+  <main id="workspace">
+    <div class="hero">
+      <div><p class="tag">Visualización de datos · v1.0</p>
+        <h1>Chart<span>Studio</span></h1><p>Convierte tus datos en gráficas sin subir archivos.</p></div>
+      <img src="./imagenes/chartstudio.jpg" width="960" height="640" alt="">
+    </div>
+    <div class="bar">
+      <button id="open" class="primary">Abrir datos o proyecto</button>
+      <input type="file" id="file" accept=".xlsx,.csv,.json,.tsv" hidden>
+      <button id="save">Guardar proyecto</button><button id="example">Ejemplo</button>
+    </div>
+    <div class="layout">
+      <section class="panel controls">
+        <h2>Datos</h2>
+        <p>Arrastra un XLSX, CSV o JSON, o pega una tabla con encabezados. Hasta 500 filas de datos.</p>
+        <label id="sheets" hidden>Hoja<select id="sheet"></select></label>
+        <textarea id="data" aria-label="Datos con encabezados" spellcheck="false" rows="8"></textarea>
+        <div class="pair"><label>Eje X<select id="x"></select></label><label>Valores Y<select id="y"></select></label></div>
+        <label>Título<input id="title" maxlength="65" value="Visitas por mes"></label>
+        <div class="pair">
+          <label>Plantilla<select id="palette"><option>Aurora</option><option>Océano</option><option>Atardecer</option><option>Papel</option></select></label>
+          <label>Tipografía<select id="font"><option value="Arial">Sans</option><option value="Georgia">Serif</option><option value="monospace">Mono</option></select></label>
+        </div>
+        <div class="pair"><label>Serie<input type="color" id="ink" value="#8af1d2"></label><label>Fondo<input type="color" id="paper" value="#161126"></label></div>
+      </section>
+      <section class="panel preview">
+        <div class="bar" id="types" role="group" aria-label="Tipo de gráfica">
+          <button>Barras</button><button>Líneas</button><button>Área</button><button>Pastel</button><button>Dispersión</button><button>Radar</button>
+        </div>
+        <div id="plot" tabindex="0" role="region" aria-label="Gráfica"></div>
+        <button id="zoom" aria-pressed="false">Ampliar gráfica</button>
+        <p id="hint" role="status"></p>
+        <div class="bar" id="exports"><button class="primary">PNG</button><button>SVG</button><button>PDF</button></div>
+        <p>El proyecto JSON incluye toda la tabla del editor, incluso las columnas que no se muestran.</p>
+      </section>
+    </div>
+    <p id="status" role="status"></p>
+  </main>
+  <div class="aj-foot" role="contentinfo">
+    <a class="aj-stamp" href="./"><img src="./brand/logos/primary.png" alt="AJ">Personal Projects Suite</a>
+    <nav aria-label="Acerca de AJ"><button class="aj-info" id="ajAbout" type="button">Acerca de</button><a href="./#apps">Apps</a><a href="./confianza.html">Privacidad y seguridad</a><a href="./confianza.html#creditos">Licencias</a></nav>
+    <span>© Alan Juarez</span>
+  </div>
+</body>
+</html>

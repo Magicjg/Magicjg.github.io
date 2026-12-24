@@ -1,0 +1,72 @@
+body{--accent:#c4a1ff;--text:#c8c0d9;--panel:#161125;--line:#403653;--bg:#0e0a19;width:min(1220px,92%)}
+body.markdown{--accent:#86efd2}
+body.light{color-scheme:light;background:#f7f4fc;color:#21172e;--accent:#6432ad;--text:#554867;--panel:white;--line:#c8bfd4;--bg:#faf8ff}
+.light header nav{color:inherit}
+.hero,.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hero{justify-content:space-between;margin:18px 0 24px;flex-wrap:nowrap}
+.hero img{width:17%;height:auto;border-radius:22px}
+h1{font-size:clamp(2rem,5vw,4rem);margin:5px 0}
+h1 span,.tag,#status,article a{color:var(--accent)}
+.tag{font:600 .8rem var(--aj-code);text-transform:uppercase;letter-spacing:.12em}
+p,label{color:var(--text)}
+button,input,select,textarea{border-radius:10px;min-height:42px;border:1px solid var(--line);padding:9px 13px;font-size:.94rem;background:var(--bg);color:inherit;font-weight:550;max-width:100%}
+button,select,input[type=color]{cursor:pointer}
+button:hover:not(:disabled),select:hover{border-color:var(--accent)}
+button:disabled{opacity:.5}
+.primary,button[aria-pressed=true]{background:var(--accent);color:var(--bg)}
+#theme{font-size:1.35rem;width:44px;padding:0;border-radius:50%}
+.layout{display:grid;grid-template-columns:minmax(300px,32%) minmax(0,1fr);gap:16px;margin:16px 0}
+.markdown .layout{grid-template-columns:repeat(2,minmax(0,1fr))}
+.panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}
+.panel p,main>p{font-size:.88rem;margin:10px 0}
+h2{font-size:1.3rem;letter-spacing:-.03em;margin:0 0 12px}
+.panel button{font-size:.86rem;padding:7px 11px;min-height:38px}
+label:not([hidden]){display:grid;gap:5px;margin-top:10px;font-size:.87rem;min-width:0}
+input,textarea,select{width:100%;min-width:0}
+textarea{display:block;resize:vertical;min-height:150px;font:400 .87rem/1.6 var(--aj-code);tab-size:3}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input[type=color]{padding:4px;height:43px}
+#plot{margin-top:16px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#plot:empty{display:none}
+#plot svg{width:100%;display:block;height:auto}
+#exports{margin:20px 0}
+#hint{color:var(--accent)}
+#source,#preview{height:clamp(420px,59vh,740px);overflow:auto}
+#source{margin-top:14px}
+#preview{overflow-wrap:anywhere;line-height:1.65}
+#preview h1,#preview h2,#preview h3{margin:1em 0 .5em;letter-spacing:-.035em}
+#preview h1{font-size:2rem}
+#preview>:first-child{margin-top:0}
+#preview p{color:inherit;font-size:1rem}
+article blockquote,article pre{background:var(--bg);padding:12px 16px;border-left:3px solid var(--accent);margin:16px 0;white-space:pre-wrap}
+article code{background:var(--bg);color:var(--accent)}
+article table{border-collapse:collapse;width:100%}
+article td,article th{border:1px solid var(--line);text-align:left;padding:8px}
+article th{background:var(--bg)}
+article a{text-decoration:underline}
+@media(max-width:850px){
+.layout,.markdown .layout{grid-template-columns:minmax(0,1fr)}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+.controls h2,.controls p,.controls textarea,.controls #sheets{grid-column:1/-1}
+.hero img{width:22%}
+}
+button#zoom{display:none}
+@media(max-width:600px){
+.hero{display:block;position:relative}
+.hero img{position:absolute;top:0;right:0;width:60px;border-radius:10px}
+.hero h1{margin-top:28px}
+header nav{gap:10px;font-size:.82rem}
+.panel{padding:14px}
+.controls{display:block}
+button{font-size:.86rem;padding:8px}
+textarea,input,select{font-size:16px;padding:8px}
+#source,#preview{height:360px}
+#plot{overflow-x:auto}
+#plot.large svg{min-width:760px}
+button#zoom{display:inline-block}
+}
+@media print{
+body.markdown{background:white;color:black;width:auto;--line:#999;--bg:#eee;--accent:#333}
+body>header,.hero,main>.bar,.layout>section:first-child,section.preview>h2,.aj-foot,main>p{display:none!important}
+.markdown .layout,.markdown .preview,#preview{display:block;margin:0;padding:0;border:none;height:auto;overflow:visible;background:white}
+}

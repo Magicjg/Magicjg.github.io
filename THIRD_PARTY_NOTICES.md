@@ -6,6 +6,7 @@ AJ · Personal Projects Suite. Copyright (c) 2023 Alan Juarez según [LICENSE](L
 
 | Componente | Autor o proyecto y condiciones | Texto conservado |
 |---|---|---|
+| Marked 18.4.4 | [Marked](https://github.com/markedjs/marked) · MIT y avisos incluidos | [Licencia y atribuciones](studios/vendor/marked-LICENSE.txt) |
 | JSZip 3.10.1 | Stuart Knightley y colaboradores · MIT o GPL-3.0-or-later | [Ambas alternativas](merge/vendor/jszip-LICENSE.markdown.txt) |
 | pdf-lib 1.17.1 | Andrew Dillon · MIT | [Licencia](merge/vendor/pdf-lib-LICENSE.md.txt) |
 | PDF.js / pdfjs-dist 6.5.438 | Mozilla y colaboradores · Apache-2.0 | [Licencia](merge/vendor/pdfjs-dist-LICENSE.txt) |
