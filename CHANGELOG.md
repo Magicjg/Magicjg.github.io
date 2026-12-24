@@ -1,5 +1,11 @@
 # Historial de AJ · Personal Projects Suite
 
+## 2026.12.24
+
+- WeatherStudio 1.0 llega al catálogo como aplicación número 23. Incluye el pronóstico por hora y por día, viento, humedad, UV y calidad del aire.
+- Puedes buscar ciudades, guardar hasta 12 favoritas y consultar tu ubicación aproximada con permiso. Los fondos animados admiten pausa y respetan la reducción de movimiento.
+- Se actualizaron la portada, la privacidad y las atribuciones de Open-Meteo, CAMS y GeoNames.
+
 ## 2026.12.16.1
 
 - WorldClock 1.0 se incorpora al catálogo como aplicación número 22. Compara hasta 12 zonas horarias con relojes en vivo y formato de 12 o 24 horas.

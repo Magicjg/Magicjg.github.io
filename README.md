@@ -1,8 +1,8 @@
 # AJ · Personal Projects Suite
 
-[Portafolio de Alan Juarez y catálogo de 22 aplicaciones web](https://magicjg.github.io/).
+[Portafolio de Alan Juarez y catálogo de 23 aplicaciones web](https://magicjg.github.io/).
 
-La [edición 2026.12.16.1](RELEASE.md) añade [WorldClock](https://magicjg.github.io/worldclock.html) para comparar horarios entre ciudades. En **Información y seguimiento** también encontrarás [CurrencyForge](https://magicjg.github.io/currencyforge.html), [GameRadar](https://magicjg.github.io/gameradar.html) y [Radar de precios](https://magicjg.github.io/radar.html).
+La [edición 2026.12.24](RELEASE.md) incorpora [WeatherStudio](https://magicjg.github.io/weatherstudio.html). Consulta el clima y el pronóstico de 14 días desde **Información y seguimiento**, junto a WorldClock, CurrencyForge, GameRadar y Radar de precios.
 
 Sirve esta carpeta por HTTP en desarrollo, por ejemplo con `python -m http.server 8080 --bind 127.0.0.1`. Abre la raíz en el navegador. Algunas funciones requieren un contexto seguro. El sitio es estático. Radar tiene un backend independiente y su configuración pública puede apuntar a servicios reales. Usa un entorno aislado para pruebas de cuentas.
 
